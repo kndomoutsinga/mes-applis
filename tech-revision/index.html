@@ -49,10 +49,10 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .cat[aria-pressed=true]{background:var(--soft);color:var(--vio);font-weight:700}
 .cat i{width:12px;height:12px;border-radius:4px;flex:none}
 .cat small{margin-left:auto;color:var(--mute);font-size:13px}
-.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:12px}
 .tile{position:relative;border:0;border-radius:18px;padding:16px;text-align:left;color:#fff;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
 .tile:hover{transform:translateY(-2px)}
-.tile b{font-family:"Space Grotesk";font-size:22px;line-height:1.05}
+.tile b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:22px;line-height:1.05}
 .tile small{opacity:.92;font-size:13px}
 .tile .prog{height:6px;background:color-mix(in srgb,currentColor 25%,transparent);border-radius:99px;overflow:hidden}
 .tile .prog i{display:block;height:100%;background:currentColor}
@@ -71,9 +71,9 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-weight:600;color:var(--mute)}
 .tabs button[aria-selected=true]{color:var(--vio);border-bottom-color:var(--vio)}
 .body{padding:20px 22px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
 .fc{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:14px;background:var(--bg)}
-.fc b{font-family:"Space Grotesk";font-size:18px;display:block;margin-bottom:4px}
+.fc b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;display:block;margin-bottom:4px}
 .fc code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:14px}
 pre{background:var(--code);color:var(--codeInk);border-radius:14px;padding:14px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0}
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px}
@@ -84,8 +84,8 @@ pre{background:var(--code);color:var(--codeInk);border-radius:14px;padding:14px;
 .quiz{display:grid;gap:14px}
 .bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--vio),var(--c,var(--vio)));transition:width .3s}
-.qtext{font-family:"Space Grotesk";font-size:clamp(20px,2.6vw,27px);line-height:1.2}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.qtext{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(20px,2.6vw,27px);line-height:1.2}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
 .opt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;font-size:16px}
 .opt:hover{border-color:var(--vio)}
 .opt.ok{border-color:var(--lime);background:var(--limeBg)}
@@ -102,13 +102,18 @@ textarea.inp{min-height:180px;resize:vertical;line-height:1.5}
 .badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .badge{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;text-align:center;font-size:10.5px;font-weight:700;line-height:1.05;padding:3px;background:var(--soft);color:var(--mute)}.badge{overflow:hidden;min-width:0}.badge>span{display:block;width:100%;max-width:100%;padding:0 2px;box-sizing:border-box;overflow-wrap:normal;word-break:normal;hyphens:manual;-webkit-hyphens:manual;line-height:1.1}
 .badge.got{color:#fff}
-.big{font-family:"Space Grotesk";font-size:36px;font-weight:700;line-height:1}
+.big{font-family:"Space Grotesk",system-ui,sans-serif;font-size:36px;font-weight:700;line-height:1}
 .confirm{background:var(--coralBg);border-radius:14px;padding:12px;display:grid;gap:10px}
 .proj{background:var(--soft);border-radius:16px;padding:16px}
 .proj ol{margin:8px 0 0;padding-left:20px}
-@media(max-width:1100px){.grid{grid-template-columns:200px minmax(0,1fr)}.side{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+@media(max-width:1100px){.grid{grid-template-columns:200px minmax(0,1fr)}.side{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.panel.catp{padding:12px}.panel.catp h2{display:none}.cats{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.cat{flex:none;white-space:nowrap;background:var(--soft);border-radius:999px;padding:9px 14px;scroll-snap-align:start}.cat[aria-pressed=true]{background:var(--vioBg);color:#fff}.cat small{display:none}.two{grid-template-columns:minmax(0,1fr)}.body{padding:16px}.logo h1{font-size:22px}.pills{margin-left:0}.deck{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:112px}.tile b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}.tile:hover{transform:none}}
+
+.tile b{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:420px){.tile b{font-size:clamp(16px,5vw,19px)}}
+h1,h2,h3{overflow-wrap:break-word}
+section .tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}section .tabs::-webkit-scrollbar{display:none}section .tabs button{flex:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -526,7 +531,7 @@ function defi(k){const c=CHAL[k];
 function flash(){arcBox("Cartes mémo","#0d9488");const cards=shuffle(M.flatMap(m=>m.k.map(k=>({m,k}))));let i=0,flip=false;
  const tmp=document.createElement("div");
  const show=()=>{const {m,k}=cards[i%cards.length];tmp.innerHTML=k[1];
-  $("mb").innerHTML=`<div class="quiz" style="justify-items:center;text-align:center"><span class="note">${esc(m.n)} · carte ${i+1}/${cards.length}</span><button id="card" style="width:min(520px,100%);min-height:220px;border-radius:22px;border:0;background:${flip?"var(--soft)":m.c};color:${flip?"var(--ink)":"#fff"};padding:24px;font-size:${flip?"17px":"28px"};font-family:${flip?"Inter":"'Space Grotesk'"};font-weight:${flip?400:700}">${flip?esc(tmp.textContent):esc(k[0])}</button><span class="note">${flip?"Tu le savais ?":"Explique la notion à voix haute, puis retourne la carte."}</span><div class="row" style="justify-content:center"><button class="btn alt" id="pv">← Précédente</button><button class="btn" id="fl">${flip?"Carte suivante →":"Retourner"}</button></div></div>`;
+  $("mb").innerHTML=`<div class="quiz" style="justify-items:center;text-align:center"><span class="note">${esc(m.n)} · carte ${i+1}/${cards.length}</span><button id="card" style="width:min(520px,100%);min-height:220px;border-radius:22px;border:0;background:${flip?"var(--soft)":m.c};color:${flip?"var(--ink)":"#fff"};padding:24px;font-size:${flip?"17px":"28px"};font-family:${flip?"Inter,system-ui,sans-serif":"'Space Grotesk',system-ui,sans-serif"};font-weight:${flip?400:700}">${flip?esc(tmp.textContent):esc(k[0])}</button><span class="note">${flip?"Tu le savais ?":"Explique la notion à voix haute, puis retourne la carte."}</span><div class="row" style="justify-content:center"><button class="btn alt" id="pv">← Précédente</button><button class="btn" id="fl">${flip?"Carte suivante →":"Retourner"}</button></div></div>`;
   $("card").onclick=$("fl").onclick=()=>{if(flip){flip=false;i++;addXP(1)}else flip=true;show()};$("pv").onclick=()=>{flip=false;i=Math.max(0,i-1);show()}};show()}
 
 const KEY="techRevision.v1";
@@ -563,11 +568,12 @@ function renderSide(){const daily=S.day===today();
  $("rzb").onclick=()=>{$("rz").innerHTML=`<div class="confirm"><b>Effacer XP, badges et scores ?</b><div class="row"><button class="btn" style="background:var(--coral)" id="y">Oui, effacer</button><button class="btn alt" id="n">Annuler</button></div></div>`;$("y").onclick=()=>{S=blank();save();cur=null;render()};$("n").onclick=renderSide}}
 function renderDeck(){const list=cat==="all"?M:M.filter(m=>m.cat===cat);const title=cat==="all"?"Toutes les technos":CATS.find(c=>c[0]===cat)[1];
  $("main").innerHTML=`<div class="head"><div><h2>${esc(title)}</h2><p class="note" style="margin:4px 0 0">Choisis une techno : fiche mémo, quiz, code à compléter et mini-projet.</p></div><span class="note">${list.length} modules</span></div><div class="deck">${list.map(m=>{const p=modPct(m),b=ms(m.id).best>=80;return`<button class="tile" data-m="${m.id}" style="background:${m.c};color:${ink(m.c)}">${b?'<span class="stamp">🏅 badge</span>':""}<b>${esc(m.n)}</b><span><small>${esc(CATS.find(c=>c[0]===m.cat)[1])} · ${p} %</small><span class="prog"><i style="width:${p}%"></i></span></span></button>`}).join("")}</div>`;
- $("main").querySelectorAll(".tile").forEach(t=>t.onclick=()=>{cur=t.dataset.m;tab="fiche";Q=null;render();window.scrollTo({top:0})})}
+ $("main").querySelectorAll(".tile").forEach(t=>t.onclick=()=>{cur=t.dataset.m;tab="fiche";Q=null;render();goTo($("main"))})}
+function goTo(el){if(!el)return;requestAnimationFrame(()=>{const r=el.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.3)window.scrollTo({top:Math.max(0,scrollY+r.top-8),behavior:"smooth"})})}
 function renderMod(){const m=M.find(x=>x.id===cur),s=ms(m.id);if(!s.seen){s.seen=true;save()}
  const tabs=[["fiche","Fiche mémo"],["quiz","Quiz"],["code","Code à compléter"],["projet","Mini-projet"]];if(m.play)tabs.splice(3,0,["atelier","Atelier"]);
  $("main").innerHTML=`<section class="mod" style="--c:${m.c}"><div class="modhead" style="background:${m.c};color:${ink(m.c)}"><button class="back" id="bk">← Retour</button><div style="flex:1"><h2>${esc(m.n)}</h2><p>${esc(m.i)}</p></div>${s.best>=80?'<span class="back" style="background:#fff;color:#1a1530">🏅 Badge</span>':`<span class="back">Meilleur quiz : ${s.best} %</span>`}</div><div class="tabs">${tabs.map(t=>`<button data-t="${t[0]}" aria-selected="${tab===t[0]}">${t[1]}</button>`).join("")}</div><div class="body" id="mb"></div></section>`;
- $("bk").onclick=()=>{cur=null;Q=null;render()};$("main").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;Q=null;renderMod()});
+ $("bk").onclick=()=>{cur=null;Q=null;render()};$("main").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;Q=null;renderMod();goTo(document.querySelector("#main .tabs"))});
  const mb=$("mb");
  if(tab==="fiche")mb.innerHTML=`<div class="cards">${m.k.map(k=>`<div class="fc" style="--c:${m.c}"><b>${esc(k[0])}</b>${k[1]}</div>`).join("")}</div><div class="two"><div><h3 style="font-size:18px;margin-bottom:8px">Exemple de code</h3><pre><code>${esc(m.code)}</code></pre></div><div class="proj"><h3 style="font-size:18px">Pour bien retenir</h3><p>Lis les cartes, puis cache-les et essaie de les réexpliquer à voix haute. Ensuite, fais le quiz : 80 % = badge.</p><div class="row"><button class="btn" id="gq">Faire le quiz →</button><button class="btn alt" id="gc">Compléter du code</button></div></div></div>`,$("gq").onclick=()=>{tab="quiz";renderMod()},$("gc").onclick=()=>{tab="code";renderMod()};
  if(tab==="quiz"){Q={m,list:shuffle(m.q).map(q=>{const o=q[1].map((t,i)=>({t,ok:i===q[2]}));return{q:q[0],opts:shuffle(o),ex:q[3]}}),i:0,ok:0,kind:"quiz"};showQ()}
