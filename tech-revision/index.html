@@ -64,6 +64,8 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .modhead{padding:18px 22px;color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .modhead h2{font-size:clamp(26px,3.4vw,40px)}
 .modhead p{margin:4px 0 0;opacity:.92;max-width:62ch}
+.modhead>div{flex:1 1 240px!important}
+@media(max-width:700px){.modhead{padding:16px}.modhead>div{order:3;flex:1 1 100%!important}.modhead>.back:last-child{margin-left:auto}section .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}section .tabs::-webkit-scrollbar{display:none}section .tabs button{flex:none;white-space:nowrap}}
 .back{background:color-mix(in srgb,currentColor 18%,transparent);border:0;border-radius:10px;padding:6px 12px;color:inherit;font-weight:600}
 .tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-weight:600;color:var(--mute)}
