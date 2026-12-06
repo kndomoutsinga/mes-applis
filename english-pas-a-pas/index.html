@@ -52,7 +52,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .stop{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:6px;border-radius:12px;color:var(--ink);position:relative}
 .stop:hover{background:var(--soft)}
 .stop[aria-current=true]{background:var(--soft);outline:2px solid var(--blue)}
-.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:Gabarito;font-size:15px;border:3px solid var(--line);background:var(--card);color:var(--mute)}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:Gabarito,Lexend,system-ui,sans-serif;font-size:15px;border:3px solid var(--line);background:var(--card);color:var(--mute)}
 .stop.done .dot{background:var(--sun);border-color:var(--sun);color:#3a2a00}
 .stop.open .dot{border-color:var(--blue);color:var(--blue)}
 .stop.locked{opacity:.55}
@@ -67,9 +67,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .tabs button{background:none;border:0;padding:10px 14px;border-radius:12px 12px 0 0;color:var(--mute);font-weight:600;border-bottom:3px solid transparent}
 .tabs button[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue)}
 .body{padding:20px 22px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
 .word{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
-.word b{font-size:19px;font-family:Gabarito}
+.word b{font-size:19px;font-family:Gabarito,Lexend,system-ui,sans-serif}
 .word .fr{color:var(--mute)}
 .word .ex{grid-column:1/-1;font-size:14px;color:var(--mute)}
 .spk{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--blue);display:grid;place-items:center;flex:none}
@@ -93,17 +93,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .btn.coral{background:var(--coral)}
 .btn:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.ex-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ex-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
 .etype{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink)}
-.etype b{display:block;font-family:Gabarito;font-size:17px}
+.etype b{display:block;font-family:Gabarito,Lexend,system-ui,sans-serif;font-size:17px}
 .etype small{color:var(--mute)}
 .etype:hover{border-color:var(--blue)}
 .quiz{display:grid;gap:14px}
 .qhead{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px}
 .bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--coral));border-radius:99px;transition:width .3s}
-.qtext{font-family:Gabarito;font-size:clamp(22px,3vw,30px)}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.qtext{font-family:Gabarito,Lexend,system-ui,sans-serif;font-size:clamp(22px,3vw,30px)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
 .opt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;color:var(--ink);font-size:17px}
 .opt:hover{border-color:var(--blue)}
 .opt.ok{border-color:var(--mint);background:var(--mintBg)}
@@ -121,14 +121,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .badge{aspect-ratio:1;max-width:100%;border-radius:14px;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:600;padding:4px;background:var(--soft);color:var(--mute);line-height:1.1}
 .badge.got{background:var(--sun);color:#3a2a00}
 .badge svg{width:26px;height:26px}
-.big{font-family:Gabarito;font-size:34px;line-height:1}
+.big{font-family:Gabarito,Lexend,system-ui,sans-serif;font-size:34px;line-height:1}
 .note{font-size:14px;color:var(--mute)}
 .mic{background:var(--coral);color:#fff}
 .rule{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
 .rule h3{font-size:20px;color:var(--coral)}
 .rule .pair{display:inline-block;background:var(--soft);border-radius:8px;padding:2px 8px;margin:3px 3px 0 0;font-size:14px}
 .confirm{background:var(--redBg);border-radius:14px;padding:14px;display:grid;gap:10px}
-.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
 .qa{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
 .qa .q{font-weight:600;display:flex;gap:10px;align-items:center}
 .qa ul{margin:8px 0 0;padding-left:20px}
@@ -139,9 +139,24 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
 td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
-@media(max-width:1100px){.grid{grid-template-columns:240px minmax(0,1fr)}.side{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+@media(max-width:1100px){.grid{grid-template-columns:240px minmax(0,1fr)}.side{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.route{order:0}.routelist{display:flex;overflow-x:auto;gap:6px;scroll-snap-type:x mandatory;padding-bottom:6px}.routelist .lvl{display:none}.stop{min-width:180px;scroll-snap-align:start}.nav{margin-left:0;width:100%}.logo h1{font-size:24px}.body{padding:16px}.line{max-width:96%}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+@media(max-width:700px){
+ header .nav,#nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ header .nav::-webkit-scrollbar,#nav::-webkit-scrollbar{display:none}
+ #nav button{flex:none;white-space:nowrap}
+ section .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ section .tabs::-webkit-scrollbar{display:none}
+ section .tabs button{flex:none;white-space:nowrap}
+ .routelist .stop{min-width:0;flex:0 0 calc(50% - 3px)}
+}
+@media(max-width:359px){.routelist .stop{flex:0 0 78%}
+ h1,h2,h3{overflow-wrap:break-word}
+}
+.badge{overflow:hidden;min-width:0}.badge>span{display:block;width:100%;padding:0 2px;box-sizing:border-box;overflow-wrap:normal;hyphens:manual;line-height:1.1}.badge>span i{display:block;font-style:normal;font-size:1.5em;font-weight:800;margin-bottom:2px}
+section .tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}section .tabs::-webkit-scrollbar{display:none}section .tabs button{flex:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -316,9 +331,16 @@ function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").
 function match(ans,target){const a=norm(ans);return target.split("/").map(t=>norm(t.replace(/\(.*?\)/g,""))).some(t=>t===a||t.replace(/^to /,"")===a.replace(/^to /,"")||t.replace(/^(a|an|the) /,"")===a.replace(/^(a|an|the) /,""))}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
+let AUD={};const player=new Audio();player.preload="auto";player.setAttribute("playsinline","");
+try{fetch("audio-map.json").then(r=>r.ok?r.json():{}).then(m=>{AUD=m||{};setTimeout(precacheAudio,4000)}).catch(()=>{})}catch(e){}
+async function precacheAudio(){try{if(!("caches" in window)||!navigator.onLine)return;const c=await caches.open("audio-english-v1");const hs=[...new Set(Object.values(AUD))];let i=0;const next=async()=>{while(i<hs.length){const u="audio/"+hs[i++]+".mp3";try{if(!(await c.match(u)))await c.add(u)}catch(e){}}};await Promise.all([next(),next(),next(),next()])}catch(e){}}
+function playClip(h,rate){return new Promise(res=>{let done=false;const end=ok=>{if(done)return;done=true;res(ok)};try{player.pause();player.src="audio/"+h+".mp3";player.playbackRate=(rate&&rate<.85)?.9:1;player.onended=()=>end(true);player.onerror=()=>end(false);const pr=player.play();if(pr&&pr.catch)pr.catch(()=>end(false))}catch(e){end(false)}})}
 async function say(text,rate){if(tts){try{await tts.speak(text,{language:"en",rate:rate||0.9});return}catch(e){if(e&&e.code==="not_granted")tts=null;else return}}
+ const h=AUD[String(text).trim()];if(h){unlockAudio();if(await playClip(h,rate))return}
+ return sayVoice(text,rate)}
+function sayVoice(text,rate){
  try{const ss=window.speechSynthesis;if(!ss)return;unlockAudio();if(ss.speaking||ss.pending)ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=rate||.9;u.volume=1;const vs=ss.getVoices();const v=vs.find(v=>/^en(-|_)GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;ss.speak(u);ss.resume()}catch(e){}}
-let audioOk=false;function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}if(audioOk)return;audioOk=true;try{const a=new Audio("data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");a.setAttribute("playsinline","");a.play().catch(()=>{})}catch(e){}}
+let audioOk=false;function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}if(audioOk)return;audioOk=true;try{const a=player;if(a.src)return;a.src=("data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");a.setAttribute("playsinline","");a.play().catch(()=>{})}catch(e){}}
 try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}}catch(e){}
 document.addEventListener("touchend",unlockAudio,{once:true});document.addEventListener("click",unlockAudio,{once:true});
 
@@ -333,15 +355,19 @@ function renderStats(){const done=U.filter(u=>us(u.id).best>=80).length;
 function renderRoute(){let h="",lv="";U.forEach((u,i)=>{if(u.lvl!==lv){lv=u.lvl;h+=`<div class="lvl">${{A0:"A0 · Grand débutant",A1:"A1 · Débutant",A2:"A2 · Élémentaire",B1:"B1 · Intermédiaire"}[lv]}</div>`}
  const st=us(u.id),cls=st.best>=80?"done":isOpen(i)?"open":"locked";
  h+=`<button class="stop ${cls}" data-u="${u.id}" aria-current="${u.id===cur&&view==="parcours"}"><span class="dot">${st.best>=80?"✓":i+1}</span><span><b>${esc(u.t)}</b><small>${cls==="locked"?"🔒 Réussis le test précédent":st.best?"Meilleur score "+st.best+" %":esc(u.s)}</small></span></button>`});
- $("route").innerHTML=h;$("route").querySelectorAll(".stop").forEach(b=>b.onclick=()=>{const i=U.findIndex(u=>u.id===b.dataset.u);if(!isOpen(i)){cur=b.dataset.u;tab="test";}else{cur=b.dataset.u;tab="lecon"}setView("parcours");try{localStorage.setItem(KEY+".pos",JSON.stringify({cur}))}catch(e){}})}
+ $("route").innerHTML=h;$("route").querySelectorAll(".stop").forEach(b=>b.onclick=()=>{const i=U.findIndex(u=>u.id===b.dataset.u);if(!isOpen(i)){cur=b.dataset.u;tab="test";}else{cur=b.dataset.u;tab="lecon"}setView("parcours");goTo(document.querySelector("#main .tabs")||$("main"));try{localStorage.setItem(KEY+".pos",JSON.stringify({cur}))}catch(e){}})}
 function renderSide(){const done=U.filter(u=>us(u.id).best>=80).length,pct=Math.round(done/U.length*100),C=2*Math.PI*34;
  const extra=[["first","Premier pas",S.xp>0],["streak3","3 jours",S.streak>=3],["streak7","7 jours",S.streak>=7],["xp500","500 XP",S.xp>=500],["xp2000","2000 XP",S.xp>=2000],["rue","Dans la rue",(S.badges||[]).includes("rue")],["verbs","Verbes",(S.badges||[]).includes("verbs")],["twins","Mots jumeaux",(S.badges||[]).includes("twins")]];
  const ub=U.map(u=>[u.id,u.t,us(u.id).best>=80]);
  $("side").innerHTML=`<div class="panel"><h2>Ta progression</h2><div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--soft)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--coral)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-family="Gabarito" font-weight="800" font-size="18" fill="var(--ink)">${pct}%</text></svg><div><div class="big">${done}<span class="note"> / ${U.length}</span></div><div class="note">étapes réussies</div><div class="note">Niveau : <b>${done<4?"A0":done<10?"A1":done<14?"A2":"B1"}</b></div></div></div></div>
- <div class="panel"><h2>Tes badges</h2><div class="badges">${ub.map(b=>`<div class="badge ${b[2]?"got":""}" title="${esc(b[1])}">${b[2]?"🎫":"·"}<br>${esc(b[1].split(" ")[0])}</div>`).join("")}${extra.map(b=>`<div class="badge ${b[2]?"got":""}">${b[2]?"⭐":"·"}<br>${b[1]}</div>`).join("")}</div></div>
+ <div class="panel"><h2>Tes badges</h2><div class="badges">${ub.map((b,i)=>`<div class="badge ${b[2]?"got":""}" title="${esc(b[1])}"><span><i>${b[2]?"🎫":i+1}</i>${esc(BSH[b[0]]||b[1])}</span></div>`).join("")}${extra.map(b=>`<div class="badge ${b[2]?"got":""}" title="${esc(b[1])}"><span><i>${b[2]?"⭐":"☆"}</i>${b[1]}</span></div>`).join("")}</div></div>
  <div class="panel"><h2>Recommencer</h2><p class="note">Tu t'es embrouillée ? Tu peux tout remettre à zéro, ou recommencer une seule étape depuis sa page.</p><div id="rz"><button class="btn alt" id="rzb">Tout recommencer</button></div></div>`;
  $("rzb").onclick=()=>{$("rz").innerHTML=`<div class="confirm"><b>Effacer toute ta progression ?</b><span class="note">XP, badges et scores seront remis à zéro.</span><div class="row"><button class="btn coral" id="rzy">Oui, tout effacer</button><button class="btn alt" id="rzn">Annuler</button></div></div>`;$("rzy").onclick=()=>{S=blank();save();cur=U[0].id;render()};$("rzn").onclick=renderSide}}
 
+function goTo(el){if(!el)return;requestAnimationFrame(()=>{const r=el.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.3)window.scrollTo({top:Math.max(0,scrollY+r.top-8),behavior:"smooth"})})}
+const BSH={hello:"Bonjour",numbers:"Nombres",objects:"Couleurs",family:"Famille",tobe:"Être",day:"Journée",food:"Café",city:"Ville",shop:"Courses",weather:"Météo",past:"Passé",future:"Futur",work:"Travail",health:"Santé",opinion:"Avis",phrasal:"Phrasal verbs"};
+function fitBadges(){const sps=[...document.querySelectorAll(".badge>span")];if(!sps.length)return;let f=12;const bad=()=>sps.some(sp=>{const b=sp.parentElement;return sp.scrollWidth>sp.clientWidth+0.5||sp.scrollHeight>b.clientHeight-8});const set=v=>sps.forEach(sp=>sp.style.fontSize=v+"px");set(f);while(f>7&&bad()){f-=.5;set(f)}}
+addEventListener("resize",()=>fitBadges());new MutationObserver(()=>{clearTimeout(window.__fb);window.__fb=setTimeout(fitBadges,30)}).observe(document.documentElement,{childList:true,subtree:true});
 function setView(v){view=v;document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));render()}
 function render(){renderStats();renderRoute();({parcours:renderUnit,astuces:renderRules,rue:renderRue,verbes:renderVerbs,revision:renderRevision})[view]()}
 
@@ -350,18 +376,18 @@ function renderUnit(){const i=U.findIndex(u=>u.id===cur),u=U[i],st=us(u.id),open
  if(!open&&tab!=="test")tab="test";
  $("main").innerHTML=`<section class="hero"><div class="herohead"><span class="tag">${u.lvl}</span><div style="flex:1"><h2>${i+1}. ${esc(u.t)}</h2><p>${esc(u.s)}${st.best?" · meilleur score "+st.best+" %":""}</p></div>${st.best>=80?'<span class="tag">🎫 Badge gagné</span>':""}</div>
  <div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${tab===t[0]}" ${!open&&t[0]!=="test"?"disabled":""}>${t[1]}</button>`).join("")}</div><div class="body" id="ub"></div></section>`;
- $("main").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(b.disabled)return;tab=b.dataset.t;renderUnit()});
+ $("main").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(b.disabled)return;tab=b.dataset.t;renderUnit();goTo(document.querySelector("#main .tabs"))});
  const ub=$("ub");
  if(!open){ub.innerHTML=`<p>Cette étape s'ouvre quand tu réussis le test de l'étape précédente avec <b>80 %</b>. Tu connais déjà ? Passe directement le test de cette étape pour la débloquer.</p><div class="row"><button class="btn" id="go">Passer le test</button><button class="btn alt" id="ul">Tout débloquer</button></div>`;$("go").onclick=()=>startQuiz(u,"test");$("ul").onclick=()=>{S.unlockAll=true;save();render()};return}
  if(tab==="lecon"){ub.innerHTML=`<div class="cols"><div class="gram"><h3>${esc(u.g.t)}</h3>${u.g.p.map(p=>`<p>${p}</p>`).join("")}</div><div><h3 style="font-size:18px;margin-bottom:6px">Exemples à écouter</h3>${u.g.ex.map((e,k)=>{const [en,fr]=e.split("|");return`<div class="ex2"><button class="spk" data-say="${esc(en)}" aria-label="Écouter">${sp}</button><div class="t"><b>${esc(en)}</b><span>${esc(fr)}</span></div></div>`}).join("")}<div class="row" style="margin-top:14px"><button class="btn" id="nx">Voir le vocabulaire →</button></div></div></div>`;$("nx").onclick=()=>{tab="mots";renderUnit()}}
  if(tab==="mots"){ub.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="note">Clique sur le haut-parleur pour écouter, puis répète à voix haute.</span><button class="btn alt" id="all">▶ Tout écouter</button></div><div class="cols">${u.w.map(word).map(w=>`<div class="word"><button class="spk" data-say="${esc(w.en)}" aria-label="Écouter ${esc(w.en)}">${sp}</button><div><b>${esc(w.en)}</b><div class="fr">${esc(w.fr)}</div></div><div class="ex"><button class="mini" data-say="${esc(w.ex)}" aria-label="Écouter l'exemple">${sp}</button> ${esc(w.ex)}</div></div>`).join("")}</div>`;
-  $("all").onclick=async()=>{if(tts){try{await tts.speak(u.w.map(word).map(w=>({text:w.en+".",rate:.85})),{language:"en"})}catch(e){}}else for(const w of u.w.map(word)){await say(w.en);await new Promise(r=>setTimeout(r,1300))}}}
+  $("all").onclick=async()=>{if(tts){try{await tts.speak(u.w.map(word).map(w=>({text:w.en+".",rate:.85})),{language:"en"})}catch(e){}}else for(const w of u.w.map(word)){await say(w.en);await new Promise(r=>setTimeout(r,500))}}}
  if(tab==="dialogue"){ub.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="note">Écoute la conversation, puis joue le rôle de B à voix haute.</span><div class="row"><button class="btn alt" id="tr">Masquer la traduction</button><button class="btn" id="pl">▶ Écouter tout</button></div></div><div class="dlg" id="dl">${u.d.map(l=>{const [w,en,fr]=l.split("|");return`<div class="line ${w==="B"?"b":""}"><button class="spk" data-say="${esc(en)}">${sp}</button><div class="bub"><div class="who">${w==="A"?"A":"B (toi)"}</div>${esc(en)}<span class="tfr">${esc(fr)}</span></div></div>`}).join("")}</div>`;
   let hid=false;$("tr").onclick=()=>{hid=!hid;$("dl").querySelectorAll(".tfr").forEach(s=>s.hidden=hid);$("tr").textContent=hid?"Afficher la traduction":"Masquer la traduction"};
-  $("pl").onclick=async()=>{const lines=u.d.map(l=>{const [w,en]=l.split("|");return{text:en,voice:w==="A"?"rounded":"airy"}});if(tts){try{await tts.speak(lines,{language:"en"})}catch(e){}}else for(const l of lines){await say(l.text);await new Promise(r=>setTimeout(r,2600))}}}
+  $("pl").onclick=async()=>{const lines=u.d.map(l=>{const [w,en]=l.split("|");return{text:en,voice:w==="A"?"rounded":"airy"}});if(tts){try{await tts.speak(lines,{language:"en"})}catch(e){}}else for(const l of lines){await say(l.text);await new Promise(r=>setTimeout(r,600))}}}
  if(tab==="pratique"){const ty=[["qcm","Choisis le sens","Anglais → français"],["qcmr","Trouve le mot","Français → anglais"],["ecoute","Écoute et choisis","Compréhension orale"],["ecris","Écris le mot","Orthographe"],["dictee","Dictée","Écoute et écris"],["ordre","Remets dans l'ordre","Construire une phrase"],["gram","Grammaire","Questions sur la leçon"],["parle","Répète à voix haute","Prononciation"]];
   ub.innerHTML=`<p class="note" style="margin-top:0">Choisis un exercice. Chaque bonne réponse rapporte 10 XP.</p><div class="ex-types">${ty.map(t=>`<button class="etype" data-e="${t[0]}"><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div><div class="row" style="margin-top:16px"><button class="btn alt" id="rs">Recommencer cette étape</button></div><div id="rsc"></div>`;
-  ub.querySelectorAll(".etype").forEach(b=>b.onclick=()=>startQuiz(u,b.dataset.e));
+  ub.querySelectorAll(".etype").forEach(b=>b.onclick=()=>{startQuiz(u,b.dataset.e);goTo($("ub"))});
   $("rs").onclick=()=>{$("rsc").innerHTML=`<div class="confirm" style="margin-top:10px"><b>Remettre « ${esc(u.t)} » à zéro ?</b><div class="row"><button class="btn coral" id="rsy">Oui</button><button class="btn alt" id="rsn">Annuler</button></div></div>`;$("rsy").onclick=()=>{S.units[u.id]={best:0,seen:{}};save();tab="lecon";render()};$("rsn").onclick=()=>$("rsc").innerHTML=""}}
  if(tab==="test"){ub.innerHTML=`<div class="cols"><div><h3 style="font-size:24px">Test final : 12 questions</h3><p>Un mélange de tout : sens, écriture, écoute, grammaire et phrases. Obtiens <b>80 %</b> pour gagner le badge 🎫 et ouvrir l'étape suivante.</p><button class="btn coral" id="gt">Commencer le test</button></div><div class="gram"><h3>Ton meilleur score</h3><div class="big">${st.best||0} %</div><p class="note">Tu peux repasser le test autant de fois que tu veux.</p></div></div>`;$("gt").onclick=()=>startQuiz(u,"test")}
 }
