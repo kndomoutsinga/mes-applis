@@ -332,9 +332,11 @@ function match(ans,target){const a=norm(ans);return target.split("/").map(t=>nor
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 let AUD={};const player=new Audio();player.preload="auto";player.setAttribute("playsinline","");
-try{fetch("audio-map.json").then(r=>r.ok?r.json():{}).then(m=>{AUD=m||{};setTimeout(precacheAudio,4000)}).catch(()=>{})}catch(e){}
-async function precacheAudio(){try{if(!("caches" in window)||!navigator.onLine)return;const c=await caches.open("audio-english-v1");const hs=[...new Set(Object.values(AUD))];let i=0;const next=async()=>{while(i<hs.length){const u="audio/"+hs[i++]+".mp3";try{if(!(await c.match(u)))await c.add(u)}catch(e){}}};await Promise.all([next(),next(),next(),next()])}catch(e){}}
-function playClip(h,rate){return new Promise(res=>{let done=false;const end=ok=>{if(done)return;done=true;res(ok)};try{player.pause();player.src="audio/"+h+".mp3";player.playbackRate=(rate&&rate<.85)?.9:1;player.onended=()=>end(true);player.onerror=()=>end(false);const pr=player.play();if(pr&&pr.catch)pr.catch(()=>end(false))}catch(e){end(false)}})}
+try{fetch("audio-map.json").then(r=>r.ok?r.json():{}).then(m=>{AUD=m||{};loadPacks()}).catch(()=>{})}catch(e){}
+const PACK={};let packsLoading=null;
+function loadPacks(){if(packsLoading)return packsLoading;packsLoading=(async()=>{try{caches.delete("audio-english-v1")}catch(e){}for(const n of ["audio-pack-0.json","audio-pack-1.json"]){try{let r=null,c=null;if("caches" in window){c=await caches.open("audio-english-v2");r=await c.match(n)}if(!r){r=await fetch(n);if(r.ok&&c)await c.put(n,r.clone())}if(r&&r.ok)Object.assign(PACK,await r.json())}catch(e){}}})();return packsLoading}
+async function precacheAudio(){loadPacks()}
+function playClip(h,rate){return new Promise(res=>{let done=false;const end=ok=>{if(done)return;done=true;res(ok)};try{player.pause();if(!PACK[h]){end(false);return}player.src="data:audio/mpeg;base64,"+PACK[h];player.playbackRate=(rate&&rate<.85)?.9:1;player.onended=()=>end(true);player.onerror=()=>end(false);const pr=player.play();if(pr&&pr.catch)pr.catch(()=>end(false))}catch(e){end(false)}})}
 async function say(text,rate){if(tts){try{await tts.speak(text,{language:"en",rate:rate||0.9});return}catch(e){if(e&&e.code==="not_granted")tts=null;else return}}
  const h=AUD[String(text).trim()];if(h){unlockAudio();if(await playClip(h,rate))return}
  return sayVoice(text,rate)}
