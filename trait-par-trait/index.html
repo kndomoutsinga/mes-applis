@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Trait par Trait</title>
+<meta name="claude:search" content="Application pour apprendre à dessiner pas à pas, sur tablette ou téléphone. Des leçons animées montrent chaque étape à côté d'une feuille où l'on dessine au stylet, avec un mode calque. Échauffements notés, feuille libre et carnet de dessins, dans un style de carnet de croquis.">
+<meta name="description" content="Apprendre à dessiner pas à pas, sur tablette et téléphone.">
+<meta name="theme-color" content="#f3eadb">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Trait par Trait">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(fonts/caveat-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
+:root{
+  --bg:#f3eadb;--sheet:#fffaf1;--ink:#2b2730;--ink2:#625a66;--ink3:#8f8691;--line:#e4d6bf;--line2:#d6c4a6;
+  --terra:#c8553d;--ochre:#d99a2b;--sage:#5f8a63;--blue:#4f6d8f;--plum:#7a5c8e;--teal:#2f7f86;--rose:#b4566f;
+  --acc:var(--terra);--r:16px;--sh:0 1px 0 rgba(80,50,20,.05),0 10px 26px -18px rgba(80,50,20,.45);
+  --serif:Fraunces,Georgia,serif;--hand:Caveat,'Comic Sans MS',cursive;--sans:Nunito,-apple-system,'Segoe UI',sans-serif;
+  --vh:1vh;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{font-family:var(--sans);font-weight:500;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.45;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.01em;line-height:1.15}
+p{margin:0}
+.hand{font-family:var(--hand);font-weight:600}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+
+/* ---------- en-tête et onglets ---------- */
+.top{position:sticky;top:0;z-index:20;padding:calc(10px + var(--safe-t)) 18px 0;background:linear-gradient(var(--bg) 82%,rgba(243,234,219,0))}
+.top-row{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand svg{width:38px;height:38px}
+.brand b{font-family:var(--serif);font-size:21px;font-weight:600;white-space:nowrap}
+.brand i{font-family:var(--hand);font-style:normal;font-size:19px;color:var(--terra);margin-left:2px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end;padding:4px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;font-weight:700;font-size:15px;color:var(--ink2);white-space:nowrap}
+.tab svg{width:18px;height:18px}
+.tab.on{background:var(--ink);color:var(--sheet)}
+.icon-btn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.icon-btn svg{width:22px;height:22px}
+.icon-btn:active{background:rgba(0,0,0,.06)}
+@media (max-width:760px){
+  .top-row{flex-wrap:wrap;gap:4px}
+  .tabs{order:3;flex-basis:100%;justify-content:flex-start;margin:0 -18px;padding:6px 18px}
+  .brand b{font-size:19px}
+  .brand{margin-right:auto}
+}
+
+main{max-width:1240px;margin:0 auto;padding:8px 18px calc(28px + var(--safe-b))}
+
+/* ---------- cartes ---------- */
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;position:relative}
+.tape::before{content:'';position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(217,154,43,.32);transform:rotate(-3deg);border-left:2px dotted rgba(255,255,255,.5);border-right:2px dotted rgba(255,255,255,.5)}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:15.5px;background:var(--ink);color:var(--sheet);white-space:nowrap;min-height:44px}
+.btn svg{width:18px;height:18px}
+.btn.soft{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}
+.btn.acc{background:var(--acc)}
+.btn.small{padding:8px 12px;min-height:38px;font-size:14.5px}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.05);color:var(--ink2)}
+
+/* ---------- accueil ---------- */
+.home{display:grid;gap:18px;grid-template-columns:1.35fr 1fr 1fr;grid-template-areas:"hero hero side" "next warm prog" "tip carnet prog"}
+.hero{grid-area:hero;display:grid;grid-template-columns:1fr 230px;gap:16px;align-items:center;padding:26px 28px;overflow:hidden}
+.hero h1{font-size:clamp(30px,4.2vw,46px)}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--terra)}
+.hero p{color:var(--ink2);margin-top:10px;max-width:46ch}
+.hero .hand{font-size:24px;color:var(--terra);margin-top:6px}
+.hero-art{background:var(--sheet);border-radius:12px;aspect-ratio:1;border:1px dashed var(--line2)}
+.hero .btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.side{grid-area:side;display:flex;flex-direction:column;gap:12px;background:#2b2730;color:#f6efe3;border:0}
+.side h3{font-size:20px}
+.side p{color:#d9cfc2;font-size:15px}
+.side .kicker{color:#b7aca0}
+.side ul{margin:0;padding-left:18px;color:#e9e0d3;font-size:14.5px;display:grid;gap:6px}
+.next{grid-area:next}.warm{grid-area:warm}.prog{grid-area:prog}.tipc{grid-area:tip}.carnetc{grid-area:carnet}
+.next-in{display:flex;gap:14px;align-items:center;margin-top:10px}
+.thumb{width:96px;height:96px;flex:none;border-radius:12px;background:var(--sheet);border:1px solid var(--line);padding:4px}
+.next h3,.warm h3,.prog h3,.tipc h3,.carnetc h3{font-size:20px;margin-top:4px}
+.muted{color:var(--ink2);font-size:14.5px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stat{background:var(--bg);border-radius:12px;padding:10px 12px}
+.stat b{font-family:var(--serif);font-size:26px;display:block}
+.stat span{font-size:13px;color:var(--ink2)}
+.chbars{display:grid;gap:8px;margin-top:6px}
+.chbar{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center;font-size:13.5px}
+.chbar .bar{grid-column:1/-1;height:7px;border-radius:9px;background:var(--bg);overflow:hidden}
+.chbar .bar i{display:block;height:100%;border-radius:9px}
+.tipc .hand{font-size:23px;line-height:1.2;margin-top:8px;color:var(--ink)}
+.carnet-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.carnet-mini img,.carnet-mini div{width:100%;aspect-ratio:1;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:var(--bg)}
+@media (max-width:1020px){
+  .home{grid-template-columns:1fr 1fr;grid-template-areas:"hero hero" "next warm" "side prog" "tip carnet"}
+}
+@media (max-width:640px){
+  .home{grid-template-columns:1fr;grid-template-areas:"hero" "next" "warm" "prog" "side" "tip" "carnet"}
+  .hero{grid-template-columns:1fr;padding:22px}
+  .hero-art{width:150px;justify-self:center;order:-1}
+}
+
+/* ---------- liste des leçons ---------- */
+.lessons{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}
+.chlist{position:sticky;top:76px;display:flex;flex-direction:column;gap:6px}
+.chbtn{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;font-weight:700;font-size:15px;color:var(--ink2)}
+.chbtn .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--hand);font-size:20px;color:#fff;flex:none}
+.chbtn small{display:block;font-weight:500;font-size:12.5px;color:var(--ink3)}
+.chbtn.on{background:var(--sheet);color:var(--ink);box-shadow:var(--sh);border:1px solid var(--line)}
+.chhead{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+.chhead h2{font-size:28px}
+.chhead p{color:var(--ink2);max-width:60ch;margin-top:4px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.lcard{text-align:left;display:flex;flex-direction:column;padding:12px;gap:10px;transition:transform .15s}
+.lcard:active{transform:scale(.98)}
+.lcard .art{aspect-ratio:1;border-radius:10px;background:var(--sheet);border:1px solid var(--line);padding:10px;position:relative}
+.lcard h3{font-size:17.5px}
+.lcard .meta{display:flex;gap:6px;flex-wrap:wrap}
+.done-badge{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;transform:rotate(-8deg)}
+.done-badge svg{width:17px;height:17px}
+@media (max-width:820px){
+  .lessons{grid-template-columns:1fr}
+  .chlist{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 6px}
+  .chlist::-webkit-scrollbar{display:none}
+  .chbtn{flex:none}
+  .chbtn small{display:none}
+  .lgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+}
+
+/* ---------- espace de travail (leçon, libre, exercice) ---------- */
+body.ws-mode .top{display:none}
+body.ws-mode main{max-width:none;padding:0}
+.ws{height:calc(var(--vh)*100);display:flex;flex-direction:column;padding-top:var(--safe-t);padding-bottom:var(--safe-b)}
+.ws-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;flex:none;min-height:56px}
+.ws-bar .ttl{flex:1;min-width:0}
+.ws-bar .ttl h2{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-bar .ttl .kicker{font-size:11.5px}
+.dots{display:flex;gap:5px;flex:none}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.dots i.on{background:var(--acc);width:22px;border-radius:9px}
+.dots i.past{background:var(--ink2)}
+.ws-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(290px,36%) 1fr;gap:14px;padding:0 14px 12px}
+body.lefty .ws-body{grid-template-columns:1fr minmax(290px,36%)}
+body.lefty .guide-pane{order:2}
+.guide-pane{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.guide-card{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);position:relative;aspect-ratio:1;max-height:48vh;align-self:center;width:100%;max-width:48vh}
+.guide-card svg{width:100%;height:100%}
+.replay{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;background:rgba(43,39,48,.86);color:#fff;font-weight:700;font-size:13.5px}
+.replay svg{width:15px;height:15px}
+.step-text{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.step-text .num{font-family:var(--hand);font-size:22px;color:var(--acc);line-height:1}
+.step-text h3{font-size:20px;margin:2px 0 6px}
+.step-text p{color:var(--ink);font-size:15.5px}
+.note{margin-top:12px;background:#fdf0c9;border-radius:4px 14px 4px 14px;padding:9px 12px 10px;font-family:var(--hand);font-size:21px;line-height:1.15;color:#4a3d1e;transform:rotate(-.6deg)}
+.step-nav{display:flex;gap:10px}
+.step-nav .btn{flex:1;min-width:0}
+@media (max-width:480px){.step-nav .lg{display:none}.step-nav .btn{padding:8px}}
+.paper-pane{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.paper-holder{flex:1;min-height:0;display:grid;place-items:center}
+.paper{position:relative;background:var(--sheet);border-radius:6px;box-shadow:0 1px 2px rgba(60,40,20,.12),0 18px 40px -24px rgba(60,40,20,.55);overflow:hidden;touch-action:none}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--sheet)}
+.stage canvas,.stage .ov,.stage .symax,.layers{position:absolute;inset:0;width:100%;height:100%}
+.stage .ov,.stage .symax,.stage canvas{pointer-events:none}
+.stage .symax{display:none}.paper.sym .symax{display:block}
+.fitbtn{position:absolute;right:10px;bottom:10px;display:none;padding:8px 14px;border-radius:10px;background:rgba(43,39,48,.86);color:#fff;font-weight:700;font-size:14px;z-index:3}
+.paper.zoomed .fitbtn{display:block}
+.paper.grid-carreaux .stage{background-image:linear-gradient(rgba(79,109,143,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(79,109,143,.13) 1px,transparent 1px);background-size:5% 5%}
+.paper.grid-points .stage{background-image:radial-gradient(rgba(79,109,143,.35) 1.2px,transparent 1.6px);background-size:5% 5%;background-position:-2.5% -2.5%}
+.paper-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.seg{display:inline-flex;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{padding:7px 11px;border-radius:9px;font-weight:700;font-size:14px;color:var(--ink2);display:flex;gap:6px;align-items:center;min-height:36px}
+.seg button svg{width:17px;height:17px}
+.seg button.on{background:var(--ink);color:var(--sheet)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:28px;background:transparent;width:110px}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);margin-top:-8.5px;border:3px solid var(--sheet);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:var(--line2)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--sheet)}
+
+/* barre d'outils */
+.toolbar{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:6px 8px;flex:none;box-shadow:var(--sh)}
+.toolbar::-webkit-scrollbar{display:none}
+.tb-group{display:flex;align-items:center;gap:4px;flex:none}
+.tb-sep{width:1px;height:28px;background:var(--line);flex:none}
+.tool{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;flex:none;color:var(--ink2);position:relative}
+.tool svg{width:27px;height:27px}
+.tool.on,.tb-brush.on{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tool:active{background:var(--bg)}
+.tool[disabled]{opacity:.3}
+.tb-brush{display:flex;align-items:center;gap:6px;height:46px;padding:0 8px 0 6px;border-radius:11px;flex:none;font-weight:700;font-size:14px;white-space:nowrap}
+.tb-brush .bi svg{width:30px;height:30px}.tb-brush>svg{width:16px;height:16px;color:var(--ink3)}
+.lay-btn em{position:absolute;top:3px;right:2px;min-width:17px;height:17px;border-radius:9px;background:var(--ink);color:#fff;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.sl{display:flex;align-items:center;gap:2px}
+.sliders input[type=range]{width:92px}
+.op-ico{width:26px;height:26px;display:grid;place-items:center;flex:none;border-radius:6px;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/10px 10px}
+.op-ico i{width:18px;height:18px;border-radius:50%;display:block}
+.cur-color{width:44px;height:44px;border-radius:50%;flex:none;padding:3px;background:conic-gradient(#e94b3c,#f2c14e,#5f8a63,#2f7f86,#4f6d8f,#7a5c8e,#e94b3c)}
+.cur-color i{display:block;width:100%;height:100%;border-radius:50%;border:3px solid var(--sheet)}
+.quick{display:flex;gap:4px}
+.sw{width:30px;height:30px;border-radius:50%;flex:none;border:3px solid var(--sheet);box-shadow:0 0 0 1px var(--line2)}
+.sw.on{box-shadow:0 0 0 2.5px var(--ink)}
+.size-dot{width:30px;height:30px;display:grid;place-items:center;flex:none}
+.size-dot i{display:block;border-radius:50%;background:var(--ink)}
+@media (max-width:600px){.tb-brush .bn{display:none}.sliders input[type=range]{width:78px}}
+
+/* fenêtres d'outils */
+.pop-shield{position:fixed;inset:0;z-index:40}
+.pop{position:fixed;z-index:41;background:var(--sheet);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -20px rgba(43,39,48,.55);overflow:auto;animation:fade .15s}
+.pop.sheet{left:0;right:0;bottom:0;max-height:78vh;border-radius:20px 20px 0 0;padding-bottom:var(--safe-b)}
+.pop-in{padding:6px 14px 16px}
+.pop-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--sheet);z-index:1;padding:4px 0}
+.pop-head b{font-family:var(--serif);font-size:18px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 12px}
+.bcard{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;gap:2px 8px;align-items:center;text-align:left;padding:8px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+.bcard.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.bcard .bico svg{width:32px;height:32px}
+.bcard b{font-size:13.5px;line-height:1.2}
+.bcard .bprev{grid-column:1/-1;overflow:hidden;border-radius:8px;background:var(--sheet)}
+.bcard .bprev canvas{width:100%!important;height:40px!important}
+.shapes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-top:6px}
+.shapes .bcard{grid-template-columns:1fr;justify-items:center;text-align:center}
+.shapes .bico svg{color:var(--ink)}
+.pan-color .cp-top{display:grid;grid-template-columns:1fr 92px;gap:10px;margin-top:6px}
+.sv{position:relative;aspect-ratio:1.45;border-radius:12px;overflow:hidden;touch-action:none;cursor:crosshair}
+.sv canvas{width:100%;height:100%;display:block}
+.svk,.huek{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.3);pointer-events:none}
+.hue{position:relative;height:26px;border-radius:13px;margin-top:12px;touch-action:none;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.huek{top:50%}
+.cp-side{display:flex;flex-direction:column;gap:10px}
+.cur-sw{display:grid;grid-template-rows:1fr 1fr;height:74px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.hexl{font-size:12px;font-weight:700;color:var(--ink3);display:grid;gap:3px}
+.hex{width:100%;font:700 15px var(--sans);padding:7px 8px;border-radius:9px;border:1.5px solid var(--line2);background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text;text-transform:lowercase}
+.sws{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sws .sw{width:34px;height:34px}
+.pal-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:12px}
+.pal-tabs button{flex:none;padding:6px 11px;border-radius:999px;font-weight:700;font-size:13px;color:var(--ink2)}
+.pal-tabs button.on{background:var(--ink);color:#fff}
+.lay-acts{display:flex;justify-content:flex-end;margin:6px 0 8px}
+.lay-list{display:grid;gap:8px}
+.lay{display:grid;grid-template-columns:34px 56px minmax(0,1fr);grid-template-rows:auto auto;gap:6px 8px;align-items:center;padding:8px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+.lay.on{border-color:var(--acc,#c8553d);box-shadow:0 0 0 1.5px var(--acc,#c8553d)}
+.lay-eye{width:34px;height:34px;display:grid;place-items:center;border-radius:9px}
+.lay-eye svg{width:20px;height:20px}.lay-eye.off{color:var(--ink3)}
+.lay-thumb canvas{width:56px;height:56px;border-radius:6px;border:1px solid var(--line);display:block}
+.lay-name{width:100%;font:700 14.5px var(--sans);border:0;background:transparent;color:var(--ink);padding:2px 0;-webkit-user-select:text;user-select:text}
+.lay-op{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3)}
+.lay-op input{flex:1;min-width:0;width:auto}
+.lay-btns{grid-column:1/-1;display:flex;gap:4px;justify-content:flex-end}
+.lay-btns button{width:38px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--ink2);background:var(--bg)}
+.lay-btns svg{width:18px;height:18px}
+/* panneau fixe (feuille libre, grand écran) */
+.dock{display:none}
+@media (min-width:1100px) and (orientation:landscape){
+  .free-body{grid-template-columns:1fr 360px!important}
+  .dock{display:flex;flex-direction:column;min-height:0;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+  .dock-tabs{display:flex;padding:6px;gap:4px;border-bottom:1px solid var(--line)}
+  .dock-tabs button{flex:1;padding:9px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--ink2)}
+  .dock-tabs button.on{background:var(--ink);color:#fff}
+  .dock-body{flex:1;overflow:auto;padding:8px 14px 16px}
+  .dock .bgrid{grid-template-columns:1fr 1fr}
+}
+.free-body{grid-template-columns:1fr}
+/* tablette en portrait, téléphone */
+@media (max-width:900px),(orientation:portrait){
+  .ws-body{display:flex;flex-direction:column;gap:10px;padding:0 10px 10px}
+  .paper-pane{flex:1}
+  .guide-pane{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:10px;overflow:visible}
+  body.lefty .guide-pane{order:0}
+  .guide-card{grid-row:1/3;width:clamp(118px,26vw,230px);max-width:none;max-height:none;align-self:start}
+  .step-text{padding:10px 12px;max-height:clamp(120px,22vh,230px);overflow:auto}
+  .step-text h3{font-size:17.5px}
+  .step-text p{font-size:14.5px}
+  .note{font-size:19px;margin-top:8px}
+  .step-nav .btn{min-height:40px;padding:8px 10px;font-size:14px}
+  .replay{padding:5px 8px;font-size:12px}
+  .replay span{display:none}
+}
+@media (max-width:420px){
+  .dots{display:none}
+  .tool{width:42px;height:42px}
+}
+/* téléphone couché */
+@media (max-height:520px) and (orientation:landscape){
+  .ws-body{display:grid;grid-template-columns:minmax(220px,34%) 1fr;padding:0 10px 8px}
+  .guide-pane{display:flex;overflow:auto}
+  .guide-card{width:100%;max-width:200px}
+  .ws-bar{min-height:46px;padding:4px 10px}
+  .toolbar{padding:3px 6px}
+  .tool{width:40px;height:40px}
+}
+
+/* ---------- échauffements ---------- */
+.warm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.wcard{display:flex;flex-direction:column;gap:10px;text-align:left}
+.wcard .art{height:120px;border-radius:12px;background:var(--bg);display:grid;place-items:center}
+.wcard .art svg{height:100px}
+.spark{display:flex;align-items:flex-end;gap:4px;height:42px}
+.spark i{flex:1;border-radius:4px 4px 1px 1px;background:var(--line2);min-height:3px}
+.spark i:last-child{background:var(--acc)}
+.score-float{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--sheet);padding:8px 16px;border-radius:999px;font-weight:700;font-size:16px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
+.score-float.show{opacity:1}
+.ex-side{display:flex;flex-direction:column;gap:12px}
+.bigscore{font-family:var(--serif);font-size:54px;line-height:1}
+.round-list{display:flex;gap:5px;flex-wrap:wrap}
+.round-list i{min-width:34px;padding:4px 6px;text-align:center;border-radius:8px;background:var(--bg);font-style:normal;font-weight:700;font-size:13px}
+
+/* ---------- carnet ---------- */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.citem{padding:8px;text-align:left}
+.citem img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;background:var(--bg)}
+.citem b{display:block;font-size:14.5px;margin:8px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.citem span{font-size:12.5px;color:var(--ink3);margin:0 2px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.compare figure{margin:0}
+.compare img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.compare figcaption{font-family:var(--hand);font-size:22px;text-align:center}
+.empty{text-align:center;padding:40px 20px;color:var(--ink2)}
+.empty svg{width:120px;margin:0 auto 10px}
+@media (max-width:640px){.cgrid{grid-template-columns:repeat(2,1fr);gap:10px}}
+
+/* ---------- fenêtres ---------- */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(43,39,48,.45);display:grid;place-items:center;padding:18px;animation:fade .18s}
+.modal .box{background:var(--sheet);border-radius:20px;max-width:560px;width:100%;max-height:calc(var(--vh)*90);overflow:auto;padding:22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.modal .box.wide{max-width:780px}
+.modal h2{font-size:23px;margin-bottom:12px}
+.modal .row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.modal .row p{font-size:14px;color:var(--ink2)}
+.modal .row b{display:block}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.modal img{width:100%;border-radius:12px;display:block}
+.switch{width:52px;height:30px;border-radius:30px;background:var(--line2);position:relative;flex:none;transition:background .2s}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch.on{background:var(--sage)}
+.switch.on::after{transform:translateX(22px)}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translate(-50%,20px);background:var(--ink);color:var(--sheet);padding:11px 18px;border-radius:12px;font-weight:700;font-size:15px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:55}
+@keyframes fade{from{opacity:0}}
+.page-title{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:6px 0 16px;flex-wrap:wrap}
+.page-title h1{font-size:32px}
+.page-title p{color:var(--ink2);margin-top:4px}
+@media (max-width:640px){.page-title h1{font-size:26px}}
+@media (max-width:900px),(orientation:portrait){
+  .guide-pane.ex-side{display:flex;flex-direction:row;gap:10px}
+  .ex-side .step-text{flex:1.6}
+  .ex-side .card{flex:1;padding:10px 12px}
+  .ex-side .bigscore{font-size:36px}
+}
+@media (max-width:520px){ .ex-side .note{display:none} .ex-side .round-list i{min-width:28px;font-size:12px} }
+.tb-br{display:none}
+.lay-acts{gap:8px;flex-wrap:wrap}
+@media (max-width:700px){
+  .toolbar{flex-wrap:wrap;justify-content:center;row-gap:4px;column-gap:6px;padding:4px 6px}
+  .toolbar .tb-sep{display:none}
+  .tb-br{display:block;flex-basis:100%;height:0}
+  .tool{width:38px;height:38px}.tool svg{width:24px;height:24px}
+  .tb-brush{height:38px;padding:0 4px}.tb-brush .bi svg{width:27px;height:27px}
+  .cur-color{width:36px;height:36px}
+  .quick .sw:nth-child(n+4){display:none}
+  .quick .sw{width:26px;height:26px}
+  .sliders input[type=range]{width:62px}
+  .tb-clear{display:none}
+  .g-col,.g-sl,.g-lay{gap:3px}
+}
+/* téléphone couché : outils en haut, actions à droite */
+@media (max-height:520px) and (orientation:landscape){
+  .free-body{grid-template-columns:1fr!important}
+  .paper-pane{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:8px}
+  .paper-pane .toolbar{grid-column:1/-1}
+  .paper-actions{flex-direction:column;justify-content:center;align-items:stretch}
+  .paper-actions .seg{flex-direction:column}
+  .paper-actions input[type=range]{width:110px}
+}
+@media (max-width:430px){
+  .quick{display:none}
+  .sliders input[type=range]{width:58px}
+  .tool{width:35px;height:35px}.tool svg{width:23px;height:23px}
+  .tb-brush>svg{display:none}.tb-brush{height:35px}
+  .toolbar{column-gap:4px}
+}
+
+</style></head>
+<body><header class="top"></header><main id="view"></main>
+<script>
+/* perfect-freehand 1.2.3, (c) Steve Ruiz, licence MIT */
+(function(){const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*(.5-n))}const{min:a}=Math;function o(e,t,n){let r=a(1,t/n);return a(1,e+(a(1,1-r)-e)*(r*.275))}function s(e){return[-e[0],-e[1]]}function c(e,t){return[e[0]+t[0],e[1]+t[1]]}function l(e,t,n){return e[0]=t[0]+n[0],e[1]=t[1]+n[1],e}function u(e,t){return[e[0]-t[0],e[1]-t[1]]}function d(e,t,n){return e[0]=t[0]-n[0],e[1]=t[1]-n[1],e}function f(e,t){return[e[0]*t,e[1]*t]}function p(e,t,n){return e[0]=t[0]*n,e[1]=t[1]*n,e}function m(e,t){return[e[0]/t,e[1]/t]}function h(e){return[e[1],-e[0]]}function g(e,t){let n=t[0];return e[0]=t[1],e[1]=-n,e}function ee(e,t){return e[0]*t[0]+e[1]*t[1]}function _(e,t){return e[0]===t[0]&&e[1]===t[1]}function v(e){return Math.hypot(e[0],e[1])}function y(e,t){let n=e[0]-t[0],r=e[1]-t[1];return n*n+r*r}function b(e){return m(e,v(e))}function x(e,t){return Math.hypot(e[1]-t[1],e[0]-t[0])}function S(e,t,n){let r=Math.sin(n),i=Math.cos(n),a=e[0]-t[0],o=e[1]-t[1],s=a*i-o*r,c=a*r+o*i;return[s+t[0],c+t[1]]}function C(e,t,n,r){let i=Math.sin(r),a=Math.cos(r),o=t[0]-n[0],s=t[1]-n[1],c=o*a-s*i,l=o*i+s*a;return e[0]=c+n[0],e[1]=l+n[1],e}function w(e,t,n){return c(e,f(u(t,e),n))}function te(e,t,n,r){let i=n[0]-t[0],a=n[1]-t[1];return e[0]=t[0]+i*r,e[1]=t[1]+a*r,e}function T(e,t,n){return c(e,f(t,n))}const E=[0,0],D=[0,0],O=[0,0];function k(e,n){let r=T(e,b(h(u(e,c(e,[1,1])))),-n),i=[],a=1/13;for(let n=a;n<=1;n+=a)i.push(S(r,e,t*2*n));return i}function A(e,n,r){let i=[],a=1/r;for(let r=a;r<=1;r+=a)i.push(S(n,e,t*r));return i}function j(e,t,n){let r=u(t,n),i=f(r,.5),a=f(r,.51);return[u(e,i),u(e,a),c(e,a),c(e,i)]}function M(e,n,r,i){let a=[],o=T(e,n,r),s=1/i;for(let n=s;n<1;n+=s)a.push(S(o,e,t*3*n));return a}function ne(e,t,n){return[c(e,f(t,n)),c(e,f(t,n*.99)),u(e,f(t,n*.99)),u(e,f(t,n))]}function N(e,t,n){return e===!1||e===void 0?0:e===!0?Math.max(t,n):e}function re(e,t,n){return e.slice(0,10).reduce((e,r)=>{let i=r.pressure;return t&&(i=o(e,r.distance,n)),(e+i)/2},e[0].pressure)}function P(e,n={}){let{size:r=16,smoothing:a=.5,thinning:f=.5,simulatePressure:m=!0,easing:_=e=>e,start:v={},end:b={},last:x=!1}=n,{cap:S=!0,easing:w=e=>e*(2-e)}=v,{cap:T=!0,easing:P=e=>--e*e*e+1}=b;if(e.length===0||r<=0)return[];let F=e[e.length-1].runningLength,I=N(v.taper,r,F),L=N(b.taper,r,F),R=(r*a)**2,z=[],B=[],V=re(e,m,r),H=i(r,f,e[e.length-1].pressure,_),U,W=e[0].vector,G=e[0].point,K=G,q=G,J=K,Y=!1;for(let n=0;n<e.length;n++){let{pressure:a}=e[n],{point:s,vector:h,distance:v,runningLength:b}=e[n],x=n===e.length-1;if(!x&&F-b<3)continue;f?(m&&(a=o(V,v,r)),H=i(r,f,a,_)):H=r/2,U===void 0&&(U=H);let S=b<I?w(b/I):1,T=F-b<L?P((F-b)/L):1;H=Math.max(.01,H*Math.min(S,T));let k=(x?e[n]:e[n+1]).vector,A=x?1:ee(h,k),j=ee(h,W)<0&&!Y,M=A!==null&&A<0;if(j||M){g(E,W),p(E,E,H);for(let e=0;e<=1;e+=.07692307692307693)d(D,s,E),C(D,D,s,t*e),q=[D[0],D[1]],z.push(q),l(O,s,E),C(O,O,s,t*-e),J=[O[0],O[1]],B.push(J);G=q,K=J,M&&(Y=!0);continue}if(Y=!1,x){g(E,h),p(E,E,H),z.push(u(s,E)),B.push(c(s,E));continue}te(E,k,h,A),g(E,E),p(E,E,H),d(D,s,E),q=[D[0],D[1]],(n<=1||y(G,q)>R)&&(z.push(q),G=q),l(O,s,E),J=[O[0],O[1]],(n<=1||y(K,J)>R)&&(B.push(J),K=J),V=a,W=h}let X=[e[0].point[0],e[0].point[1]],Z=e.length>1?[e[e.length-1].point[0],e[e.length-1].point[1]]:c(e[0].point,[1,1]),Q=[],$=[];if(e.length===1){if(!(I||L)||x)return k(X,U||H)}else{I||L&&e.length===1||(S?Q.push(...A(X,B[0],13)):Q.push(...j(X,z[0],B[0])));let t=h(s(e[e.length-1].vector));L||I&&e.length===1?$.push(Z):T?$.push(...M(Z,t,H,29)):$.push(...ne(Z,t,H))}return z.concat($,B.reverse(),Q)}const F=[0,0];function I(e){return e!=null&&e>=0}function L(e,t={}){let{streamline:i=.5,size:a=16,last:o=!1}=t;if(e.length===0)return[];let s=.15+(1-i)*.85,l=Array.isArray(e[0])?e:e.map(({x:e,y:t,pressure:r=n})=>[e,t,r]);if(l.length===2){let e=l[1];l=l.slice(0,-1);for(let t=1;t<5;t++)l.push(w(l[0],e,t/4))}l.length===1&&(l=[...l,[...c(l[0],r),...l[0].slice(2)]]);let u=[{point:[l[0][0],l[0][1]],pressure:I(l[0][2])?l[0][2]:.25,vector:[...r],distance:0,runningLength:0}],f=!1,p=0,m=u[0],h=l.length-1;for(let e=1;e<l.length;e++){let t=o&&e===h?[l[e][0],l[e][1]]:w(m.point,l[e],s);if(_(m.point,t))continue;let r=x(t,m.point);if(p+=r,e<h&&!f){if(p<a)continue;f=!0}d(F,m.point,t),m={point:t,pressure:I(l[e][2])?l[e][2]:n,vector:b(F),distance:r,runningLength:p},u.push(m)}return u[0].vector=u[1]?.vector||[0,0],u}function R(e,t={}){return P(L(e,t),t)}var z=R;
+
+window.PF={getStroke:R,getStrokePoints:L};})();
+</script>
+<script>
+/* ===== Trait par Trait : leçons ===== */
+/* Repère des dessins guides : carré 400 x 400 */
+const R = n => Math.round(n * 10) / 10;
+const L = d => ({ k: 'l', d });          // trait final
+const C = d => ({ k: 'c', d });          // trait de construction (léger, à effacer)
+const T = d => ({ k: 't', d });          // trait fin (détails, hachures)
+const F = (d, v) => ({ k: 'f', d, v });  // zone d'ombre (v = 0..1)
+const W = d => ({ k: 'w', d });          // zone laissée blanche
+const P = (x, y, r = 4) => ({ k: 'p', d: circ(x, y, r) }); // point
+
+function ell(cx, cy, rx, ry, rot = 0) {
+  const a = rot * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  const x1 = R(cx - rx * c), y1 = R(cy - rx * s), x2 = R(cx + rx * c), y2 = R(cy + rx * s);
+  return `M${x1} ${y1}A${rx} ${ry} ${rot} 1 0 ${x2} ${y2}A${rx} ${ry} ${rot} 1 0 ${x1} ${y1}`;
+}
+function circ(cx, cy, r) { return ell(cx, cy, r, r); }
+function rect(x, y, w, h) { return `M${x} ${y}H${x + w}V${y + h}H${x}Z`; }
+function poly(pts, close) { return 'M' + pts.map(p => R(p[0]) + ' ' + R(p[1])).join('L') + (close ? 'Z' : ''); }
+function seg(x1, y1, x2, y2) { return `M${R(x1)} ${R(y1)}L${R(x2)} ${R(y2)}`; }
+/* Catmull-Rom → courbes de Bézier : passe par tous les points */
+function smooth(pts, close) {
+  const p = close ? [pts[pts.length - 1], ...pts, pts[0], pts[1]] : [pts[0], ...pts, pts[pts.length - 1]];
+  let d = `M${R(p[1][0])} ${R(p[1][1])}`;
+  for (let i = 1; i < p.length - 2; i++) {
+    const [a, b, c2, e] = [p[i - 1], p[i], p[i + 1], p[i + 2]];
+    d += `C${R(b[0] + (c2[0] - a[0]) / 6)} ${R(b[1] + (c2[1] - a[1]) / 6)} ${R(c2[0] - (e[0] - b[0]) / 6)} ${R(c2[1] - (e[1] - b[1]) / 6)} ${R(c2[0])} ${R(c2[1])}`;
+  }
+  return d;
+}
+function wave(x0, x1, y, amp, n) {
+  const pts = []; for (let i = 0; i <= n * 8; i++) { const t = i / (n * 8); pts.push([x0 + (x1 - x0) * t, y - amp * Math.sin(t * n * 2 * Math.PI)]); }
+  return smooth(pts);
+}
+function spiral(cx, cy, r0, r1, turns) {
+  const pts = [], N = turns * 24; for (let i = 0; i <= N; i++) { const t = i / N, a = t * turns * 2 * Math.PI, r = r0 + (r1 - r0) * t; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+  return smooth(pts);
+}
+function loops(x0, x1, y, n, r) {
+  const pts = [], N = n * 16, k = (x1 - x0 - 2 * r) / (n * 2 * Math.PI);
+  for (let i = 0; i <= N; i++) { const t = Math.PI / 2 + i / N * n * 2 * Math.PI; pts.push([x0 + r + k * (t - Math.PI / 2) - r * Math.cos(t), y + r * Math.sin(t) - r]); }
+  return smooth(pts);
+}
+/* forme tournée autour d'un centre */
+function turn(pts, ang, cx, cy) {
+  const a = ang * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return pts.map(([x, y]) => [cx + x * c - y * s, cy + x * s + y * c]);
+}
+/* nuage / feuillage : bosses le long d'une ellipse */
+function cloud(cx, cy, rx, ry, n, bump) {
+  let d = '';
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * 2 * Math.PI, x = R(cx + rx * Math.cos(a)), y = R(cy + ry * Math.sin(a));
+    if (i === 0) d += `M${x} ${y}`; else d += `A${bump} ${bump} 0 0 1 ${x} ${y}`;
+  }
+  return d;
+}
+function mirror(d, cx) { return d.replace(/([ML])(-?[\d.]+) (-?[\d.]+)/g, (m, c, x, y) => c + R(2 * cx - x) + ' ' + y); }
+function hatch(x, y, w, h, gap, slope = 1) { // hachures diagonales dans un rectangle
+  let d = '';
+  for (let s = -h; s < w; s += gap) {
+    let x1 = x + s, y1 = y + h, x2 = x + s + h * slope, y2 = y;
+    if (x1 < x) { y1 = y + h - (x - x1) / slope; x1 = x; }
+    if (x2 > x + w) { y2 = y + (x2 - x - w) / slope; x2 = x + w; }
+    if (x2 > x1) d += seg(x1, y1, x2, y2);
+  }
+  return d;
+}
+
+const CHAPTERS = [
+  { id: 1, title: 'Apprivoiser le trait', color: '#c8553d', text: 'Avant de dessiner des choses, on apprend à ta main à faire des traits sûrs : droits, courbes, ronds.' },
+  { id: 2, title: 'Les formes de base', color: '#d99a2b', text: 'Tout ce qui existe peut se construire avec quelques formes : carré, cercle, cube, cylindre, cône.' },
+  { id: 3, title: 'Mes premiers dessins', color: '#5f8a63', text: 'On assemble les formes pour dessiner de vrais objets, pas à pas.' },
+  { id: 4, title: 'Les animaux', color: '#4f6d8f', text: 'Un animal, c\'est souvent un rond pour la tête, un ovale pour le corps, et des détails.' },
+  { id: 5, title: 'Lumière et ombre', color: '#7a5c8e', text: 'L\'ombre donne du volume. On apprend à voir d\'où vient la lumière.' },
+  { id: 6, title: 'La perspective', color: '#2f7f86', text: 'Faire paraître les choses proches ou lointaines avec une ligne d\'horizon et un point de fuite.' },
+  { id: 7, title: 'Les personnes', color: '#b4566f', text: 'Les proportions du corps et du visage, mesurées simplement, comme le font les dessinateurs.' }
+];
+
+const LESSONS = [
+/* ---------- Chapitre 1 ---------- */
+{ id: 'lignes', ch: 1, title: 'Les traits droits', min: 5,
+  intro: 'Ton premier exercice : faire des traits droits et réguliers. C\'est la base de tout. Ne cherche pas la perfection, cherche un geste fluide.',
+  steps: [
+  { t: 'Installe-toi bien', d: 'Pose ta tablette bien à plat ou un peu inclinée. Tiens ton stylet un peu plus loin de la pointe que pour écrire : ta main sera plus souple.', tip: 'Pour les grands traits, bouge tout le bras depuis l\'épaule, pas seulement le poignet.',
+    s: [L(seg(70, 80, 330, 80)), L(seg(70, 140, 330, 140)), L(seg(70, 200, 330, 200)), L(seg(70, 260, 330, 260)), L(seg(70, 320, 330, 320))] },
+  { t: 'Les traits verticaux', d: 'Trace maintenant des traits de haut en bas, bien parallèles. Regarde le point d\'arrivée, pas la pointe du stylet.', tip: 'La technique du fantôme : fais le geste 2 ou 3 fois au-dessus de l\'écran sans toucher, puis pose le stylet et trace.',
+    s: [T(seg(100, 60, 100, 340)), T(seg(160, 60, 160, 340)), T(seg(220, 60, 220, 340)), T(seg(280, 60, 280, 340))] },
+  { t: 'Les diagonales', d: 'Termine par des diagonales dans les deux sens. Elles forment un grillage.', tip: 'Un trait rapide est plus droit qu\'un trait lent. Ose aller vite !',
+    s: [T(seg(70, 120, 150, 40)), T(seg(70, 240, 270, 40)), T(seg(70, 360, 360, 70)), T(seg(190, 360, 360, 190)), T(seg(70, 60, 360, 350)), T(seg(70, 200, 230, 360))] }
+]},
+{ id: 'courbes', ch: 1, title: 'Courbes, vagues et spirales', min: 6,
+  intro: 'Les courbes demandent un geste souple et continu. On les travaille en s\'amusant, comme en maternelle.',
+  steps: [
+  { t: 'Les arcs', d: 'Trace des arcs les uns dans les autres, comme un arc-en-ciel. Pars de la gauche, monte, redescends à droite, sans t\'arrêter.', tip: 'Fais tourner ton bras autour du coude, comme un compas.',
+    s: [L('M80 170A120 120 0 0 1 320 170'), L('M110 170A90 90 0 0 1 290 170'), L('M140 170A60 60 0 0 1 260 170'), L('M170 170A30 30 0 0 1 230 170')] },
+  { t: 'Les vagues', d: 'Dessine deux lignes de vagues régulières. Garde la même hauteur pour toutes les bosses.', tip: 'Compte dans ta tête « haut, bas, haut, bas » pour garder le rythme.',
+    s: [L(wave(50, 350, 225, 18, 4)), L(wave(50, 350, 275, 12, 6))] },
+  { t: 'Les boucles et la spirale', d: 'Enchaîne des boucles comme des « e » attachés, puis une spirale qui part du centre et s\'agrandit.', tip: 'Si ta spirale se déforme, ralentis un peu, mais sans t\'arrêter.',
+    s: [L(loops(50, 210, 350, 4, 20)), L(spiral(300, 320, 3, 45, 3))] }
+]},
+{ id: 'cercle', ch: 1, title: 'Le cercle', min: 6,
+  intro: 'Le cercle fait peur à tout le monde au début. Avec des repères et des passages légers, il devient facile.',
+  steps: [
+  { t: 'Pose des repères', d: 'Fais une petite croix au centre, puis marque 4 points à la même distance : en haut, en bas, à gauche, à droite.', tip: 'Ces points sont des aides : dessine-les très légèrement.',
+    s: [C(seg(180, 200, 220, 200)), C(seg(200, 180, 200, 220)), P(200, 90), P(200, 310), P(90, 200), P(310, 200), C('M200 90L200 120M200 280L200 310M90 200L120 200M280 200L310 200')] },
+  { t: 'Relie les points', d: 'Relie les 4 points par 4 arcs bien ronds. Tourne la tablette si c\'est plus facile pour ta main.', tip: 'Tu peux faire plusieurs passages légers l\'un sur l\'autre, puis repasser le meilleur.',
+    s: [L(circ(200, 200, 110))] },
+  { t: 'Sans repères', d: 'Maintenant trace 3 petits cercles d\'un seul geste, sans points. Ils ne seront pas parfaits, c\'est normal.', tip: 'Fais tourner le geste 2 fois en l\'air avant de poser le stylet.',
+    s: [T(circ(70, 350, 26)), T(circ(330, 350, 26)), T(circ(330, 60, 26))] }
+]},
+{ id: 'ovale', ch: 1, title: 'L\'ovale (ellipse)', min: 6,
+  intro: 'L\'ovale, c\'est un cercle vu de biais : le haut d\'un verre, une roue, un œil. Tu vas en voir partout.',
+  steps: [
+  { t: 'Une boîte', d: 'Dessine un rectangle léger, plus large que haut, avec une croix au milieu.', tip: 'Le rectangle sert seulement de guide.',
+    s: [C(rect(80, 130, 240, 140)), C(seg(80, 200, 320, 200)), C(seg(200, 130, 200, 270))] },
+  { t: 'L\'ovale dedans', d: 'Trace l\'ovale qui touche le milieu de chaque côté du rectangle. Les bouts sont arrondis, jamais pointus.', tip: 'Erreur fréquente : des bouts en pointe comme un œil. Garde-les bien ronds.',
+    s: [L(ell(200, 200, 120, 70))] },
+  { t: 'Ovales plus ou moins ouverts', d: 'Dessine des ovales de plus en plus plats, comme un cercle qui se couche peu à peu.', tip: 'Plus on regarde un cercle de côté, plus il s\'aplatit.',
+    s: [T(ell(80, 340, 40, 40)), T(ell(170, 340, 40, 28)), T(ell(260, 340, 40, 16)), T(ell(340, 340, 40, 6))] }
+]},
+{ id: 'hachures', ch: 1, title: 'Les hachures', min: 7,
+  intro: 'Les hachures sont des petits traits serrés qui servent à faire les ombres. C\'est un excellent exercice de régularité.',
+  steps: [
+  { t: 'Trois cadres', d: 'Dessine trois carrés côte à côte.', tip: 'Tu peux utiliser l\'outil feutre pour les cadres.',
+    s: [L(rect(30, 60, 100, 100)), L(rect(150, 60, 100, 100)), L(rect(270, 60, 100, 100))] },
+  { t: 'Hachures simples', d: 'Dans le premier carré, trace des traits parallèles serrés, tous dans le même sens.', tip: 'Garde le même écart entre chaque trait.',
+    s: [T(hatch(30, 60, 100, 100, 12))] },
+  { t: 'Hachures croisées', d: 'Dans le deuxième, fais des hachures dans un sens, puis par-dessus dans l\'autre sens. C\'est plus foncé.', tip: 'Plus tu croises de couches, plus l\'ombre est sombre.',
+    s: [T(hatch(150, 60, 100, 100, 12)), T(mirror(hatch(150, 60, 100, 100, 12), 200))] },
+  { t: 'Trois couches', d: 'Dans le troisième, fais les deux sens de diagonales, puis ajoute une couche de traits horizontaux. C\'est encore plus foncé.', tip: 'Compare tes trois carrés : tu viens de faire trois niveaux de gris.',
+    s: [T(hatch(270, 60, 100, 100, 12)), T(mirror(hatch(270, 60, 100, 100, 12), 320)), T([0,1,2,3,4,5,6,7,8].map(i => seg(270, 68 + i * 10.5, 370, 68 + i * 10.5)).join(''))] },
+  { t: 'Le dégradé', d: 'Dans un long rectangle, fais des hachures très espacées à gauche et de plus en plus serrées à droite.', tip: 'C\'est ainsi qu\'on passe doucement de la lumière à l\'ombre.',
+    s: (() => { let d = ''; let x = 40; let g = 22; while (x < 360) { d += seg(x, 300, x + 22, 220); x += g; g = Math.max(4, g * 0.86); } return [L(rect(30, 210, 340, 100)), T(d)]; })() }
+]},
+/* ---------- Chapitre 2 ---------- */
+{ id: 'formes', ch: 2, title: 'Carré, triangle, rectangle', min: 5,
+  intro: 'Les formes plates sont les briques de tes futurs dessins. Le secret : poser les coins d\'abord.',
+  steps: [
+  { t: 'Le carré', d: 'Pose 4 points pour les coins, puis relie-les par des traits droits.', tip: 'Vérifie que les 4 côtés ont la même longueur.',
+    s: [P(50, 60), P(170, 60), P(170, 180), P(50, 180), L(rect(50, 60, 120, 120))] },
+  { t: 'Le triangle', d: 'Un point en haut, deux en bas, puis relie-les.', tip: 'Commence par la base, c\'est plus stable.',
+    s: [P(290, 50), P(220, 180), P(360, 180), L(poly([[290, 50], [360, 180], [220, 180]], true))] },
+  { t: 'Le rectangle', d: 'Un rectangle allongé en bas. Les côtés en face sont parallèles.', tip: 'Regarde les deux côtés longs : ils ne doivent ni se rapprocher ni s\'écarter.',
+    s: [L(rect(70, 240, 260, 110))] }
+]},
+{ id: 'cube', ch: 2, title: 'Le cube', min: 8,
+  intro: 'Le cube est la première forme en volume. On le construit avec deux carrés, comme un tour de magie.',
+  steps: [
+  { t: 'Le carré de devant', d: 'Dessine un carré : c\'est la face avant du cube.', tip: 'Prends ton temps sur ce carré, tout le reste en dépend.',
+    s: [L(rect(110, 170, 140, 140))] },
+  { t: 'Le carré de derrière', d: 'Dessine le même carré, légèrement, décalé vers le haut et la droite.', tip: 'Trace-le très léger : une partie va disparaître.',
+    s: [C(rect(180, 100, 140, 140))] },
+  { t: 'Relie les coins', d: 'Relie chaque coin de devant au coin qui lui correspond derrière. Quatre traits parallèles.', tip: 'Ces 4 traits vont tous dans la même direction.',
+    s: [L(seg(110, 170, 180, 100)), L(seg(250, 170, 320, 100)), L(seg(250, 310, 320, 240)), C(seg(110, 310, 180, 240))] },
+  { t: 'Efface ce qui est caché', d: 'Les traits du fond ne se voient pas à travers un cube plein. Efface-les et repasse les bords visibles.', tip: 'Utilise la gomme sur les traits de construction (en pointillé bleu sur le modèle).', hide: true,
+    s: [L(seg(180, 100, 320, 100)), L(seg(320, 100, 320, 240))] }
+]},
+{ id: 'cylindre', ch: 2, title: 'Le cylindre', min: 7,
+  intro: 'Le cylindre, c\'est une boîte de conserve, un verre, un tronc. Deux ovales et deux traits.',
+  steps: [
+  { t: 'L\'ovale du haut', d: 'Dessine un ovale assez plat.', tip: 'Rappelle-toi : des bouts arrondis.',
+    s: [L(ell(200, 110, 90, 30))] },
+  { t: 'Les deux côtés', d: 'Descends deux traits verticaux depuis les bouts de l\'ovale.', tip: 'Les deux traits doivent être parallèles et de même longueur.',
+    s: [L(seg(110, 110, 110, 300)), L(seg(290, 110, 290, 300))] },
+  { t: 'L\'ovale du bas', d: 'Dessine l\'ovale du bas en entier, très légèrement.', tip: 'Il a la même taille que celui du haut.',
+    s: [C(ell(200, 300, 90, 30))] },
+  { t: 'Garde l\'avant', d: 'On ne voit que la moitié avant de l\'ovale du bas. Efface la moitié arrière et repasse la moitié avant.', tip: 'Bonus : quelques hachures sur le côté droit donnent déjà du volume.', hide: true,
+    s: [L('M110 300A90 30 0 0 0 290 300'), T('M250 140L250 322M262 138L262 318M274 134L274 312M284 128L284 306')] }
+]},
+{ id: 'cone', ch: 2, title: 'Le cône', min: 6,
+  intro: 'Le cône : un cornet de glace, un chapeau de fête, un sapin. Un ovale et une pointe.',
+  steps: [
+  { t: 'La base', d: 'Dessine un ovale plat en bas, légèrement.', tip: 'Comme pour le cylindre, garde-le bien rond aux bouts.',
+    s: [C(ell(200, 300, 110, 34))] },
+  { t: 'Le sommet', d: 'Marque un point bien au-dessus du centre de l\'ovale, avec une petite ligne verticale pour t\'aider.', tip: 'Le sommet est pile au-dessus du centre.',
+    s: [C(seg(200, 300, 200, 70)), P(200, 70)] },
+  { t: 'Les côtés', d: 'Relie le sommet aux deux bouts de l\'ovale.', tip: 'Deux traits droits et rapides.',
+    s: [L(seg(200, 70, 90, 300)), L(seg(200, 70, 310, 300))] },
+  { t: 'Garde l\'avant', d: 'Efface la moitié arrière de l\'ovale et repasse la moitié avant.', tip: 'Tu viens de dessiner un chapeau de fête !', hide: true,
+    s: [L('M90 300A110 34 0 0 0 310 300')] }
+]},
+/* ---------- Chapitre 3 ---------- */
+{ id: 'pomme', ch: 3, title: 'Une pomme', min: 8,
+  intro: 'Une pomme part d\'un cercle. Tu vas voir comment une forme simple devient un vrai fruit.',
+  steps: [
+  { t: 'Un cercle léger', d: 'Trace un cercle très léger. C\'est le volume de la pomme.', tip: 'Pas besoin qu\'il soit parfait.',
+    s: [C(circ(200, 220, 110))] },
+  { t: 'La forme de la pomme', d: 'Par-dessus, dessine la vraie forme : un creux en haut au milieu, deux bosses, et le bas un peu plus étroit.', tip: 'Commence par le creux du haut, puis descends d\'un côté, puis de l\'autre.',
+    s: [L('M200 140C170 110 92 112 95 205C98 290 158 340 200 322C242 340 302 290 305 205C308 112 230 110 200 140')] },
+  { t: 'La queue et la feuille', d: 'Ajoute une petite queue courbée qui sort du creux, puis une feuille en forme d\'amande avec sa nervure.', tip: 'La feuille, ce sont deux courbes qui se rejoignent en pointe.',
+    s: [L('M200 140C197 120 204 100 216 84'), L('M208 104C228 78 268 80 290 92C266 114 230 120 208 104'), T('M212 104C240 98 262 94 286 93')] },
+  { t: 'Les finitions', d: 'Efface le cercle. Ajoute un petit reflet en haut à gauche et quelques hachures à droite pour l\'ombre.', tip: 'Le reflet, c\'est l\'endroit où tu ne mets rien : il reste blanc.', hide: true,
+    s: [T('M132 190C136 170 148 158 162 152'), T('M272 190L250 290M284 200L262 296M294 214L276 296M298 232L286 290')] }
+]},
+{ id: 'tasse', ch: 3, title: 'Une tasse', min: 9,
+  intro: 'Une tasse, c\'est un cylindre un peu plus étroit en bas, avec une anse. Tu connais déjà tout !',
+  steps: [
+  { t: 'Le bord', d: 'Dessine un ovale plat pour le bord de la tasse.', tip: 'C\'est le même geste que dans la leçon sur l\'ovale.',
+    s: [L(ell(190, 130, 90, 25))] },
+  { t: 'Les côtés', d: 'Descends deux côtés qui se rapprochent un peu vers le bas.', tip: 'Ils sont légèrement courbés, comme une parenthèse.',
+    s: [L('M100 130C104 220 112 285 117 300'), L('M280 130C276 220 268 285 263 300')] },
+  { t: 'Le fond', d: 'Ferme avec une courbe en bas : la moitié avant d\'un ovale.', tip: 'Cette courbe va dans le même sens que celle du haut.',
+    s: [L('M117 300A73 20 0 0 0 263 300')] },
+  { t: 'L\'anse', d: 'Ajoute l\'anse à droite : une grande courbe dehors, une plus petite dedans.', tip: 'L\'anse est comme une oreille en forme de « C » à l\'envers.',
+    s: [L('M279 160C345 152 350 252 270 258'), L('M278 182C318 180 322 232 272 236')] },
+  { t: 'Le café et la vapeur', d: 'Trace un ovale un peu plus petit dans le bord pour le café, puis deux petites vagues de vapeur.', tip: 'La vapeur se fait en un geste léger qui monte.',
+    s: [T(ell(190, 134, 78, 18)), T('M165 90C150 75 180 60 165 40C155 28 170 18 172 12'), T('M215 92C200 76 230 62 214 42C205 30 220 20 222 14')] }
+]},
+{ id: 'maison', ch: 3, title: 'Une maison', min: 8,
+  intro: 'La maison est un grand classique : un carré, un triangle, et beaucoup de petits rectangles.',
+  steps: [
+  { t: 'Les murs', d: 'Un grand carré pour la façade.', tip: 'Garde de la place au-dessus pour le toit.',
+    s: [L(rect(110, 180, 180, 150))] },
+  { t: 'Le toit', d: 'Un triangle posé sur les murs, qui dépasse un peu de chaque côté.', tip: 'Les bords du toit qui dépassent rendent la maison plus vraie.',
+    s: [L(poly([[92, 188], [200, 90], [308, 188]], true))] },
+  { t: 'La porte', d: 'Une porte au milieu, en bas, avec une petite poignée.', tip: 'La porte touche le sol.',
+    s: [L(rect(178, 258, 44, 72)), P(213, 296, 3)] },
+  { t: 'Les fenêtres', d: 'Deux fenêtres carrées avec une croix dedans.', tip: 'Elles sont à la même hauteur des deux côtés.',
+    s: [L(rect(128, 210, 40, 40)), T('M148 210V250M128 230H168'), L(rect(232, 210, 40, 40)), T('M252 210V250M232 230H272')] },
+  { t: 'Cheminée et jardin', d: 'Ajoute une cheminée sur le toit, de la fumée en spirale, le sol et un peu d\'herbe.', tip: 'Le bas de la cheminée suit la pente du toit.',
+    s: [L('M240 126V96H264V148'), T('M252 86C238 76 262 64 250 54C242 46 256 36 266 34'), L('M40 330H360'), T('M60 330l4-12l4 12M90 330l4-10l4 10M310 330l4-12l4 12M335 330l4-9l4 9')] }
+]},
+{ id: 'fleur', ch: 3, title: 'Une fleur', min: 8,
+  intro: 'Une fleur se dessine en tournant autour d\'un centre. C\'est très relaxant.',
+  steps: [
+  { t: 'Le cœur', d: 'Un petit cercle pour le cœur de la fleur.', tip: 'Place-le assez haut, la tige va descendre.',
+    s: [L(circ(200, 140, 28))] },
+  { t: 'Les pétales', d: 'Dessine 6 pétales autour, comme les heures d\'une horloge. Commence en haut, puis en bas, puis remplis les côtés.', tip: 'Chaque pétale part du cœur, s\'arrondit, et revient au cœur.',
+    s: [0, 60, 120, 180, 240, 300].map(a => L(smooth(turn([[-14, -26], [-34, -58], [-22, -90], [0, -98], [22, -90], [34, -58], [14, -26]], a, 200, 140)))) },
+  { t: 'La tige', d: 'Une tige qui descend avec une légère courbe.', tip: 'Deux traits proches font une tige plus épaisse.',
+    s: [L('M196 236C188 280 204 320 196 372'), L('M206 236C198 280 214 320 206 372')] },
+  { t: 'Les feuilles', d: 'Deux feuilles en amande, une de chaque côté de la tige, avec leur nervure.', tip: 'Elles partent de la tige et montent vers l\'extérieur.',
+    s: [L('M200 310C170 300 140 280 122 254C156 256 186 274 200 310'), T('M200 310C176 290 150 272 124 256'), L('M208 280C232 266 262 254 288 232C262 228 226 244 208 280'), T('M208 280C232 262 258 244 286 233')] },
+  { t: 'Les détails', d: 'Des petits points dans le cœur et une ligne au milieu de chaque pétale.', tip: 'Les détails, toujours à la fin.',
+    s: [P(192, 134, 3), P(206, 130, 3), P(200, 146, 3), P(190, 150, 3), P(210, 148, 3), ...[0, 60, 120, 180, 240, 300].map(a => T(poly(turn([[0, -36], [0, -70]], a, 200, 140))))] }
+]},
+{ id: 'arbre', ch: 3, title: 'Un arbre', min: 9,
+  intro: 'Un arbre : un tronc qui se divise en branches, et un grand nuage de feuilles.',
+  steps: [
+  { t: 'Le tronc', d: 'Deux traits pour le tronc, qui s\'élargissent en bas vers les racines.', tip: 'Un tronc n\'est jamais tout droit : laisse une petite courbe.',
+    s: [L('M182 210C188 260 186 320 166 362'), L('M218 210C212 260 214 320 236 362'), L('M150 364C170 360 186 356 196 350C206 356 226 362 252 364')] },
+  { t: 'Les branches', d: 'Le tronc se sépare en deux ou trois branches qui montent.', tip: 'Les branches deviennent plus fines en montant.',
+    s: [L('M182 210C170 186 150 170 128 160'), L('M200 212C200 180 198 160 196 130'), L('M218 210C232 186 252 172 276 164')] },
+  { t: 'Le feuillage', d: 'Fais un grand nuage de bosses autour des branches.', tip: 'Varie la taille des bosses, c\'est plus naturel.',
+    s: [L(cloud(200, 140, 140, 90, 13, 34))] },
+  { t: 'Les finitions', d: 'Quelques lignes d\'écorce sur le tronc, des petites touffes dans le feuillage et le sol.', tip: 'Tu peux colorier ton arbre avec le pinceau doux.',
+    s: [T('M196 250C194 270 198 290 194 310M208 268C206 284 210 300 206 318'), T('M140 120C150 112 160 114 166 120M220 96C230 88 242 90 248 98M250 150C258 142 270 144 274 152M150 180C158 172 170 174 174 182'), L('M60 365H340')] }
+]},
+{ id: 'paysage', ch: 3, title: 'Un paysage simple', min: 9,
+  intro: 'Ton premier paysage : une ligne d\'horizon, des montagnes, un chemin. On apprend à remplir toute la feuille.',
+  steps: [
+  { t: 'L\'horizon', d: 'Trace une ligne horizontale un peu au-dessus du milieu de ta feuille.', tip: 'C\'est la limite entre le ciel et la terre.',
+    s: [L(seg(20, 230, 380, 230))] },
+  { t: 'Les montagnes', d: 'Dessine des montagnes posées sur l\'horizon, avec des pointes de hauteurs différentes.', tip: 'Ajoute une petite ligne de neige sur les sommets.',
+    s: [L('M20 230L90 140L130 180L190 110L250 190L300 150L380 230'), T('M75 160L90 140L105 158M172 132L190 110L208 134')] },
+  { t: 'Le soleil', d: 'Un cercle dans le ciel, avec des petits rayons.', tip: 'Les rayons partent tous du centre.',
+    s: [L(circ(320, 70, 26)), ...[0, 45, 90, 135, 180, 225, 270, 315].map(a => T(poly(turn([[36, 0], [50, 0]], a, 320, 70)))) ] },
+  { t: 'Le chemin', d: 'Deux traits qui partent du bas de la feuille et se rapprochent vers l\'horizon.', tip: 'C\'est ça la perspective : ce qui est loin paraît plus petit.',
+    s: [L('M120 400C160 330 190 280 196 232'), L('M290 400C240 330 214 280 206 232')] },
+  { t: 'Nuages et oiseaux', d: 'Ajoute un ou deux nuages et quelques oiseaux en forme de « v » arrondi.', tip: 'Les oiseaux lointains sont tout petits.',
+    s: [L(cloud(110, 60, 55, 20, 8, 18)), T('M190 80q8 -8 14 0q6 -8 14 0M230 104q6 -6 10 0q4 -6 10 0M160 112q5 -5 9 0q4 -5 9 0')] }
+]},
+/* ---------- Chapitre 4 ---------- */
+{ id: 'chat', ch: 4, title: 'Un chat assis', min: 10,
+  intro: 'Un chat assis vu de face : un rond pour la tête, un grand ovale pour le corps.',
+  steps: [
+  { t: 'Tête et corps', d: 'Un cercle pour la tête, et un grand ovale léger dessous pour le corps.', tip: 'L\'ovale du corps est presque deux fois plus haut que la tête.',
+    s: [L(circ(200, 120, 55)), C(ell(200, 265, 85, 100))] },
+  { t: 'Les oreilles', d: 'Deux triangles sur le haut de la tête.', tip: 'Elles partent un peu vers l\'extérieur.',
+    s: [L('M156 92L148 44L186 70'), L('M214 70L252 44L244 92')] },
+  { t: 'Le contour du corps', d: 'Dessine le vrai contour du corps : il part du cou, s\'élargit, et se pose au sol.', tip: 'Suis l\'ovale léger, mais aplatis le bas.',
+    s: [L('M166 164C122 200 110 300 130 356'), L('M234 164C288 200 292 300 270 356'), L('M130 356C170 368 230 368 270 356')] },
+  { t: 'Les pattes et la queue', d: 'Deux pattes avant au milieu du corps, et une queue qui s\'enroule sur le côté.', tip: 'Les pattes, ce sont deux longs traits avec un petit arrondi en bas.',
+    s: [L('M182 262C180 300 178 330 180 360'), L('M218 262C220 300 222 330 220 360'), T('M164 360C168 350 180 350 182 360M218 360C220 350 232 350 236 360'), L('M268 346C340 352 362 292 330 240C322 230 334 222 342 236')] },
+  { t: 'Le visage', d: 'Les yeux, un petit nez en triangle, la bouche en forme de « w », et les moustaches. Efface l\'ovale.', tip: 'Les yeux sont au milieu de la tête.', hide: true,
+    s: [L(ell(180, 115, 7, 11)), L(ell(220, 115, 7, 11)), L('M194 134H206L200 141Z'), T('M200 141C196 150 188 150 185 145M200 141C204 150 212 150 215 145'), T('M178 138L132 130M178 144L130 146M222 138L268 130M222 144L270 146')] }
+]},
+{ id: 'poisson', ch: 4, title: 'Un poisson', min: 8,
+  intro: 'Un poisson est parfait pour débuter les animaux : sa forme est simple et rigolote.',
+  steps: [
+  { t: 'Un ovale léger', d: 'Trace un ovale allongé, très léger.', tip: 'C\'est le volume du corps.',
+    s: [C(ell(180, 200, 110, 65))] },
+  { t: 'Le corps', d: 'Dessine le corps en forme d\'amande : pointu à droite, arrondi à gauche.', tip: 'Deux courbes qui se rejoignent à droite.',
+    s: [L('M72 200C100 132 236 124 292 200C236 276 100 268 72 200')] },
+  { t: 'La queue', d: 'Une queue en forme de « V » ouvert, collée à la pointe.', tip: 'Le bout de la queue est légèrement creusé.',
+    s: [L('M290 200L352 150C340 184 340 216 352 250Z')] },
+  { t: 'Les nageoires', d: 'Une nageoire sur le dos et une plus petite en dessous.', tip: 'Elles sont arrondies comme des voiles.',
+    s: [L('M150 142C168 100 220 104 240 152'), L('M170 260C180 290 210 290 216 256')] },
+  { t: 'Œil, bouche et écailles', d: 'Un œil rond avec une pupille, une petite bouche, la ligne de la tête, et quelques écailles. Efface l\'ovale.', tip: 'Les écailles : des petits « u » en rangées.', hide: true,
+    s: [L(circ(112, 190, 12)), P(115, 190, 6), T('M74 206C82 210 88 210 94 206'), T('M150 160C168 182 168 220 150 244'), T('M180 180q10 12 20 0q10 12 20 0M180 205q10 12 20 0q10 12 20 0M190 230q10 12 20 0'), T(circ(40, 150, 8)), T(circ(30, 120, 5))] }
+]},
+{ id: 'oiseau', ch: 4, title: 'Un oiseau', min: 10,
+  intro: 'Un petit oiseau de profil, construit avec deux ronds.',
+  steps: [
+  { t: 'Tête et corps', d: 'Un petit cercle pour la tête, un grand ovale penché pour le corps.', tip: 'L\'ovale penche vers le bas à droite.',
+    s: [L(circ(150, 150, 40)), C(ell(232, 228, 95, 62, 18))] },
+  { t: 'Le contour', d: 'Relie la tête au corps : la poitrine devant, le dos derrière, jusqu\'à la queue.', tip: 'La poitrine est bien ronde, le dos est plus plat.',
+    s: [L('M122 178C130 262 196 300 270 286'), L('M186 134C238 146 290 172 324 214'), L('M324 214L374 232L336 262L270 286')] },
+  { t: 'Le bec', d: 'Un petit triangle pointu devant la tête.', tip: 'Le bec est à la hauteur de l\'œil.',
+    s: [L('M113 138L80 154L114 164')] },
+  { t: 'L\'aile', d: 'Une grande aile en forme de goutte sur le corps, avec quelques plumes.', tip: 'L\'aile part de l\'épaule et va vers la queue.',
+    s: [L('M192 200C240 186 300 206 326 236C280 256 220 252 192 200'), T('M236 220C258 230 280 238 300 240M220 210C246 218 270 228 300 232')] },
+  { t: 'Œil et pattes', d: 'Un œil rond et noir, et deux pattes fines avec 3 doigts. Efface l\'ovale.', tip: 'Les pattes sont sous le milieu du corps.', hide: true,
+    s: [P(148, 144, 6), T('M220 290L214 344M244 288L240 344'), T('M196 348L214 344L226 352M214 344L210 352M222 348L240 344L252 352M240 344L236 352')] }
+]},
+{ id: 'chouette', ch: 4, title: 'Une chouette', min: 10,
+  intro: 'La chouette est adorable et très facile : un grand ovale et deux gros yeux.',
+  steps: [
+  { t: 'Le corps', d: 'Un grand ovale debout.', tip: 'Il prend presque toute la hauteur.',
+    s: [L(ell(200, 210, 105, 130))] },
+  { t: 'Les aigrettes', d: 'Deux petites pointes de plumes en haut, de chaque côté.', tip: 'Elles sortent du haut de l\'ovale.',
+    s: [L('M130 116L118 70L164 94'), L('M236 94L282 70L270 116')] },
+  { t: 'Les gros yeux', d: 'Deux grands cercles côte à côte, puis une pupille noire dans chacun.', tip: 'Laisse un petit point blanc dans la pupille : ça donne vie au regard.',
+    s: [L(circ(160, 170, 36)), L(circ(240, 170, 36)), P(164, 172, 14), P(236, 172, 14), W(circ(170, 166, 4)), W(circ(242, 166, 4))] },
+  { t: 'Le bec et les ailes', d: 'Un petit bec en triangle entre les yeux, et deux ailes sur les côtés.', tip: 'Les ailes suivent la courbe du corps.',
+    s: [L('M190 204H210L200 228Z'), L('M108 200C110 270 140 316 178 330'), L('M292 200C290 270 260 316 222 330')] },
+  { t: 'Plumes, pattes et branche', d: 'Des petites plumes en « v » sur le ventre, une branche et les griffes.', tip: 'Les plumes du ventre sont en rangées décalées.',
+    s: [T('M170 260l8 8l8 -8M196 260l8 8l8 -8M222 260l8 8l8 -8M182 284l8 8l8 -8M208 284l8 8l8 -8'), L('M50 348C140 340 260 340 350 350'), T('M168 336v10M176 336v10M184 336v10M216 336v10M224 336v10M232 336v10')] }
+]},
+/* ---------- Chapitre 5 ---------- */
+{ id: 'valeurs', ch: 5, title: 'Les valeurs (du clair au foncé)', min: 7,
+  intro: 'En dessin, on appelle « valeurs » les différents niveaux de gris. Savoir les doser, c\'est le secret du volume.',
+  steps: [
+  { t: 'Cinq cases', d: 'Dessine 5 cases carrées en ligne.', tip: 'Elles peuvent être petites.',
+    s: [0, 1, 2, 3, 4].map(i => L(rect(30 + i * 70, 150, 60, 60))) },
+  { t: 'Remplis du clair au foncé', d: 'Laisse la première case blanche. Remplis les suivantes de plus en plus foncé, jusqu\'à presque noir.', tip: 'Utilise le pinceau doux et repasse plusieurs couches.',
+    s: [1, 2, 3, 4].map(i => F(rect(30 + i * 70, 150, 60, 60), [0, .2, .42, .65, .9][i])) },
+  { t: 'Le dégradé continu', d: 'Dans une longue bande, passe doucement du blanc au noir, sans marche visible.', tip: 'Commence par le foncé à droite, puis estompe vers la gauche.',
+    s: [L(rect(30, 260, 340, 60)), ...Array.from({ length: 16 }, (_, i) => F(rect(30 + 340 * (i + 1) / 17, 260, 340 / 17 + .5, 60), (i + 1) / 17 * .9))] }
+]},
+{ id: 'sphere', ch: 5, title: 'Ombrer une sphère', min: 10,
+  intro: 'Le grand classique des cours de dessin : transformer un cercle en boule grâce à l\'ombre.',
+  steps: [
+  { t: 'Le cercle', d: 'Dessine un cercle.', tip: 'Utilise les repères de la leçon sur le cercle si besoin.',
+    s: [L(circ(200, 200, 110))] },
+  { t: 'D\'où vient la lumière ?', d: 'Décide que la lumière vient d\'en haut à gauche. Dessine un petit soleil pour t\'en souvenir.', tip: 'Toutes les ombres seront du côté opposé : en bas à droite.',
+    s: [T(circ(50, 50, 16)), ...[0, 60, 120, 180, 240, 300].map(a => T(poly(turn([[22, 0], [30, 0]], a, 50, 50)))), C('M78 78L130 130')] },
+  { t: 'L\'ombre propre', d: 'Ombre le côté de la boule opposé à la lumière, en forme de croissant.', tip: 'Le bord de l\'ombre est doux, pas une ligne nette.',
+    s: [F('M277.8 122.2A110 110 0 0 1 129.3 284.3Q252.4 268.8 277.8 122.2Z', .2), F('M290 140A110 110 0 0 1 120 275Q305 316 290 140Z', .5)] },
+  { t: 'L\'ombre portée', d: 'Sous la boule, dessine l\'ombre qu\'elle fait sur le sol : un ovale foncé décalé vers la droite.', tip: 'Elle est la plus foncée juste sous la boule.',
+    s: [F('M150 304C190 316 250 316 290 300C340 304 370 316 360 326C330 340 200 340 150 326C140 318 140 310 150 304Z', .6)] },
+  { t: 'Le reflet', d: 'Garde une petite tache bien blanche en haut à gauche : c\'est le reflet de la lumière.', tip: 'Si tu l\'as couvert, utilise la gomme en tapotant.',
+    s: [C(ell(150, 150, 20, 14, -40))] }
+]},
+{ id: 'cubeombre', ch: 5, title: 'Ombrer un cube', min: 9,
+  intro: 'Sur un cube, chaque face reçoit plus ou moins de lumière. Résultat : trois valeurs différentes.',
+  steps: [
+  { t: 'Le cube', d: 'Dessine un cube comme dans la leçon du chapitre 2.', tip: 'Reprends la méthode des deux carrés.',
+    s: [L(rect(110, 170, 140, 140)), L('M110 170L180 100H320V240L250 310M250 170L320 100')] },
+  { t: 'La lumière', d: 'La lumière vient d\'en haut à gauche.', tip: 'Donc : le dessus est clair, la face avant moyenne, le côté droit foncé.',
+    s: [T(circ(50, 50, 16)), ...[0, 60, 120, 180, 240, 300].map(a => T(poly(turn([[22, 0], [30, 0]], a, 50, 50))))] },
+  { t: 'La face la plus sombre', d: 'Remplis le côté droit en foncé.', tip: 'Fais des couches régulières.',
+    s: [F('M250 170L320 100V240L250 310Z', .6)] },
+  { t: 'La face moyenne', d: 'Remplis la face avant avec un gris moyen. Le dessus reste presque blanc.', tip: 'Compare toujours les faces entre elles.',
+    s: [F(rect(110, 170, 140, 140), .25)] },
+  { t: 'L\'ombre portée', d: 'L\'ombre du cube s\'allonge sur le sol, vers la droite.', tip: 'Elle part des coins du bas du cube.',
+    s: [F('M250 310L320 240L384 270L330 334Z', .5)] }
+]},
+/* ---------- Chapitre 6 ---------- */
+{ id: 'fuite', ch: 6, title: 'Horizon et point de fuite', min: 8,
+  intro: 'Dans la réalité, les lignes parallèles (rails, bords d\'une route) semblent se rejoindre au loin, en un point : le point de fuite.',
+  steps: [
+  { t: 'La ligne d\'horizon', d: 'Trace une ligne horizontale. C\'est la hauteur de tes yeux.', tip: 'Elle traverse toute la feuille.',
+    s: [L(seg(10, 170, 390, 170))] },
+  { t: 'Le point de fuite', d: 'Place un point sur l\'horizon, au milieu.', tip: 'Toutes les lignes qui s\'éloignent vont aller vers lui.',
+    s: [P(200, 170, 5)] },
+  { t: 'La route', d: 'Deux traits partent du bas de la feuille et se rejoignent au point de fuite.', tip: 'Utilise un trait rapide et vise le point.',
+    s: [L(seg(20, 400, 200, 170)), L(seg(380, 400, 200, 170)), L('M200 392V360M200 320V298M200 268V254M200 234V226M200 212V207')] },
+  { t: 'Les poteaux', d: 'Des poteaux le long de la route : de plus en plus petits et rapprochés en s\'éloignant.', tip: 'Les lignes bleues guident le haut et le bas des poteaux vers le point.',
+    s: (() => { const out = [C(seg(20, 330, 200, 170)), C(seg(20, 190, 200, 170))]; [0.04, .34, .54, .67, .76, .82].forEach(t => { const x = 20 + 180 * t, yb = 330 - 160 * t, yt = 190 - 20 * t; out.push(L(seg(x, yb, x, yt))); }); return out; })() }
+]},
+{ id: 'boite', ch: 6, title: 'Une boîte en perspective', min: 10,
+  intro: 'Avec un point de fuite, tu peux dessiner des boîtes (et plus tard des maisons, des meubles) qui ont l\'air vraies.',
+  steps: [
+  { t: 'Horizon et point', d: 'Une ligne d\'horizon en haut et un point de fuite à droite du milieu.', tip: 'Garde ces deux éléments légers.',
+    s: [C(seg(10, 110, 390, 110)), P(250, 110, 5)] },
+  { t: 'La face avant', d: 'Dessine un rectangle sous l\'horizon, à gauche.', tip: 'C\'est la face qui te regarde.',
+    s: [L(rect(60, 230, 110, 90))] },
+  { t: 'Les lignes de fuite', d: 'Depuis 3 coins du rectangle, trace des lignes légères vers le point de fuite.', tip: 'Le coin en bas à gauche n\'en a pas besoin : il est caché.',
+    s: [C(seg(60, 230, 250, 110)), C(seg(170, 230, 250, 110)), C(seg(170, 320, 250, 110))] },
+  { t: 'Ferme la boîte', d: 'Choisis la profondeur : trace un trait horizontal et un trait vertical pour fermer le dessus et le côté. Efface les lignes de fuite.', tip: 'Ces deux traits sont parallèles aux bords du rectangle.', hide: true,
+    s: [L('M60 230L136 182H202L170 230M202 182V236L170 320')] },
+  { t: 'Une deuxième boîte', d: 'À toi : une autre boîte à droite, avec le même point de fuite. Cette fois on voit son côté gauche.', tip: 'Même méthode : face avant, lignes de fuite, on ferme.',
+    s: [L(rect(290, 240, 70, 60)), L('M290 240L274 188H316L360 240M274 188V224L290 300')] }
+]},
+/* ---------- Chapitre 7 ---------- */
+{ id: 'bonhomme', ch: 7, title: 'Le corps en bâtons', min: 10,
+  intro: 'Les dessinateurs mesurent le corps en « têtes ». Un adulte mesure environ 7 têtes de haut. On commence par un squelette en bâtons.',
+  steps: [
+  { t: 'Les repères', d: 'Trace 8 traits horizontaux légers, à égale distance. Chaque espace = une tête.', tip: 'Tu peux les espacer d\'environ un doigt.',
+    s: [0, 1, 2, 3, 4, 5, 6, 7].map(k => C(seg(110, 40 + 46 * k, 290, 40 + 46 * k))) },
+  { t: 'La tête', d: 'Un ovale dans le premier espace.', tip: 'La tête est un peu plus haute que large.',
+    s: [L(ell(200, 63, 17, 23))] },
+  { t: 'Épaules, colonne, hanches', d: 'Le cou descend un peu. Les épaules sont vers la ligne 2, les hanches vers la ligne 4.', tip: 'Les épaules sont environ 2 têtes de large.',
+    s: [L(seg(200, 86, 200, 200)), L(seg(160, 104, 240, 104)), L(seg(178, 200, 222, 200))] },
+  { t: 'Les bras', d: 'Les coudes arrivent à la taille, les poignets au niveau des hanches.', tip: 'Ajoute un petit rond à chaque articulation.',
+    s: [L('M160 104L148 166L144 226'), L('M240 104L252 166L256 226'), T(circ(148, 166, 4)), T(circ(252, 166, 4)), T(ell(142, 236, 7, 10)), T(ell(258, 236, 7, 10))] },
+  { t: 'Les jambes', d: 'Les genoux sont vers la ligne 6, les pieds sur la dernière ligne.', tip: 'Les jambes font la moitié de la hauteur du corps !',
+    s: [L('M184 200L183 280L181 354L166 360'), L('M216 200L217 280L219 354L234 360'), T(circ(183, 280, 4)), T(circ(217, 280, 4))] }
+]},
+{ id: 'visage', ch: 7, title: 'Le visage de face', min: 12,
+  intro: 'Le visage suit des règles simples. La plus surprenante : les yeux sont au milieu de la tête, pas en haut.',
+  steps: [
+  { t: 'L\'ovale', d: 'Dessine un ovale en forme d\'œuf, la pointe en bas.', tip: 'Le menton est plus étroit que le haut du crâne.',
+    s: [L('M200 55C275 55 312 120 310 200C308 280 262 345 200 345C138 345 92 280 90 200C88 120 125 55 200 55Z')] },
+  { t: 'Les lignes guides', d: 'Une ligne verticale au milieu. Une ligne horizontale à mi-hauteur : c\'est la ligne des yeux.', tip: 'Oui, les yeux sont vraiment au milieu de la tête !',
+    s: [C(seg(200, 55, 200, 345)), C(seg(90, 200, 310, 200)), C(seg(110, 272, 290, 272)), C(seg(140, 296, 260, 296))] },
+  { t: 'Les yeux', d: 'Deux yeux en amande posés sur la ligne. Entre les deux yeux, il y a la largeur d\'un œil.', tip: 'Le visage fait environ 5 yeux de large.',
+    s: [L('M134 200Q156 180 178 200Q156 214 134 200Z'), L('M222 200Q244 180 266 200Q244 214 222 200Z'), P(156, 199, 8), P(244, 199, 8)] },
+  { t: 'Le nez', d: 'Le bas du nez est à mi-chemin entre les yeux et le menton.', tip: 'On dessine surtout les narines et un côté du nez.',
+    s: [T('M206 222C210 240 216 256 220 264'), L('M182 268C188 278 194 278 198 272M202 272C206 278 212 278 218 268')] },
+  { t: 'La bouche', d: 'La bouche est un peu sous le nez, au tiers du chemin vers le menton. Les coins sont sous les pupilles.', tip: 'La ligne entre les lèvres est la plus foncée.',
+    s: [L('M168 298C184 292 195 294 200 296C205 294 216 292 232 298'), T('M178 302C190 316 210 316 222 302')] },
+  { t: 'Sourcils et oreilles', d: 'Les sourcils au-dessus des yeux. Les oreilles sur les côtés, entre la ligne des yeux et le bas du nez.', tip: 'Les oreilles sont plus grandes qu\'on ne le pense.',
+    s: [L('M130 182C142 170 162 168 178 176'), L('M222 176C238 168 258 170 270 182'), L('M91 204C72 196 70 248 94 264'), L('M309 204C328 196 330 248 306 264')] },
+  { t: 'Cheveux et cou', d: 'Les cheveux couvrent le haut du crâne et dépassent un peu de l\'ovale. Ajoute le cou. Efface les lignes guides.', tip: 'Le cou est presque aussi large que la mâchoire.', hide: true,
+    s: [L('M88 196C78 96 134 40 200 40C266 40 322 96 312 196'), T('M98 150C140 104 222 88 300 138'), L('M150 326V392M250 326V392')] }
+]},
+{ id: 'oeil', ch: 7, title: 'L\'œil en détail', min: 10,
+  intro: 'L\'œil est ce qui attire le regard dans un portrait. On le dessine en grand pour bien comprendre.',
+  steps: [
+  { t: 'La forme en amande', d: 'Une courbe haute pour la paupière du haut, une plus plate pour celle du bas.', tip: 'Le coin intérieur (vers le nez) est un peu plus bas.',
+    s: [L('M80 205C140 120 260 120 320 192'), L('M80 205C150 252 260 250 320 192')] },
+  { t: 'L\'iris', d: 'Un grand cercle pour l\'iris. Le haut est caché sous la paupière.', tip: 'L\'iris n\'est presque jamais entier : la paupière le coupe.',
+    s: [C(circ(200, 178, 48)), L('M241 153A48 48 0 1 1 159 153')] },
+  { t: 'La pupille', d: 'Un rond noir bien au centre de l\'iris.', tip: 'Elle est bien noire, c\'est le point le plus foncé du dessin.',
+    s: [F(circ(200, 178, 18), .92)] },
+  { t: 'Le reflet', d: 'Un petit rond blanc qui chevauche la pupille. Efface le cercle léger.', tip: 'Le reflet donne vie à l\'œil. Ne l\'oublie jamais !', hide: true,
+    s: [W(circ(216, 164, 8)), T('M200 196L200 222M214 190L228 214M186 190L172 214M220 178L244 186M180 178L156 186')] },
+  { t: 'Paupière et cils', d: 'Le pli de la paupière au-dessus, puis quelques cils qui partent de la paupière du haut en se courbant vers l\'extérieur.', tip: 'Les cils ne sont pas des traits droits : ils sont courbes et inégaux.',
+    s: [L('M96 172C150 92 258 94 312 166'), T('M240 138C250 124 258 118 268 116M262 148C274 136 284 132 292 132M286 164C298 154 308 152 316 154M216 134C222 118 228 112 236 108M190 134C192 118 194 110 200 104')] }
+]}
+];
+
+
+
+/* ===== Trait par Trait : application ===== */
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const INK = '#2b2730', ACC = '#c8553d', CONS = '#6b9ac4', SHEET = '#fffaf1';
+
+/* ---------- icônes ---------- */
+const I = (p, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICON = {
+  home: I('<path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>'),
+  book: I('<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>'),
+  warm: I('<path d="M4 17c3-8 5 2 8-6s5 2 8-6"/><circle cx="4" cy="17" r="1.3" fill="currentColor"/>'),
+  sheet: I('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 15c2-3 3 1 5-2"/>'),
+  carnet: I('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7H3M5 12H3M5 17H3"/><path d="M9 8h6M9 12h6"/>'),
+  gear: I('<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/>'),
+  back: I('<path d="M15 5l-7 7 7 7"/>', 2.2),
+  next: I('<path d="M9 5l7 7-7 7"/>', 2.2),
+  play: I('<path d="M7 5l12 7-12 7z" fill="currentColor"/>'),
+  check: I('<path d="M5 12.5l4.5 4.5L19 7"/>', 2.6),
+  undo: I('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>'),
+  redo: I('<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/>'),
+  trash: I('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+  eye: I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  save: I('<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>'),
+  grid: I('<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>'),
+  share: I('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/>'),
+  star: I('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
+  crayon: `<svg viewBox="0 0 32 32"><path d="M7 25l2.5-7.5L22 5l5 5-12.5 12.5z" fill="#f2c14e" stroke="#2b2730" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 25l2.5-7.5 5 5z" fill="#f3d9b1" stroke="#2b2730" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 25l1-3 2 2z" fill="#2b2730"/><path d="M20 7l5 5" stroke="#2b2730" stroke-width="1.6"/><path d="M22 5l5 5 1.2-1.2a2 2 0 000-2.8l-2.2-2.2a2 2 0 00-2.8 0z" fill="#e68a8a" stroke="#2b2730" stroke-width="1.6"/></svg>`,
+  feutre: `<svg viewBox="0 0 32 32"><path d="M10 22l11-11 4 4-11 11z" fill="#4f6d8f" stroke="#2b2730" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 11l3-3 4 4-3 3z" fill="#2b2730"/><path d="M10 22l-3 3 2 2 3-1.8z" fill="#2b2730" stroke="#2b2730" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+  pinceau: `<svg viewBox="0 0 32 32"><path d="M15 17L26 6l2 2-11 11z" fill="#b98b5e" stroke="#2b2730" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 15l4 4-2 2c-2 2-5 2-8 1 2-2 1-4 2-5z" fill="#7a5c8e" stroke="#2b2730" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  gomme: `<svg viewBox="0 0 32 32"><path d="M5 20L17 8l9 9-8 8h-7z" fill="#f4a7a3" stroke="#2b2730" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 20l6 5h7l-7.5-10.5z" fill="#fff" stroke="#2b2730" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 26h13" stroke="#2b2730" stroke-width="1.6" stroke-linecap="round"/></svg>`
+};
+const LOGO = `<svg viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="#2b2730"/><path d="M12 44c6-10 11 2 17-8s10 3 16-6" fill="none" stroke="#f2c14e" stroke-width="3.4" stroke-linecap="round"/><path d="M38 40l3-9 13-13 6 6-13 13z" fill="#c8553d"/><path d="M38 40l3-9 6 6z" fill="#f3d9b1"/><path d="M38 40l1-3 2 2z" fill="#2b2730"/></svg>`;
+
+/* ---------- réglages et progression ---------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('tpt_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('tpt_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const settings = Object.assign({ stab: 0.62, palm: true, lefty: false, calque: true, calqueOp: 0.35, tool: 'crayon', color: '#2b2730', sizes: {} }, LS.get('settings', {}));
+const saveSettings = () => LS.set('settings', settings);
+const prog = Object.assign({ done: {}, step: {}, days: [], warm: {}, seenHelp: false }, LS.get('prog', {}));
+const saveProg = () => LS.set('prog', prog);
+function markDay() { const k = todayKey(); if (!prog.days.includes(k)) { prog.days.push(k); prog.days = prog.days.slice(-400); saveProg(); } }
+function streak() {
+  const set = new Set(prog.days); let n = 0; const d = new Date();
+  if (!set.has(todayKey())) d.setDate(d.getDate() - 1);
+  for (;;) { const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); if (set.has(k)) { n++; d.setDate(d.getDate() - 1); } else break; }
+  return n;
+}
+
+/* ---------- IndexedDB : carnet et travaux en cours ---------- */
+const DB = {
+  p: null,
+  open() {
+    if (!this.p) this.p = new Promise((res, rej) => {
+      const r = indexedDB.open('trait-par-trait', 1);
+      r.onupgradeneeded = () => { const db = r.result; db.createObjectStore('carnet', { keyPath: 'id', autoIncrement: true }); db.createObjectStore('work', { keyPath: 'key' }); };
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+    return this.p;
+  },
+  async tx(store, mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction(store, mode); const s = t.objectStore(store); const r = fn(s); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }); },
+  put(store, v) { return this.tx(store, 'readwrite', s => s.put(v)).catch(() => null); },
+  get(store, k) { return this.tx(store, 'readonly', s => s.get(k)).catch(() => null); },
+  del(store, k) { return this.tx(store, 'readwrite', s => s.delete(k)).catch(() => null); },
+  all(store) { return this.tx(store, 'readonly', s => s.getAll()).catch(() => []); }
+};
+
+/* ---------- petites interfaces ---------- */
+function toast(msg) { let t = $('.toast'); if (!t) { t = h('<div class="toast"></div>'); document.body.append(t); } t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 1800); }
+function modal(html, wide) {
+  const m = h(`<div class="modal"><div class="box ${wide ? 'wide' : ''}">${html}</div></div>`);
+  m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+  document.body.append(m); return m;
+}
+function confirmBox(title, text, okLabel = 'Oui') {
+  return new Promise(res => {
+    const m = modal(`<h2>${title}</h2><p class="muted">${text}</p><div class="acts"><button class="btn soft" data-n>Annuler</button><button class="btn acc" data-y>${okLabel}</button></div>`);
+    $('[data-n]', m).onclick = () => { m.remove(); res(false); };
+    $('[data-y]', m).onclick = () => { m.remove(); res(true); };
+  });
+}
+function confetti() {
+  const c = h('<canvas class="confetti"></canvas>'); document.body.append(c);
+  const W = c.width = innerWidth, H = c.height = innerHeight, x = c.getContext('2d');
+  const cols = ['#c8553d', '#d99a2b', '#5f8a63', '#4f6d8f', '#7a5c8e', '#b4566f'];
+  const ps = Array.from({ length: 90 }, () => ({ x: W / 2 + (Math.random() - .5) * 120, y: H * .45, vx: (Math.random() - .5) * 11, vy: -Math.random() * 13 - 4, r: Math.random() * 6, c: cols[Math.random() * 6 | 0], s: Math.random() * 5 + 4 }));
+  let f = 0; (function tick() { x.clearRect(0, 0, W, H); ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .42; p.r += .12; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++f < 110) requestAnimationFrame(tick); else c.remove(); })();
+}
+
+/* ---------- dessins guides (SVG) ---------- */
+function strokeSVG(o, color, extra = '') {
+  switch (o.k) {
+    case 'l': return `<path d="${o.d}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+    case 't': return `<path d="${o.d}" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+    case 'c': return `<path d="${o.d}" fill="none" stroke="${CONS}" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" ${extra}/>`;
+    case 'f': return `<path d="${o.d}" fill="${INK}" fill-opacity="${o.v}" ${extra}/>`;
+    case 'w': return `<path d="${o.d}" fill="${SHEET}" ${extra}/>`;
+    case 'p': return `<path d="${o.d}" fill="${color}" ${extra}/>`;
+  }
+  return '';
+}
+/* upto = index de l'étape ; highlight = colorer l'étape en cours */
+function guideMarkup(lesson, upto, highlight) {
+  const hide = lesson.steps.slice(0, upto + 1).some(s => s.hide);
+  let out = '';
+  lesson.steps.slice(0, upto + 1).forEach((st, i) => {
+    const cur = highlight && i === upto;
+    st.s.forEach(o => {
+      if (o.k === 'c' && hide && !(cur && !st.hide)) return;
+      out += strokeSVG(o, cur ? ACC : INK, cur ? 'data-cur="1"' : '');
+    });
+  });
+  return out;
+}
+function finalSVG(lesson) { return `<svg viewBox="0 0 400 400">${guideMarkup(lesson, lesson.steps.length - 1, false)}</svg>`; }
+
+/* animation : le crayon trace les nouveaux traits */
+function animateGuide(svg, speed = 300) {
+  if (svg._anim) svg._anim.cancel = true;
+  const job = { cancel: false }; svg._anim = job;
+  const els = $$('[data-cur]', svg);
+  const lines = els.filter(e => e.getAttribute('fill') === 'none');
+  const fills = els.filter(e => e.getAttribute('fill') !== 'none');
+  fills.forEach(e => e.style.opacity = 0);
+  const lens = lines.map(e => { let L = 0; try { L = e.getTotalLength(); } catch (x) { } return Math.max(L, 1); });
+  lines.forEach((e, i) => { e._dash = e.getAttribute('stroke-dasharray'); e.setAttribute('stroke-dasharray', lens[i] + ' ' + lens[i]); e.style.strokeDashoffset = lens[i]; });
+  let pen = $('.pen', svg);
+  if (!pen) { pen = document.createElementNS('http://www.w3.org/2000/svg', 'g'); pen.setAttribute('class', 'pen'); pen.innerHTML = '<g transform="translate(0,0)"><path d="M0 0l5-15 26-26 10 10-26 26z" fill="#f2c14e" stroke="#2b2730" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 0l5-15 10 10z" fill="#f3d9b1" stroke="#2b2730" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 0l2-6 4 4z" fill="#2b2730"/></g>'; svg.append(pen); }
+  pen.style.opacity = lines.length ? 1 : 0;
+  let i = 0, t0 = null;
+  const finish = () => { lines.forEach(e => { if (e._dash) e.setAttribute('stroke-dasharray', e._dash); else e.removeAttribute('stroke-dasharray'); e.style.strokeDashoffset = ''; }); fills.forEach(e => { e.style.transition = 'opacity .5s'; e.style.opacity = 1; }); pen.style.transition = 'opacity .4s'; pen.style.opacity = 0; };
+  function frame(ts) {
+    if (job.cancel) return;
+    if (i >= lines.length) return finish();
+    if (t0 === null) t0 = ts;
+    const dur = Math.min(2400, Math.max(380, lens[i] / speed * 1000));
+    const k = Math.min(1, (ts - t0) / dur), e = lines[i];
+    e.style.strokeDashoffset = lens[i] * (1 - k);
+    try { const p = e.getPointAtLength(lens[i] * k); pen.firstChild.setAttribute('transform', `translate(${p.x},${p.y})`); } catch (x) { }
+    if (k >= 1) { i++; t0 = ts + 160; }
+    requestAnimationFrame(frame);
+  }
+  pen.style.transition = ''; requestAnimationFrame(frame);
+  return job;
+}
+
+/* ---------- moteur de dessin v2 : calques, pinceaux, couleurs ---------- */
+const BRUSHES = {
+  crayon:    { label: 'Crayon HB', kind: 'outline', thinning: .62, smoothing: .55, opacity: .92, grain: .55, size: 7, min: 1, max: 40, family: 'Crayons' },
+  graphite:  { label: 'Crayon gras 6B', kind: 'outline', thinning: .5, smoothing: .5, opacity: .78, grain: .75, size: 15, min: 4, max: 60, family: 'Crayons' },
+  stylo:     { label: 'Stylo à bille', kind: 'outline', thinning: .06, smoothing: .5, opacity: 1, grain: 0, size: 4, min: 1, max: 14, taper: .4, family: 'Encres' },
+  feutre:    { label: 'Feutre fin', kind: 'outline', thinning: .12, smoothing: .6, opacity: 1, grain: 0, size: 9, min: 2, max: 40, family: 'Encres' },
+  plume:     { label: 'Plume calligraphie', kind: 'dab', stamp: 'nib', spacing: .06, opacity: 1, size: 20, min: 6, max: 70, family: 'Encres' },
+  marqueur:  { label: 'Marqueur', kind: 'outline', thinning: 0, smoothing: .6, opacity: .42, grain: 0, size: 30, min: 8, max: 90, taper: 0, family: 'Encres' },
+  fusain:    { label: 'Fusain', kind: 'dab', stamp: 'grain', spacing: .14, opacity: .5, size: 28, min: 8, max: 90, family: 'Crayons' },
+  pinceau:   { label: 'Pinceau doux', kind: 'outline', thinning: .45, smoothing: .7, opacity: .26, grain: .3, size: 46, min: 10, max: 140, family: 'Peinture' },
+  aquarelle: { label: 'Aquarelle', kind: 'outline', thinning: .3, smoothing: .75, opacity: .2, grain: .15, edge: true, size: 44, min: 10, max: 150, family: 'Peinture' },
+  aero:      { label: 'Aérographe', kind: 'dab', stamp: 'soft', spacing: .12, opacity: .07, size: 90, min: 20, max: 260, family: 'Peinture' },
+  gomme:     { label: 'Gomme', kind: 'outline', thinning: 0, smoothing: .6, opacity: 1, erase: true, size: 40, min: 6, max: 160, taper: 0, family: 'Gommes' },
+  gommedouce:{ label: 'Gomme douce', kind: 'dab', stamp: 'soft', spacing: .12, opacity: .22, erase: true, size: 90, min: 20, max: 260, family: 'Gommes' },
+  remplir:   { label: 'Remplissage', kind: 'image' },
+  image:     { label: 'Image', kind: 'image' }
+};
+const DRAW_BRUSHES = ['crayon', 'graphite', 'fusain', 'stylo', 'feutre', 'plume', 'marqueur', 'pinceau', 'aquarelle', 'aero'];
+const ERASERS = ['gomme', 'gommedouce'];
+const PALETTES = {
+  'Essentiels': ['#2b2730', '#6d6670', '#a9a2ab', '#ffffff', '#8a5a3c', '#c8553d', '#e07a5f', '#f2c14e', '#d99a2b', '#5f8a63', '#2f7f86', '#4f6d8f', '#7a5c8e', '#b4566f', '#e8a6a1', '#f6d5c3'],
+  'Peaux': ['#fbe3d3', '#f6d0b1', '#f1c27d', '#e0ac69', '#c68642', '#a0673f', '#8d5524', '#6b3e26', '#4a2c1d', '#3b2219', '#e8b5a0', '#d9967e'],
+  'Nature': ['#1b4332', '#2d6a4f', '#52b788', '#95d5b2', '#a7c957', '#6a994e', '#bc6c25', '#dda15e', '#fefae0', '#87ceeb', '#4a90c2', '#1d3557', '#f4a261', '#e76f51', '#9c6644', '#7f5539'],
+  'Pastels': ['#ffd6e0', '#ffe5b4', '#fff5ba', '#d4f0c0', '#c5e3f6', '#d9c8f0', '#f7d1cd', '#e2ece9', '#fde2e4', '#cddafd'],
+  'Gris': ['#000000', '#1f1d22', '#3a373e', '#56525a', '#726e76', '#8f8b93', '#aca9af', '#cac7cc', '#e6e4e7', '#ffffff']
+};
+const DEFAULTS = { brush: 'crayon', tool: 'crayon', eraser: 'gomme', shape: 'ligne', sym: false, color: '#2b2730', recent: [], cfg: {} };
+for (const k in DEFAULTS) if (settings[k] === undefined) settings[k] = DEFAULTS[k];
+if (!BRUSHES[settings.tool] && !['remplir', 'pipette', 'forme'].includes(settings.tool)) settings.tool = 'crayon';
+const bcfg = k => settings.cfg[k] || (settings.cfg[k] = { size: BRUSHES[k].size, op: 1 });
+const isUtil = t => t === 'remplir' || t === 'pipette' || t === 'forme';
+const curBrush = () => isUtil(settings.tool) ? settings.brush : settings.tool;
+function useColor(c) { settings.color = c; settings.recent = [c, ...settings.recent.filter(x => x !== c)].slice(0, 12); if (BRUSHES[settings.tool] && BRUSHES[settings.tool].erase) settings.tool = settings.brush; saveSettings(); }
+
+/* couleurs */
+function hexToRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+const rgbToHex = (r, g, b) => '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+function hsvToRgb(h, s, v) { const f = n => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); }; return [f(5) * 255, f(3) * 255, f(1) * 255]; }
+function rgbToHsv(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0; if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; } return [h, mx ? d / mx : 0, mx]; }
+
+/* textures */
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let grainCanvas = null;
+function grain() {
+  if (grainCanvas) return grainCanvas;
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), r = mulberry(7);
+  for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(0,0,0,${r() * .9})`; x.fillRect(r() * 64, r() * 64, r() < .3 ? 2 : 1, 1); }
+  return grainCanvas = c;
+}
+const stampCache = new Map();
+function stamp(kind, color, px) {
+  px = Math.max(2, Math.round(px)); const key = kind + color + px; if (stampCache.has(key)) return stampCache.get(key);
+  if (stampCache.size > 60) stampCache.clear();
+  const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d'), r = px / 2;
+  if (kind === 'soft') { const g = x.createRadialGradient(r, r, 0, r, r, r); const [R, G, B] = hexToRgb(color); g.addColorStop(0, `rgba(${R},${G},${B},1)`); g.addColorStop(.5, `rgba(${R},${G},${B},.5)`); g.addColorStop(1, `rgba(${R},${G},${B},0)`); x.fillStyle = g; x.fillRect(0, 0, px, px); }
+  else { const rnd = mulberry(px); x.fillStyle = color; for (let i = 0; i < px * px * .35; i++) { const a = rnd() * 6.283, d = Math.sqrt(rnd()) * r; x.globalAlpha = rnd() * .8 + .2; x.fillRect(r + Math.cos(a) * d, r + Math.sin(a) * d, rnd() < .4 ? 2 : 1, 1); } }
+  stampCache.set(key, c); return c;
+}
+
+/* contours (perfect-freehand) */
+function outline(st, last) {
+  const B = BRUSHES[st.b], sz = st.size, tp = st.shape ? 0 : (B.taper ?? 1);
+  return PF.getStroke(st.pts, { size: sz, thinning: B.thinning, smoothing: B.smoothing, streamline: st.shape ? 0 : st.stab, simulatePressure: !st.shape && B.thinning > 0, last,
+    start: { taper: B.erase ? 0 : sz * 1.1 * tp, cap: true }, end: { taper: B.erase ? 0 : sz * 1.6 * tp, cap: true } });
+}
+function polyPath(pts) {
+  const p = new Path2D(); if (!pts.length) return p;
+  p.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; p.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+  p.closePath(); return p;
+}
+function bbox(pts, sc, W, H, pad = 4) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of pts) { if (p[0] < x0) x0 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[0] > x1) x1 = p[0]; if (p[1] > y1) y1 = p[1]; }
+  x0 = Math.max(0, Math.floor(x0 * sc) - pad); y0 = Math.max(0, Math.floor(y0 * sc) - pad); x1 = Math.min(W, Math.ceil(x1 * sc) + pad); y1 = Math.min(H, Math.ceil(y1 * sc) + pad);
+  return [x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0)];
+}
+function dabPoints(st, B) {
+  const sp = PF.getStrokePoints(st.pts, { streamline: st.shape ? 0 : st.stab, size: st.size, last: true });
+  if (!sp.length) return [];
+  const L = sp[sp.length - 1].runningLength, step = Math.max(.6, st.size * B.spacing), out = [];
+  let j = 0;
+  for (let d = 0; d <= L; d += step) {
+    while (j < sp.length - 1 && sp[j + 1].runningLength < d) j++;
+    const a = sp[j], b = sp[Math.min(j + 1, sp.length - 1)], seg = (b.runningLength - a.runningLength) || 1, t = Math.min(1, Math.max(0, (d - a.runningLength) / seg));
+    let k = 1; if (B.stamp !== 'soft' && !st.shape) k = Math.min(1, .35 + d / (st.size * 1.2) * .65, .35 + (L - d) / (st.size * 1.5) * .65);
+    out.push([a.point[0] + (b.point[0] - a.point[0]) * t, a.point[1] + (b.point[1] - a.point[1]) * t, k]);
+  }
+  if (!out.length) out.push([sp[0].point[0], sp[0].point[1], 1]);
+  return out;
+}
+const imgCache = new Map();
+function loadImg(src) { if (imgCache.has(src)) return Promise.resolve(imgCache.get(src)); return new Promise(res => { const i = new Image(); i.onload = () => { imgCache.set(src, i); res(i); }; i.onerror = () => res(null); i.src = src; }); }
+
+/* dessine un trait sur ctx ; scratch = toile de travail de même taille */
+function paintStroke(ctx, st, sc, scratch, live) {
+  const B = BRUSHES[st.b]; if (!B) return;
+  const W = ctx.canvas.width, H = ctx.canvas.height, op = (st.op ?? 1) * B.opacity;
+  if (B.kind === 'image') { const im = imgCache.get(st.img); if (im) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(im, 0, 0, W, H); ctx.restore(); } return; }
+  if (B.kind === 'dab') {
+    const pts = dabPoints(st, B); const rnd = mulberry(Math.round(st.pts[0][0] * 7 + st.pts[0][1] * 13));
+    if (B.stamp === 'nib') {
+      const s = scratch.getContext('2d'), [bx, by, bw, bh] = bbox(pts, sc, W, H, st.size * sc + 4);
+      s.setTransform(1, 0, 0, 1, 0, 0); s.clearRect(bx, by, bw, bh); s.setTransform(sc, 0, 0, sc, 0, 0); s.fillStyle = st.color;
+      for (const [x, y, k] of pts) { s.beginPath(); s.ellipse(x, y, st.size / 2 * k, Math.max(.8, st.size * .1 * k), -Math.PI / 4, 0, 6.2832); s.fill(); }
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = op; ctx.drawImage(scratch, bx, by, bw, bh, bx, by, bw, bh); ctx.restore(); return;
+    }
+    const px = st.size * sc, col = B.erase ? (live ? SHEET : '#000000') : st.color, img = stamp(B.stamp, col, px);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (B.erase && !live) ctx.globalCompositeOperation = 'destination-out';
+    for (const [x, y, k] of pts) {
+      const r = px * k; ctx.globalAlpha = op * (B.stamp === 'grain' ? .6 + rnd() * .4 : 1);
+      if (B.stamp === 'grain') { ctx.save(); ctx.translate(x * sc, y * sc); ctx.rotate(rnd() * 6.283); ctx.drawImage(img, -r / 2, -r / 2, r, r); ctx.restore(); }
+      else ctx.drawImage(img, x * sc - r / 2, y * sc - r / 2, r, r);
+    }
+    ctx.restore(); return;
+  }
+  const ol = outline(st, !live); if (!ol.length) return;
+  const path = polyPath(ol);
+  if (B.erase) { ctx.save(); ctx.setTransform(sc, 0, 0, sc, 0, 0); if (live) { ctx.fillStyle = SHEET; ctx.globalAlpha = .92; } else ctx.globalCompositeOperation = 'destination-out'; ctx.fill(path); ctx.restore(); return; }
+  const [bx, by, bw, bh] = bbox(ol, sc, W, H);
+  const s = scratch.getContext('2d');
+  s.setTransform(1, 0, 0, 1, 0, 0); s.globalCompositeOperation = 'source-over'; s.globalAlpha = 1; s.clearRect(bx, by, bw, bh);
+  s.setTransform(sc, 0, 0, sc, 0, 0); s.fillStyle = st.color; s.fill(path);
+  if (B.edge) { s.globalAlpha = .55; s.strokeStyle = st.color; s.lineWidth = Math.max(1.2, st.size * .05); s.stroke(path); s.globalAlpha = 1; }
+  if (B.grain) { s.setTransform(1, 0, 0, 1, 0, 0); s.globalCompositeOperation = 'destination-out'; s.globalAlpha = B.grain; s.fillStyle = s.createPattern(grain(), 'repeat'); s.fillRect(bx, by, bw, bh); s.globalCompositeOperation = 'source-over'; s.globalAlpha = 1; }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = op; ctx.drawImage(scratch, bx, by, bw, bh, bx, by, bw, bh); ctx.restore();
+}
+function shapePts(kind, a, b) {
+  const pts = [];
+  if (kind === 'ligne') { for (let i = 0; i <= 40; i++) pts.push([a[0] + (b[0] - a[0]) * i / 40, a[1] + (b[1] - a[1]) * i / 40, .5]); }
+  else if (kind === 'rect') { const c = [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]], [a[0], a[1]]]; for (let k = 0; k < 4; k++) for (let i = 0; i < 20; i++) pts.push([c[k][0] + (c[k + 1][0] - c[k][0]) * i / 20, c[k][1] + (c[k + 1][1] - c[k][1]) * i / 20, .5]); pts.push([a[0], a[1], .5]); }
+  else { const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, rx = Math.abs(b[0] - a[0]) / 2, ry = Math.abs(b[1] - a[1]) / 2; for (let i = 0; i <= 96; i++) { const t = i / 96 * 6.2832 - Math.PI / 2; pts.push([cx + rx * Math.cos(t), cy + ry * Math.sin(t), .5]); } }
+  return pts;
+}
+const mirrorStroke = st => ({ ...st, pts: st.pts.map(p => [1000 - p[0], p[1], p[2]]) });
+function dilate(m, px, r) {
+  const t = new Uint8Array(m.length), o = new Uint8Array(m.length);
+  for (let y = 0; y < px; y++) { let c = 0; const row = y * px; for (let x = 0; x < px + r; x++) { if (x < px && m[row + x]) c++; if (x - 2 * r - 1 >= 0 && m[row + x - 2 * r - 1]) c--; const cx = x - r; if (cx >= 0 && cx < px) t[row + cx] = c > 0 ? 1 : 0; } }
+  for (let x = 0; x < px; x++) { let c = 0; for (let y = 0; y < px + r; y++) { if (y < px && t[y * px + x]) c++; if (y - 2 * r - 1 >= 0 && t[(y - 2 * r - 1) * px + x]) c--; const cy = y - r; if (cy >= 0 && cy < px) o[cy * px + x] = c > 0 ? 1 : 0; } }
+  return o;
+}
+/* ---------- formes corrigées (maintenir à la fin du trait) ---------- */
+function dp(pts, eps) {
+  if (pts.length < 3) return pts.slice();
+  const [a, b] = [pts[0], pts[pts.length - 1]]; let mx = 0, idx = 0;
+  for (let i = 1; i < pts.length - 1; i++) { const d = distSeg(pts[i], a, b); if (d > mx) { mx = d; idx = i; } }
+  if (mx <= eps) return [a, b];
+  return dp(pts.slice(0, idx + 1), eps).slice(0, -1).concat(dp(pts.slice(idx), eps));
+}
+function polyErr(pts, poly) { let s = 0; for (const p of pts) { let m = 1e9; for (let i = 0; i < poly.length - 1; i++) m = Math.min(m, distSeg(p, poly[i], poly[i + 1])); s += m; } return s / pts.length; }
+function sampleSegs(poly) { const out = []; for (let i = 0; i < poly.length - 1; i++) { const [a, b] = [poly[i], poly[i + 1]], n = Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8)); for (let k = 0; k < n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, .5]); } const l = poly[poly.length - 1]; out.push([l[0], l[1], .5]); return out; }
+function ellPts(cx, cy, rx, ry, rot, a0 = 0, a1 = 6.2832) { const c = Math.cos(rot), s = Math.sin(rot), n = Math.max(24, Math.round(Math.abs(a1 - a0) * Math.max(rx, ry) / 6)), out = []; for (let i = 0; i <= n; i++) { const t = a0 + (a1 - a0) * i / n, x = rx * Math.cos(t), y = ry * Math.sin(t); out.push([cx + x * c - y * s, cy + x * s + y * c, .5]); } return out; }
+function recognize(raw) {
+  const pts = raw.map(p => [p[0], p[1]]); if (pts.length < 6) return null;
+  let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  if (len < 40) return null;
+  const a = pts[0], b = pts[pts.length - 1], chord = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; pts.forEach(p => { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+  const ext = Math.max(x1 - x0, y1 - y0, 1);
+  /* ligne */
+  let dev = 0; pts.forEach(p => dev = Math.max(dev, distSeg(p, a, b)));
+  if (chord > ext * .85 && dev < Math.max(10, chord * .09)) return { name: 'Ligne droite', kind: 'ligne', a: [...a], b: [...b], pts: sampleSegs([a, b]) };
+  const closed = chord < ext * .3;
+  /* ellipse par moments */
+  let cx = 0, cy = 0; pts.forEach(p => { cx += p[0]; cy += p[1]; }); cx /= pts.length; cy /= pts.length;
+  let sxx = 0, syy = 0, sxy = 0; pts.forEach(p => { const dx = p[0] - cx, dy = p[1] - cy; sxx += dx * dx; syy += dy * dy; sxy += dx * dy; }); sxx /= pts.length; syy /= pts.length; sxy /= pts.length;
+  const tr = sxx + syy, det = sxx * syy - sxy * sxy, l1 = tr / 2 + Math.sqrt(Math.max(0, tr * tr / 4 - det)), l2 = tr / 2 - Math.sqrt(Math.max(0, tr * tr / 4 - det));
+  const rot = .5 * Math.atan2(2 * sxy, sxx - syy); let rx = Math.sqrt(2 * l1), ry = Math.sqrt(2 * Math.max(l2, 0));
+  if (closed) {
+    const ellErr = (() => { const c = Math.cos(-rot), s = Math.sin(-rot); let e = 0; pts.forEach(p => { const dx = p[0] - cx, dy = p[1] - cy, x = dx * c - dy * s, y = dx * s + dy * c, t = Math.atan2(y / Math.max(ry, 1), x / Math.max(rx, 1)); e += Math.hypot(x - rx * Math.cos(t), y - ry * Math.sin(t)); }); return e / pts.length; })();
+    const poly = dp(pts.concat([a]), ext * .09); const corners = poly.length - 1;
+    if (corners >= 3 && corners <= 4) {
+      const pp = poly.slice(0, -1).concat([poly[0]]); const pe = polyErr(pts, pp);
+      if (pe < ellErr * .8 && pe < ext * .05) {
+        if (corners === 4) { /* rectangle : on redresse si presque droit */
+          const ang = Math.atan2(pp[1][1] - pp[0][1], pp[1][0] - pp[0][0]), near = Math.abs(Math.sin(2 * ang)) < .25;
+          if (near) { let X0 = 1e9, Y0 = 1e9, X1 = -1e9, Y1 = -1e9; pp.forEach(p => { X0 = Math.min(X0, p[0]); Y0 = Math.min(Y0, p[1]); X1 = Math.max(X1, p[0]); Y1 = Math.max(Y1, p[1]); }); const r = [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1], [X0, Y0]]; return { name: 'Rectangle', kind: 'poly', poly: r, pts: sampleSegs(r) }; }
+        }
+        return { name: corners === 3 ? 'Triangle' : 'Quadrilatère', kind: 'poly', poly: pp, pts: sampleSegs(pp) };
+      }
+    }
+    if (ellErr < Math.max(6, (rx + ry) / 2 * .14)) {
+      if (Math.abs(rx - ry) < (rx + ry) / 2 * .16) { const r = (rx + ry) / 2; return { name: 'Cercle', kind: 'ell', cx, cy, rx: r, ry: r, rot: 0, pts: ellPts(cx, cy, r, r, 0) }; }
+      return { name: 'Ovale', kind: 'ell', cx, cy, rx, ry, rot, pts: ellPts(cx, cy, rx, ry, rot) };
+    }
+    return null;
+  }
+  /* arc : cercle passant au mieux par les points (méthode de Kasa) */
+  let Sx = 0, Sy = 0, Sxx = 0, Syy = 0, Sxy = 0, Sxz = 0, Syz = 0, Sz = 0; const n = pts.length;
+  pts.forEach(([x, y]) => { const z = x * x + y * y; Sx += x; Sy += y; Sxx += x * x; Syy += y * y; Sxy += x * y; Sxz += x * z; Syz += y * z; Sz += z; });
+  const M = [[Sxx, Sxy, Sx], [Sxy, Syy, Sy], [Sx, Sy, n]], v = [-Sxz, -Syz, -Sz];
+  const D3 = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+  const d = D3(M);
+  if (Math.abs(d) > 1e-6) {
+    const sol = [0, 1, 2].map(k => D3(M.map((r, i) => r.map((x, j) => j === k ? v[i] : x))) / d);
+    const ccx = -sol[0] / 2, ccy = -sol[1] / 2, r = Math.sqrt(Math.max(0, ccx * ccx + ccy * ccy - sol[2]));
+    if (r > 20 && r < 3000) {
+      let e = 0; pts.forEach(p => e += Math.abs(Math.hypot(p[0] - ccx, p[1] - ccy) - r)); e /= n;
+      if (e < Math.max(5, r * .07)) {
+        const ang = p => Math.atan2(p[1] - ccy, p[0] - ccx); let tot = 0;
+        for (let i = 1; i < n; i++) { let da = ang(pts[i]) - ang(pts[i - 1]); if (da > Math.PI) da -= 6.2832; if (da < -Math.PI) da += 6.2832; tot += da; }
+        const a0 = ang(a); return { name: 'Arc de cercle', kind: 'arc', pts: ellPts(ccx, ccy, r, r, 0, a0, a0 + tot) };
+      }
+    }
+  }
+  /* ligne brisée (2 ou 3 segments) */
+  const poly = dp(pts, ext * .08);
+  if (poly.length <= 4 && polyErr(pts, poly) < ext * .04) return { name: 'Lignes droites', kind: 'poly', poly, pts: sampleSegs(poly) };
+  return null;
+}
+let layerSeq = 1;
+const newLayer = (name) => ({ id: 'L' + Date.now().toString(36) + (layerSeq++), name: name || 'Calque', visible: true, opacity: 1, strokes: [] });
+function normDoc(d) {
+  if (!d) return null;
+  if (d.layers) { d.layers.forEach(l => l.strokes = (l.strokes || []).map(normStroke)); return d; }
+  if (d.strokes) { const L = newLayer('Calque 1'); L.strokes = d.strokes.map(normStroke); return { layers: [L], active: L.id }; }
+  return null;
+}
+function normStroke(st) { if (!st.b) { st = { ...st, b: st.tool }; delete st.tool; } if (st.op === undefined) st.op = 1; return st; }
+
+class Paper {
+  constructor(holder, opts = {}) {
+    this.opts = opts; this.touches = new Map(); this.gesture = null; this.cur = null; this.view = { s: 1, x: 0, y: 0 };
+    this.el = h(`<div class="paper"><div class="stage"><svg class="ov" viewBox="0 0 400 400" preserveAspectRatio="none"></svg><div class="layers"></div><canvas class="live"></canvas><svg class="symax" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M500 0V1000" stroke="#4f6d8f" stroke-width="3" stroke-dasharray="14 12" opacity=".55"/></svg></div><button class="fitbtn">Ajuster</button></div>`);
+    holder.append(this.el); this.holder = holder;
+    this.stage = $('.stage', this.el); this.ov = $('.ov', this.el); this.live = $('.live', this.el); this.lctx = this.live.getContext('2d'); this.lwrap = $('.layers', this.el);
+    this.scratch = document.createElement('canvas'); this.lscratch = document.createElement('canvas');
+    this.cvs = new Map(); this.drawn = new Map(); this.hist = []; this.fut = [];
+    this.newDoc(true); window.__paper = this;
+    this.ro = new ResizeObserver(() => this.fit()); this.ro.observe(holder);
+    const E = this.el;
+    E.addEventListener('pointerdown', e => this.down(e));
+    E.addEventListener('pointermove', e => this.move(e));
+    E.addEventListener('pointerup', e => this.up(e));
+    E.addEventListener('pointercancel', e => this.up(e));
+    E.addEventListener('touchstart', e => { if (!e.target.closest('.fitbtn')) e.preventDefault(); }, { passive: false });
+    E.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+    E.addEventListener('contextmenu', e => e.preventDefault());
+    E.addEventListener('wheel', e => { e.preventDefault(); const r = this.el.getBoundingClientRect(); this.zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * .0018)); }, { passive: false });
+    $('.fitbtn', E).onclick = () => this.setView(1, 0, 0);
+    this.fit();
+  }
+  /* --- document --- */
+  get layer() { return this.layers.find(l => l.id === this.active) || this.layers[this.layers.length - 1]; }
+  get strokes() { return this.layer.strokes; }
+  isEmpty() { return this.layers.every(l => !l.strokes.length); }
+  newDoc(silent) { const L = newLayer('Calque 1'); this.layers = [L]; this.active = L.id; this.hist = []; this.fut = []; if (!silent) { this.sync(); this.changed(); } }
+  async loadDoc(d) { d = normDoc(d); if (!d) return this.newDoc(); await Promise.all(d.layers.flatMap(l => l.strokes.filter(s => s.img).map(s => loadImg(s.img)))); this.layers = d.layers; this.active = d.active || d.layers[d.layers.length - 1].id; this.hist = []; this.fut = []; this.sync(); }
+  load(strokes) { const L = newLayer('Calque 1'); L.strokes = (strokes || []).map(normStroke); this.layers = [L]; this.active = L.id; this.hist = []; this.fut = []; this.sync(); }
+  doc() { return { layers: this.layers.map(l => ({ ...l })), active: this.active }; }
+  snap() { return { layers: this.layers.map(l => ({ ...l })), active: this.active }; }
+  push() { this.hist.push(this.snap()); if (this.hist.length > 80) this.hist.shift(); this.fut = []; }
+  restore(s) { this.layers = s.layers.map(l => ({ ...l })); this.active = s.active; this.sync(); }
+  undo() { if (!this.hist.length) return; this.fut.push(this.snap()); this.restore(this.hist.pop()); this.changed(); }
+  redoIt() { if (!this.fut.length) return; this.hist.push(this.snap()); this.restore(this.fut.pop()); this.changed(); }
+  canUndo() { return this.hist.length > 0; } canRedo() { return this.fut.length > 0; }
+  edit(fn) { this.push(); fn(); this.sync(); this.changed(); }
+  commit(st) { this.push(); const L = this.layer; L.strokes = L.strokes.concat([st]); const c = this.cvs.get(L.id); paintStroke(c.getContext('2d'), st, this.sc, this.scratch); this.drawn.set(L.id, L.strokes); this.changed(); }
+  clear() { if (!this.layer.strokes.length) return; this.edit(() => { this.layer.strokes = []; }); }
+  /* calques */
+  addLayer() { if (this.layers.length >= 10) return toast('10 calques au maximum'); this.edit(() => { const L = newLayer('Calque ' + (this.layers.length + 1)); const i = this.layers.indexOf(this.layer); this.layers.splice(i + 1, 0, L); this.active = L.id; }); }
+  delLayer(id) { if (this.layers.length === 1) return this.clear(); this.edit(() => { const i = this.layers.findIndex(l => l.id === id); this.layers.splice(i, 1); if (this.active === id) this.active = this.layers[Math.max(0, i - 1)].id; }); }
+  dupLayer(id) { if (this.layers.length >= 10) return toast('10 calques au maximum'); this.edit(() => { const i = this.layers.findIndex(l => l.id === id), s = this.layers[i]; const L = { ...newLayer(s.name + ' (copie)'), strokes: s.strokes.slice(), opacity: s.opacity }; this.layers.splice(i + 1, 0, L); this.active = L.id; }); }
+  moveLayer(id, d) { const i = this.layers.findIndex(l => l.id === id), j = i + d; if (j < 0 || j >= this.layers.length) return; this.edit(() => { const [L] = this.layers.splice(i, 1); this.layers.splice(j, 0, L); }); }
+  setLayer(id, props, hist = true) { const fn = () => { const i = this.layers.findIndex(l => l.id === id); this.layers[i] = { ...this.layers[i], ...props }; }; if (hist) this.edit(fn); else { fn(); this.sync(); this.changed(); } }
+  async mergeDown(id) {
+    const i = this.layers.findIndex(l => l.id === id); if (i <= 0) return;
+    const up = this.layers[i], lo = this.layers[i - 1], px = this.px, c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d');
+    for (const L of [lo, up]) { if (!L.visible) continue; x.globalAlpha = L.opacity; x.drawImage(this.cvs.get(L.id), 0, 0); }
+    const url = c.toDataURL('image/png'); await loadImg(url);
+    this.edit(() => { this.layers.splice(i - 1, 2, { ...lo, opacity: 1, visible: true, strokes: [{ b: 'image', img: url, op: 1 }] }); this.active = lo.id; });
+  }
+  /* --- affichage --- */
+  fit() {
+    const W = this.holder.clientWidth, H = this.holder.clientHeight; if (!W || !H) return;
+    const s = Math.floor(Math.min(W, H)); if (s === this.size) return;
+    this.size = s; this.el.style.width = this.el.style.height = s + 'px'; this.stage.style.width = this.stage.style.height = s + 'px';
+    const dpr = Math.min(2, window.devicePixelRatio || 1), px = Math.max(700, Math.min(1600, Math.round(s * dpr * 1.25)));
+    if (px !== this.px) { this.px = px; this.sc = px / 1000; [this.live, this.scratch, this.lscratch].forEach(c => c.width = c.height = px); this.cvs.forEach(c => c.width = c.height = px); this.drawn.clear(); }
+    this.setView(this.view.s, this.view.x, this.view.y); this.sync();
+  }
+  sync() {
+    const ids = new Set(this.layers.map(l => l.id));
+    for (const [id, c] of this.cvs) if (!ids.has(id)) { c.remove(); this.cvs.delete(id); this.drawn.delete(id); }
+    this.layers.forEach(L => {
+      let c = this.cvs.get(L.id); if (!c) { c = document.createElement('canvas'); c.width = c.height = this.px || 800; this.cvs.set(L.id, c); }
+      this.lwrap.append(c); c.style.opacity = L.opacity; c.style.visibility = L.visible ? 'visible' : 'hidden';
+      if (this.drawn.get(L.id) !== L.strokes) { const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); for (const st of L.strokes) paintStroke(x, st, this.sc, this.scratch); this.drawn.set(L.id, L.strokes); }
+    });
+    this.el.classList.toggle('sym', !!settings.sym && !this.opts.simple);
+  }
+  changed() { markDay(); this.opts.onChange && this.opts.onChange(); }
+  setView(s, x, y) {
+    s = Math.max(1, Math.min(6, s)); const z = this.size || 0; x = Math.min(0, Math.max(z - z * s, x)); y = Math.min(0, Math.max(z - z * s, y));
+    this.view = { s, x, y }; this.stage.style.transform = `translate(${x}px,${y}px) scale(${s})`; this.el.classList.toggle('zoomed', s > 1.01);
+  }
+  zoomAt(mx, my, f) { const v = this.view, s = Math.max(1, Math.min(6, v.s * f)), cx = (mx - v.x) / v.s, cy = (my - v.y) / v.s; this.setView(s, mx - cx * s, my - cy * s); }
+  setOverlay(markup, viewBox = '0 0 400 400', op = 1) { this.ov.setAttribute('viewBox', viewBox); this.ov.innerHTML = markup; this.ov.style.opacity = op; }
+  /* --- saisie --- */
+  pt(e) { const r = this.stage.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1000, (e.clientY - r.top) / r.height * 1000, .5]; }
+  local(e) { const r = this.el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  down(e) {
+    if (this.disabled || e.target.closest('.fitbtn')) return;
+    if (settings.palm && e.pointerType === 'touch' && (e.width > 52 || e.height > 52)) return;
+    const now = performance.now(); this.touches.set(e.pointerId, { t: now, p: this.local(e) });
+    try { this.el.setPointerCapture(e.pointerId); } catch (x) { }
+    if (this.touches.size === 2 && !this.opts.noZoom) {
+      if (this.cur && !(now - this.cur.t0 < 260 && this.cur.st.pts.length < 14)) { this.touches.delete(e.pointerId); return; }
+      this.cur = null; this.clearLive();
+      const [a, b] = [...this.touches.values()].map(t => t.p);
+      this.gesture = { t: now, moved: false, d0: Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, m0: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], v0: { ...this.view } };
+      return;
+    }
+    if (this.touches.size > 1 || this.gesture || this.cur) return;
+    const tool = this.opts.simple ? 'feutre' : settings.tool, p = this.pt(e);
+    if (tool === 'pipette') { this.pick(p); this.cur = { id: e.pointerId, pick: true, t0: now }; return; }
+    if (tool === 'remplir') { this.cur = { id: e.pointerId, fill: true, t0: now, p }; return; }
+    const b = tool === 'forme' ? settings.brush : tool, cfg = bcfg(b);
+    const st = { b, color: settings.color, size: cfg.size, op: cfg.op, stab: settings.stab, pts: [p] };
+    if (tool === 'forme') { st.shape = true; st.a = p; }
+    this.cur = { id: e.pointerId, t0: now, st }; this.drawLive();
+  }
+  move(e) {
+    const tch = this.touches.get(e.pointerId);
+    if (this.gesture && tch) {
+      tch.p = this.local(e); const [a, b] = [...this.touches.values()].map(t => t.p); if (!b) return;
+      const g = this.gesture, d = Math.hypot(b[0] - a[0], b[1] - a[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (Math.abs(d - g.d0) > 12 || Math.hypot(m[0] - g.m0[0], m[1] - g.m0[1]) > 12) g.moved = true;
+      if (g.moved) { const s = Math.max(1, Math.min(6, g.v0.s * d / g.d0)), cx = (g.m0[0] - g.v0.x) / g.v0.s, cy = (g.m0[1] - g.v0.y) / g.v0.s; this.setView(s, m[0] - cx * s, m[1] - cy * s); }
+      return;
+    }
+    if (!this.cur || e.pointerId !== this.cur.id) return;
+    if (this.cur.pick) return this.pick(this.pt(e));
+    if (this.cur.fill) return;
+    const st = this.cur.st;
+    if (st.shape) { st.pts = shapePts(settings.shape, st.a, this.pt(e)); }
+    else if (this.cur.snap) { this.adjustSnap(this.pt(e)); }
+    else { const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const ev of (evs.length ? evs : [e])) { const p = this.pt(ev), q = st.pts[st.pts.length - 1]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) > .6) st.pts.push(p); } this.armSnap(this.pt(e)); }
+    this.drawLive();
+  }
+  up(e) {
+    const had = this.touches.delete(e.pointerId);
+    if (this.gesture) { if (this.touches.size === 0) { if (!this.gesture.moved && performance.now() - this.gesture.t < 450) { this.undo(); toast('Annulé (deux doigts)'); } this.gesture = null; } return; }
+    if (!had || !this.cur || e.pointerId !== this.cur.id) return;
+    const cur = this.cur; this.cur = null; clearTimeout(this.snapT); this.clearLive();
+    if (cur.pick) { this.opts.onPick && this.opts.onPick(); return; }
+    if (cur.fill) return this.fill(cur.p);
+    const st = cur.st; delete st.a;
+    if (st.shape && st.pts.length < 3) return;
+    st.pts = st.pts.map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10, .5]);
+    if (this.opts.onStrokeEnd && this.opts.onStrokeEnd(st) === false) return;
+    if (settings.sym && !this.opts.simple) { this.push(); const L = this.layer; L.strokes = L.strokes.concat([st, mirrorStroke(st)]); this.drawn.delete(L.id); this.sync(); this.changed(); }
+    else this.commit(st);
+  }
+  armSnap(p) {
+    if (this.opts.simple || settings.snap === false) return;
+    const c = this.cur, tol = 7 * 1000 / ((this.size || 500) * this.view.s);
+    if (c.hold && Math.hypot(p[0] - c.hold[0], p[1] - c.hold[1]) < tol) return;
+    c.hold = p; clearTimeout(this.snapT);
+    this.snapT = setTimeout(() => { if (this.cur !== c || c.snap) return; const r = recognize(PF.getStrokePoints(c.st.pts, { streamline: .5, last: true }).map(q => q.point)); if (!r) return; c.snap = r; c.raw = c.st.pts; c.st.pts = r.pts; c.st.shape = true; c.anchor = p; this.drawLive(); toast(r.name); }, 520);
+  }
+  adjustSnap(p) {
+    const c = this.cur, r = c.snap;
+    if (r.kind === 'ligne') { c.st.pts = sampleSegs([r.a, [p[0], p[1]]]); }
+    else if (r.kind === 'ell') { const d0 = Math.hypot(c.anchor[0] - r.cx, c.anchor[1] - r.cy) || 1, k = Math.max(.2, Math.hypot(p[0] - r.cx, p[1] - r.cy) / d0); c.st.pts = ellPts(r.cx, r.cy, r.rx * k, r.ry * k, r.rot); }
+  }
+  clearLive() { this.lctx.setTransform(1, 0, 0, 1, 0, 0); this.lctx.clearRect(0, 0, this.live.width, this.live.height); }
+  drawLive() {
+    this.clearLive(); if (!this.cur || !this.cur.st) return;
+    const L = this.layer; this.live.style.opacity = L.opacity;
+    paintStroke(this.lctx, this.cur.st, this.sc, this.lscratch, true);
+    if (settings.sym && !this.opts.simple) paintStroke(this.lctx, mirrorStroke(this.cur.st), this.sc, this.lscratch, true);
+  }
+  composite(px = this.px) { const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d'); this.layers.forEach(L => { if (!L.visible) return; x.globalAlpha = L.opacity; x.drawImage(this.cvs.get(L.id), 0, 0, px, px); }); return c; }
+  pick(p) {
+    const c = this.composite(), x = Math.max(0, Math.min(this.px - 1, Math.round(p[0] * this.sc))), y = Math.max(0, Math.min(this.px - 1, Math.round(p[1] * this.sc)));
+    const d = c.getContext('2d').getImageData(x, y, 1, 1).data, a = d[3] / 255, bg = hexToRgb(SHEET);
+    const col = rgbToHex(d[0] * a + bg[0] * (1 - a), d[1] * a + bg[1] * (1 - a), d[2] * a + bg[2] * (1 - a));
+    settings.color = col; this.opts.onColor && this.opts.onColor(col);
+  }
+  async fill(p) {
+    const px = this.px, c = this.composite(), X = Math.round(p[0] * this.sc), Y = Math.round(p[1] * this.sc);
+    if (X < 0 || Y < 0 || X >= px || Y >= px) return;
+    const data = c.getContext('2d').getImageData(0, 0, px, px).data, i0 = (Y * px + X) * 4;
+    const s = [data[i0], data[i0 + 1], data[i0 + 2], data[i0 + 3]], tol = 60;
+    const same = i => { const a = data[i + 3]; if (s[3] < 30) return a < 60; return Math.abs(data[i] - s[0]) + Math.abs(data[i + 1] - s[1]) + Math.abs(data[i + 2] - s[2]) + Math.abs(a - s[3]) < tol; };
+    const N = px * px, wall = new Uint8Array(N);
+    for (let i = 0; i < N; i++) wall[i] = same(i * 4) ? 0 : 1;
+    const gap = Math.max(2, Math.round(px / 230)), bar = dilate(wall, px, gap);
+    const mask = new Uint8Array(N), stack = [[X, Y]]; let n = 0;
+    if (bar[Y * px + X]) { if (wall[Y * px + X]) return toast('Touche l\'intérieur d\'une zone, pas le trait'); }
+    const ok = i => !mask[i] && !bar[i];
+    while (stack.length) {
+      let [x, y] = stack.pop(); let i = y * px + x;
+      while (x >= 0 && ok(i)) { x--; i--; } x++; i++;
+      let up = false, dn = false;
+      while (x < px && ok(i)) {
+        mask[i] = 1; n++;
+        if (y > 0) { if (ok(i - px)) { if (!up) { stack.push([x, y - 1]); up = true; } } else up = false; }
+        if (y < px - 1) { if (ok(i + px)) { if (!dn) { stack.push([x, y + 1]); dn = true; } } else dn = false; }
+        x++; i++;
+      }
+    }
+    if (!n) return;
+    if (n > N * .97 && this.isEmpty()) toast('Astuce : le remplissage colore une zone fermée par des traits');
+    const grown = dilate(mask, px, gap + 2);
+    const out = document.createElement('canvas'); out.width = out.height = px; const ox = out.getContext('2d'), im = ox.createImageData(px, px), [R, G, B] = hexToRgb(settings.color);
+    for (let i = 0; i < N; i++) if (grown[i]) { const k = i * 4; im.data[k] = R; im.data[k + 1] = G; im.data[k + 2] = B; im.data[k + 3] = 255; }
+    ox.putImageData(im, 0, 0);
+    const url = out.toDataURL('image/png'); await loadImg(url);
+    this.commit({ b: 'remplir', img: url, color: settings.color, op: 1 });
+  }
+  exportImage(px = 1000) {
+    const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d');
+    x.fillStyle = SHEET; x.fillRect(0, 0, px, px); x.drawImage(this.composite(this.px), 0, 0, px, px);
+    return c.toDataURL('image/jpeg', .9);
+  }
+  destroy() { this.ro.disconnect(); }
+}
+
+/* ---------- icônes d'outils ---------- */
+const penIcon = (body, tip, mark = '') => `<svg viewBox="0 0 32 32"><path d="M8 24l3-8 12-12 5 5-12 12z" fill="${body}" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/>${tip}${mark}</svg>`;
+const TOOL_ICON = {
+  crayon: ICON.crayon, feutre: ICON.feutre, pinceau: ICON.pinceau, gomme: ICON.gomme,
+  graphite: penIcon('#3a373e', '<path d="M8 24l3-8 5 5z" fill="#f3d9b1" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 24l1.6-4.5 3 3z" fill="#2b2730"/>', '<text x="20" y="13" font-size="7" font-weight="700" fill="#fff" transform="rotate(-45 20 13)">6B</text>'),
+  stylo: penIcon('#f1f1f1', '<path d="M8 24l3-8 5 5z" fill="#c9c9c9" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8.6" cy="23.4" r="1.4" fill="#4f6d8f"/>', '<path d="M22 6l4 4" stroke="#4f6d8f" stroke-width="3"/>'),
+  plume: `<svg viewBox="0 0 32 32"><path d="M6 26C10 14 18 6 28 4c-2 10-10 18-22 22z" fill="#d9c8f0" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 26L20 12" stroke="#2b2730" stroke-width="1.5"/></svg>`,
+  marqueur: `<svg viewBox="0 0 32 32"><path d="M9 20l10-10 6 6-10 10z" fill="#f2c14e" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><path d="M19 10l4-4 6 6-4 4z" fill="#2b2730"/><path d="M9 20l-4 4 2 3 3-1 5-5z" fill="#f2c14e" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+  fusain: `<svg viewBox="0 0 32 32"><path d="M7 23l14-14 4 4-14 14z" fill="#2b2730" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 23l-1 4 4-1" fill="#56525a" stroke="#2b2730" stroke-width="1.2"/><circle cx="18" cy="15" r=".9" fill="#8f8b93"/><circle cx="14" cy="18" r=".7" fill="#8f8b93"/></svg>`,
+  aquarelle: `<svg viewBox="0 0 32 32"><path d="M16 17L27 6l2 2-11 11z" fill="#5f8a63" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 15l4 4-2 2c-2 2-5 2-9 1 2-2 2-4 3-5z" fill="#4a90c2" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 9c0-2 2-4 2-4s2 2 2 4a2 2 0 01-4 0z" fill="#87ceeb" stroke="#2b2730" stroke-width="1.2"/></svg>`,
+  aero: `<svg viewBox="0 0 32 32"><rect x="12" y="12" width="9" height="15" rx="2" fill="#a9a2ab" stroke="#2b2730" stroke-width="1.5"/><path d="M14 12V8h5v4" fill="#e07a5f" stroke="#2b2730" stroke-width="1.5"/><circle cx="7" cy="6" r="1.2" fill="#e07a5f"/><circle cx="4" cy="9" r="1" fill="#e07a5f" opacity=".6"/><circle cx="8" cy="10" r=".8" fill="#e07a5f" opacity=".5"/></svg>`,
+  gommedouce: `<svg viewBox="0 0 32 32"><ellipse cx="16" cy="17" rx="11" ry="9" fill="#f4a7a3" stroke="#2b2730" stroke-width="1.5"/><ellipse cx="16" cy="15" rx="6" ry="3.5" fill="#fff" opacity=".6"/></svg>`,
+  remplir: `<svg viewBox="0 0 32 32"><path d="M6 14l9-9 10 10-9 9z" fill="#fff" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 14h19l-9 9z" fill="#4f6d8f" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><path d="M26 18s3 4 3 6a3 3 0 01-6 0c0-2 3-6 3-6z" fill="#4f6d8f" stroke="#2b2730" stroke-width="1.3"/></svg>`,
+  pipette: `<svg viewBox="0 0 32 32"><path d="M6 26l2-5 11-11 3 3-11 11z" fill="#c5e3f6" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><path d="M19 10l3-3a3 3 0 014 4l-3 3z" fill="#2b2730"/><path d="M8 21l3 3" stroke="#c8553d" stroke-width="2.4"/></svg>`,
+  forme: `<svg viewBox="0 0 32 32"><rect x="4" y="14" width="13" height="13" rx="1" fill="#f6e6c2" stroke="#2b2730" stroke-width="1.5"/><circle cx="21" cy="11" r="7" fill="#dbe8d6" stroke="#2b2730" stroke-width="1.5"/><path d="M5 5l9 5" stroke="#c8553d" stroke-width="2" stroke-linecap="round"/></svg>`,
+  sym: `<svg viewBox="0 0 32 32"><path d="M16 3v26" stroke="#4f6d8f" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M13 9C6 9 4 15 7 20c2 3 5 3 6 1" fill="none" stroke="#2b2730" stroke-width="2" stroke-linecap="round"/><path d="M19 9c7 0 9 6 6 11-2 3-5 3-6 1" fill="none" stroke="#2b2730" stroke-width="2" stroke-linecap="round"/></svg>`,
+  calques: `<svg viewBox="0 0 32 32"><path d="M16 5l12 6-12 6-12-6z" fill="#c5e3f6" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 16l12 6 12-6" fill="none" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 21l12 6 12-6" fill="none" stroke="#2b2730" stroke-width="1.5" stroke-linejoin="round"/></svg>`
+};
+const SHAPES = [['ligne', 'Ligne droite', '<path d="M5 25L27 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'], ['rect', 'Rectangle', '<rect x="5" y="8" width="22" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2.4"/>'], ['ellipse', 'Ovale ou cercle', '<ellipse cx="16" cy="16" rx="12" ry="9" fill="none" stroke="currentColor" stroke-width="2.4"/>']];
+
+/* ---------- panneaux ---------- */
+function brushPreview(k, w = 150, hgt = 46) {
+  const c = document.createElement('canvas'), dpr = 2; c.width = w * dpr; c.height = hgt * dpr; c.style.width = w + 'px'; c.style.height = hgt + 'px';
+  const sc = c.width / 1000, H = c.height / sc, B = BRUSHES[k], sz = Math.min(B.max, Math.max(B.size * 1.5, 12));
+  const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40; pts.push([60 + 880 * t, H / 2 - Math.sin(t * 6.283) * H * .26, .5]); }
+  const s = document.createElement('canvas'); s.width = c.width; s.height = c.height;
+  const x = c.getContext('2d');
+  if (B.erase) { x.fillStyle = '#c9c3cc'; x.fillRect(0, 0, c.width, c.height); }
+  paintStroke(x, { b: k, color: B.erase ? '#000' : '#2b2730', size: sz, op: B.erase ? 1 : Math.max(1, .5 / B.opacity), stab: .5, pts }, sc, s);
+  return c;
+}
+function brushPanel(onDone) {
+  const el = h(`<div class="pan-brush"></div>`);
+  const fams = {}; [...DRAW_BRUSHES, ...ERASERS].forEach(k => (fams[BRUSHES[k].family] = fams[BRUSHES[k].family] || []).push(k));
+  el.innerHTML = Object.entries(fams).map(([f, ks]) => `<div class="kicker">${f}</div><div class="bgrid">${ks.map(k => `<button class="bcard ${settings.tool === k ? 'on' : ''}" data-b="${k}"><span class="bico">${TOOL_ICON[k]}</span><b>${BRUSHES[k].label}</b><span class="bprev"></span></button>`).join('')}</div>`).join('');
+  $$('[data-b]', el).forEach(b => $('.bprev', b).append(brushPreview(b.dataset.b)));
+  el.onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; const k = b.dataset.b; settings.tool = k; if (BRUSHES[k].erase) settings.eraser = k; else settings.brush = k; saveSettings(); $$('[data-b]', el).forEach(x => x.classList.toggle('on', x === b)); onDone && onDone(); };
+  return el;
+}
+function colorPanel(onDone) {
+  let [H, S, V] = rgbToHsv(...hexToRgb(settings.color));
+  const el = h(`<div class="pan-color">
+    <div class="cp-top"><div class="sv"><canvas></canvas><i class="svk"></i></div>
+      <div class="cp-side"><div class="cur-sw"><span class="old" style="background:${settings.color}"></span><span class="new"></span></div>
+      <label class="hexl">Code<input class="hex" maxlength="7" spellcheck="false" autocomplete="off"></label></div></div>
+    <div class="hue"><i class="huek"></i></div>
+    <div class="kicker" style="margin-top:12px">Récentes</div><div class="sws recent"></div>
+    <div class="pal-tabs">${Object.keys(PALETTES).map((p, i) => `<button data-pal="${p}" class="${i ? '' : 'on'}">${p}</button>`).join('')}</div><div class="sws pal"></div></div>`);
+  const cv = $('.sv canvas', el), hue = $('.hue', el), hex = $('.hex', el);
+  const drawSV = () => { const w = cv.width = cv.clientWidth * 2 || 440, hh = cv.height = cv.clientHeight * 2 || 300, x = cv.getContext('2d'); x.fillStyle = `hsl(${H},100%,50%)`; x.fillRect(0, 0, w, hh); let g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, hh); g = x.createLinearGradient(0, 0, 0, hh); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, w, hh); };
+  const upd = (fromHex) => {
+    const c = rgbToHex(...hsvToRgb(H, S, V)); $('.svk', el).style.left = S * 100 + '%'; $('.svk', el).style.top = (1 - V) * 100 + '%'; $('.svk', el).style.background = c;
+    $('.huek', el).style.left = H / 360 * 100 + '%'; $('.new', el).style.background = c; if (!fromHex) hex.value = c; settings.color = c; return c;
+  };
+  const drag = (node, fn) => { node.addEventListener('pointerdown', e => { node.setPointerCapture(e.pointerId); fn(e); const mv = ev => fn(ev), u = () => { node.removeEventListener('pointermove', mv); node.removeEventListener('pointerup', u); useColor(settings.color); renderRecent(); onDone && onDone(true); }; node.addEventListener('pointermove', mv); node.addEventListener('pointerup', u); }); };
+  drag($('.sv', el), e => { const r = cv.getBoundingClientRect(); S = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); V = 1 - Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); upd(); });
+  drag(hue, e => { const r = hue.getBoundingClientRect(); H = Math.max(0, Math.min(359.9, (e.clientX - r.left) / r.width * 360)); drawSV(); upd(); });
+  hex.oninput = () => { if (/^#?[0-9a-f]{6}$/i.test(hex.value)) { const v = hex.value.startsWith('#') ? hex.value : '#' + hex.value;[H, S, V] = rgbToHsv(...hexToRgb(v)); drawSV(); upd(true); useColor(settings.color); renderRecent(); onDone && onDone(true); } };
+  const setTo = c => { [H, S, V] = rgbToHsv(...hexToRgb(c)); drawSV(); upd(); useColor(c); renderRecent(); onDone && onDone(); };
+  const sw = c => `<button class="sw" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`;
+  const renderRecent = () => { $('.recent', el).innerHTML = settings.recent.length ? settings.recent.map(sw).join('') : '<span class="muted">Tes couleurs utilisées apparaîtront ici.</span>'; };
+  const renderPal = p => { $('.pal', el).innerHTML = PALETTES[p].map(sw).join(''); $$('[data-pal]', el).forEach(b => b.classList.toggle('on', b.dataset.pal === p)); };
+  el.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) setTo(b.dataset.c); const p = e.target.closest('[data-pal]'); if (p) renderPal(p.dataset.pal); });
+  renderRecent(); renderPal('Essentiels');
+  el.ready = () => { drawSV(); upd(); };
+  return el;
+}
+function layersPanel(paper) {
+  const el = h(`<div class="pan-layers"><div class="lay-acts"><button class="btn small soft" data-la="wipe">${ICON.trash}Vider le calque actif</button><button class="btn small" data-la="add">+ Nouveau calque</button></div><div class="lay-list"></div>
+    <p class="muted" style="font-size:13px;margin-top:10px">Astuce : fais ton dessin au trait sur un calque, et la couleur ou les ombres sur un calque en dessous. Tu pourras corriger l'un sans abîmer l'autre.</p></div>`);
+  const render = () => {
+    const list = $('.lay-list', el);
+    list.innerHTML = paper.layers.slice().reverse().map(L => `<div class="lay ${L.id === paper.active ? 'on' : ''}" data-id="${L.id}">
+      <button class="lay-eye ${L.visible ? '' : 'off'}" data-la="eye" aria-label="Afficher ou masquer">${L.visible ? ICON.eye : I('<path d="M3 3l18 18"/><path d="M10.6 6.1A10 10 0 0112 6c6.5 0 10 6 10 6a17 17 0 01-3.2 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 004.3-1"/>')}</button>
+      <span class="lay-thumb"></span>
+      <div class="lay-mid"><input class="lay-name" value="${esc(L.name)}" aria-label="Nom du calque"><label class="lay-op"><span>Opacité</span><input type="range" min="5" max="100" value="${Math.round(L.opacity * 100)}" data-la="op"></label></div>
+      <div class="lay-btns"><button data-la="up" title="Monter">${I('<path d="M12 19V5M6 11l6-6 6 6"/>')}</button><button data-la="down" title="Descendre">${I('<path d="M12 5v14M6 13l6 6 6-6"/>')}</button><button data-la="dup" title="Dupliquer">${I('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/>')}</button><button data-la="merge" title="Fusionner avec celui du dessous">${I('<path d="M12 4v10M7 9l5 5 5-5"/><path d="M4 20h16"/>')}</button><button data-la="del" title="Supprimer">${ICON.trash}</button></div></div>`).join('');
+    $$('.lay', list).forEach(row => { const c = paper.cvs.get(row.dataset.id); if (!c) return; const t = document.createElement('canvas'); t.width = t.height = 96; const x = t.getContext('2d'); x.fillStyle = SHEET; x.fillRect(0, 0, 96, 96); x.drawImage(c, 0, 0, 96, 96); $('.lay-thumb', row).append(t); });
+  };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-la]'); const row = e.target.closest('.lay');
+    if (b && b.dataset.la === 'add') { paper.addLayer(); return render(); }
+    if (b && b.dataset.la === 'wipe') { if (paper.layer.strokes.length) confirmBox('Vider ce calque ?', 'Tout ce qui est sur le calque actif sera effacé. Tu pourras annuler avec la flèche.', 'Vider').then(ok => { if (ok) { paper.clear(); render(); } }); return; }
+    if (!row) return; const id = row.dataset.id, L = paper.layers.find(l => l.id === id);
+    if (!b || b.dataset.la === 'op') { if (!e.target.closest('input')) { paper.active = id; render(); } else if (paper.active !== id) { paper.active = id; $$('.lay', el).forEach(r => r.classList.toggle('on', r.dataset.id === id)); } return; }
+    const a = b.dataset.la;
+    if (a === 'eye') paper.setLayer(id, { visible: !L.visible });
+    if (a === 'up') paper.moveLayer(id, 1);
+    if (a === 'down') paper.moveLayer(id, -1);
+    if (a === 'dup') paper.dupLayer(id);
+    if (a === 'del') { if (L.strokes.length) confirmBox('Supprimer ce calque ?', `« ${esc(L.name)} » et tout ce qu'il contient seront effacés. Tu pourras annuler avec la flèche.`, 'Supprimer').then(ok => { if (ok) { paper.delLayer(id); render(); } }); else paper.delLayer(id); }
+    if (a === 'merge') { if (paper.layers.indexOf(L) === 0) toast('Pas de calque en dessous'); else paper.mergeDown(id).then(render); }
+    render();
+  });
+  el.addEventListener('input', e => { const row = e.target.closest('.lay'); if (!row) return; const id = row.dataset.id; if (e.target.dataset.la === 'op') { const L = paper.layers.find(l => l.id === id); L.opacity = e.target.value / 100; paper.cvs.get(id).style.opacity = L.opacity; } });
+  el.addEventListener('change', e => { const row = e.target.closest('.lay'); if (!row) return; const id = row.dataset.id; if (e.target.dataset.la === 'op') paper.setLayer(id, { opacity: e.target.value / 100 }); if (e.target.classList.contains('lay-name')) paper.setLayer(id, { name: e.target.value.slice(0, 30) || 'Calque' }, false); });
+  el.render = render; render();
+  return el;
+}
+/* fenêtre flottante (tablette, PC) ou feuille du bas (téléphone) */
+function popover(anchor, content, title) {
+  $$('.pop').forEach(p => p.close());
+  const sheet = innerWidth < 700;
+  const p = h(`<div class="pop ${sheet ? 'sheet' : ''}"><div class="pop-in"><div class="pop-head"><b>${title}</b><button class="icon-btn" aria-label="Fermer">${I('<path d="M6 6l12 12M18 6L6 18"/>', 2.2)}</button></div></div></div>`);
+  $('.pop-in', p).append(content); document.body.append(p);
+  const shield = h('<div class="pop-shield"></div>'); document.body.insertBefore(shield, p);
+  p.close = () => { p.remove(); shield.remove(); p.onclose && p.onclose(); };
+  shield.addEventListener('pointerdown', e => { e.preventDefault(); p.close(); });
+  $('.pop-head .icon-btn', p).onclick = () => p.close();
+  if (!sheet) {
+    const r = anchor.getBoundingClientRect(), w = Math.min(380, innerWidth - 20); p.style.width = w + 'px';
+    p.style.left = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2)) + 'px';
+    const below = r.bottom + 8, maxH = innerHeight - below - 12;
+    if (maxH > 320 || r.top < innerHeight / 2) { p.style.top = below + 'px'; p.style.maxHeight = Math.max(260, maxH) + 'px'; } else { p.style.bottom = (innerHeight - r.top + 8) + 'px'; p.style.maxHeight = (r.top - 20) + 'px'; }
+  }
+  content.ready && requestAnimationFrame(content.ready);
+  return p;
+}
+
+/* barre d'outils */
+function toolbar(paper, opts = {}) {
+  const tb = h(`<div class="toolbar">
+    <div class="tb-group g-tools"><button class="tb-brush" data-p="brush"><span class="bi"></span><span class="bn"></span>${I('<path d="M7 10l5 5 5-5"/>', 2.2)}</button>
+      <button class="tool" data-t="eraser" title="Gomme"></button><button class="tool" data-t="remplir" title="Remplissage">${TOOL_ICON.remplir}</button>
+      <button class="tool" data-t="pipette" title="Pipette : prendre une couleur du dessin">${TOOL_ICON.pipette}</button><button class="tool" data-p="forme" title="Formes : ligne, rectangle, ovale">${TOOL_ICON.forme}</button>
+      <button class="tool" data-t="sym" title="Symétrie gauche droite">${TOOL_ICON.sym}</button></div>
+    <div class="tb-sep"></div>
+    <div class="tb-group g-hist"><button class="tool" data-a="undo" title="Annuler">${ICON.undo}</button><button class="tool" data-a="redo" title="Refaire">${ICON.redo}</button></div>
+    <div class="tb-br"></div>
+    <div class="tb-sep"></div>
+    <div class="tb-group g-sl sliders"><label class="sl"><span class="size-dot"><i></i></span><input type="range" class="size" aria-label="Taille"></label><label class="sl"><span class="op-ico"><i></i></span><input type="range" class="op" min="5" max="100" aria-label="Opacité"></label></div>
+    <div class="tb-sep"></div>
+    <div class="tb-group g-col"><button class="cur-color" data-p="color" aria-label="Couleurs"><i></i></button><div class="quick"></div></div>
+    <div class="tb-sep"></div>
+    <div class="tb-group g-lay"><button class="tool lay-btn" data-p="layers" title="Calques">${TOOL_ICON.calques}<em></em></button><button class="tool tb-clear" data-a="clear" title="Effacer le calque">${ICON.trash}</button></div></div>`);
+  const size = $('.size', tb), op = $('.op', tb);
+  const k = () => isUtil(settings.tool) ? settings.brush : settings.tool;
+  const sync = () => {
+    const t = settings.tool, B = BRUSHES[k()], c = bcfg(k());
+    $('.bi', tb).innerHTML = TOOL_ICON[settings.brush]; $('.bn', tb).textContent = BRUSHES[settings.brush].label;
+    $('.tb-brush', tb).classList.toggle('on', t === settings.brush || t === 'forme');
+    $('[data-t=eraser]', tb).innerHTML = TOOL_ICON[settings.eraser]; $('[data-t=eraser]', tb).classList.toggle('on', !!(BRUSHES[t] && BRUSHES[t].erase));
+    $('[data-t=remplir]', tb).classList.toggle('on', t === 'remplir'); $('[data-t=pipette]', tb).classList.toggle('on', t === 'pipette'); $('[data-p=forme]', tb).classList.toggle('on', t === 'forme');
+    $('[data-t=sym]', tb).classList.toggle('on', !!settings.sym);
+    size.min = B.min; size.max = B.max; size.value = c.size; op.value = Math.round(c.op * 100);
+    const d = Math.max(4, Math.min(28, c.size * .42)), dot = $('.size-dot i', tb); dot.style.width = dot.style.height = d + 'px';
+    dot.style.background = B.erase ? '#fff' : settings.color; dot.style.boxShadow = B.erase ? '0 0 0 1.5px #2b2730' : '';
+    $('.op-ico i', tb).style.background = settings.color; $('.op-ico i', tb).style.opacity = c.op;
+    $('.cur-color i', tb).style.background = settings.color;
+    const q = [settings.color, ...settings.recent.filter(x => x !== settings.color), ...PALETTES.Essentiels].filter((v, i, a) => a.indexOf(v) === i).slice(0, opts.quick ?? 6);
+    $('.quick', tb).innerHTML = q.map(c => `<button class="sw ${c === settings.color ? 'on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('');
+    $('.lay-btn em', tb).textContent = paper.layers.length;
+    $('[data-a=undo]', tb).disabled = !paper.canUndo(); $('[data-a=redo]', tb).disabled = !paper.canRedo();
+    paper.sync(); tb.onsync && tb.onsync();
+  };
+  const panels = {
+    brush: () => [brushPanel(() => { sync(); if (!tb.dock) $$('.pop').forEach(p => p.close()); }), 'Pinceaux et crayons'],
+    color: () => [colorPanel(soft => { sync(); if (!soft && !tb.dock) $$('.pop').forEach(p => p.close()); }), 'Couleurs'],
+    layers: () => { const l = layersPanel(paper); tb.layersEl = l; return [l, 'Calques']; },
+    forme: () => { const el = h(`<div class="shapes">${SHAPES.map(([s, l, ic]) => `<button class="bcard ${settings.tool === 'forme' && settings.shape === s ? 'on' : ''}" data-s="${s}"><span class="bico"><svg viewBox="0 0 32 32">${ic}</svg></span><b>${l}</b></button>`).join('')}<p class="muted" style="grid-column:1/-1;font-size:13px">Pose le stylet, glisse, relâche. La forme est tracée avec ton pinceau actuel (${BRUSHES[settings.brush].label}).</p></div>`); el.onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; settings.shape = b.dataset.s; settings.tool = 'forme'; saveSettings(); sync(); $$('.pop').forEach(p => p.close()); }; return [el, 'Formes']; }
+  };
+  tb.open = (name, anchor) => {
+    if (tb.dock && name !== 'forme') return tb.dock.show(name);
+    const [el, title] = panels[name](); const p = popover(anchor || $(`[data-p=${name}]`, tb), el, title); p.onclose = () => { tb.layersEl = null; };
+  };
+  tb.panels = panels;
+  tb.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.p) return tb.open(b.dataset.p, b);
+    const t = b.dataset.t;
+    if (t === 'eraser') settings.tool = BRUSHES[settings.tool] && BRUSHES[settings.tool].erase ? settings.brush : settings.eraser;
+    if (t === 'remplir' || t === 'pipette') { tb.prevTool = settings.tool === t ? tb.prevTool : settings.tool; settings.tool = settings.tool === t ? (tb.prevTool || settings.brush) : t; }
+    if (t === 'sym') { settings.sym = !settings.sym; toast(settings.sym ? 'Symétrie activée : ce que tu dessines à gauche apparaît à droite' : 'Symétrie désactivée'); }
+    if (b.dataset.c) { useColor(b.dataset.c); if (settings.tool === 'pipette' || settings.tool === 'remplir') { } }
+    if (b.dataset.a === 'undo') paper.undo();
+    if (b.dataset.a === 'redo') paper.redoIt();
+    if (b.dataset.a === 'clear' && paper.layer.strokes.length && await confirmBox('Effacer ce calque ?', 'Tout ce qui est sur le calque actif sera effacé. Tu pourras revenir en arrière avec la flèche « Annuler ».', 'Effacer')) paper.clear();
+    saveSettings(); sync();
+  });
+  size.addEventListener('input', () => { bcfg(k()).size = +size.value; saveSettings(); sync(); });
+  op.addEventListener('input', () => { bcfg(k()).op = op.value / 100; saveSettings(); sync(); });
+  paper.opts.onPick = () => { useColor(settings.color); sync(); };
+  paper.opts.onColor = () => sync();
+  tb.sync = sync; sync();
+  return tb;
+}
+/* panneau fixe à droite (grand écran) */
+function dockPanel(tb) {
+  const el = h(`<aside class="dock"><div class="dock-tabs"><button data-d="brush">Pinceaux</button><button data-d="color">Couleurs</button><button data-d="layers">Calques</button></div><div class="dock-body"></div></aside>`);
+  el.show = name => { el.cur = name; $$('[data-d]', el).forEach(b => b.classList.toggle('on', b.dataset.d === name)); const body = $('.dock-body', el); body.innerHTML = ''; tb.layersEl = null; const [c] = tb.panels[name](); body.append(c); c.ready && requestAnimationFrame(c.ready); };
+  el.onclick = e => { const b = e.target.closest('[data-d]'); b && el.show(b.dataset.d); };
+  tb.dock = el; tb.onsync = () => { if (el.cur === 'layers' && tb.layersEl) tb.layersEl.render(); };
+  return el;
+}
+
+
+/* ---------- navigation ---------- */
+const view = () => $('#view');
+let cleanup = null;
+const NAV = [['', 'Accueil', 'home'], ['lecons', 'Leçons', 'book'], ['echauffements', 'Échauffements', 'warm'], ['libre', 'Feuille libre', 'sheet'], ['carnet', 'Mon carnet', 'carnet']];
+function header() {
+  const cur = (location.hash.slice(2).split('/')[0]) || '';
+  $('.top').innerHTML = `<div class="top-row"><a class="brand" href="#/">${LOGO}<b>Trait par Trait</b></a>
+    <nav class="tabs">${NAV.map(([k, l, ic]) => `<a class="tab ${cur === k ? 'on' : ''}" href="#/${k}">${ICON[ic]}${l}</a>`).join('')}</nav>
+    <button class="icon-btn" data-settings aria-label="Réglages">${ICON.gear}</button></div>`;
+  $('[data-settings]').onclick = openSettings;
+  const on = $('.tab.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+function route() {
+  if (cleanup) { cleanup(); cleanup = null; }
+  $$('.modal').forEach(m => m.remove());
+  const [page, arg] = location.hash.slice(2).split('/');
+  const ws = page === 'lecon' || page === 'ex' || page === 'libre';
+  document.body.classList.toggle('ws-mode', ws);
+  document.body.classList.toggle('lefty', !!settings.lefty);
+  if (!ws) header();
+  view().innerHTML = ''; window.scrollTo(0, 0);
+  ({ '': viewHome, lecons: viewLessons, lecon: viewLesson, echauffements: viewWarmups, ex: viewExercise, libre: viewFree, carnet: viewCarnet }[page || ''] || viewHome)(arg);
+}
+addEventListener('hashchange', route);
+const setVh = () => document.documentElement.style.setProperty('--vh', (window.visualViewport ? visualViewport.height : innerHeight) / 100 + 'px');
+addEventListener('resize', setVh); setVh();
+document.addEventListener('gesturestart', e => e.preventDefault());
+
+/* ---------- réglages ---------- */
+function openSettings() {
+  const lvl = [[.35, 'Léger'], [.62, 'Moyen'], [.82, 'Fort']];
+  const m = modal(`<h2>Réglages</h2>
+  <div class="row"><div><b>Lissage du trait</b><p>Corrige les petits tremblements du stylet. « Fort » aide beaucoup avec un stylet universel.</p></div>
+    <div class="seg" data-stab>${lvl.map(([v, l]) => `<button data-v="${v}" class="${Math.abs(settings.stab - v) < .05 ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+  <div class="row"><div><b>Protection de la paume</b><p>Ignore les grosses zones de contact (le côté de ta main) et un deuxième doigt posé en même temps.</p></div><button class="switch ${settings.palm ? 'on' : ''}" data-sw="palm"></button></div>
+  <div class="row"><div><b>Formes corrigées</b><p>Garde le stylet appuyé une demi-seconde à la fin d'un trait : l'appli le redresse en ligne droite, arc, cercle, ovale, triangle ou rectangle. Bouge ensuite sans lever pour ajuster la taille.</p></div><button class="switch ${settings.snap !== false ? 'on' : ''}" data-sw="snap"></button></div>
+  <div class="row"><div><b>Je suis gauchère</b><p>Le modèle passe à droite pour que ta main ne le cache pas.</p></div><button class="switch ${settings.lefty ? 'on' : ''}" data-sw="lefty"></button></div>
+  <div class="row"><div><b>Astuces stylet</b><p>Touche l'écran avec deux doigts en même temps pour annuler le dernier trait. Écarte deux doigts pour zoomer, glisse-les pour te déplacer. Un gant de dessin à deux doigts (quelques euros) évite les traits parasites.</p></div></div>
+  <div class="row"><div><b>Remettre à zéro</b><p>Efface ta progression (pas ton carnet).</p></div><button class="btn soft small" data-reset>Réinitialiser</button></div>
+  <div class="acts"><button class="btn" data-close>Fermer</button></div>`);
+  $('[data-stab]', m).onclick = e => { const b = e.target.closest('button'); if (!b) return; settings.stab = +b.dataset.v; saveSettings(); $$('[data-stab] button', m).forEach(x => x.classList.toggle('on', x === b)); };
+  $$('[data-sw]', m).forEach(b => b.onclick = () => { const k = b.dataset.sw; settings[k] = k === 'snap' ? settings.snap === false : !settings[k]; saveSettings(); b.classList.toggle('on', k === 'snap' ? settings.snap !== false : !!settings[k]); document.body.classList.toggle('lefty', !!settings.lefty); });
+  $('[data-reset]', m).onclick = async () => { if (await confirmBox('Réinitialiser ?', 'Toutes les leçons repasseront « à faire » et tes scores d\'échauffement seront effacés.', 'Réinitialiser')) { Object.assign(prog, { done: {}, step: {}, warm: {} }); saveProg(); m.remove(); route(); } };
+  $('[data-close]', m).onclick = () => m.remove();
+}
+
+/* ---------- accueil ---------- */
+const TIPS = [
+  'Dessine avec ton épaule pour les grands traits, avec ton poignet pour les petits détails.',
+  'Commence toujours léger. Les traits foncés, c\'est pour la fin.',
+  'Regarde ton modèle plus souvent que ta feuille.',
+  'Un trait rapide est plus droit qu\'un trait lent.',
+  'Tourne ta tablette : on dessine mieux certaines courbes dans un sens que dans l\'autre.',
+  'Dix minutes chaque jour valent mieux qu\'une heure le dimanche.',
+  'Plisse les yeux pour voir les grandes zones d\'ombre et de lumière.',
+  'Tout objet compliqué est fait de formes simples : cherche-les.',
+  'Ne gomme pas trop vite : un trait « raté » t\'aide à placer le bon.',
+  'Compare ton premier dessin et ton dernier dans ton carnet : tu progresses plus que tu ne crois.'
+];
+function nextLesson() { return LESSONS.find(l => !prog.done[l.id]) || LESSONS[LESSONS.length - 1]; }
+async function viewHome() {
+  const nl = nextLesson(), ch = CHAPTERS.find(c => c.id === nl.ch), done = Object.keys(prog.done).length;
+  const hr = new Date().getHours(), hello = hr < 5 || hr >= 18 ? 'Bonsoir' : 'Bonjour';
+  const tip = TIPS[Math.floor(Date.now() / 864e5) % TIPS.length];
+  const wbest = k => (prog.warm[k] || []).slice(-1)[0];
+  const el = h(`<div class="home">
+    <section class="card hero"><div>
+      <div class="kicker">${hello} !</div>
+      <h1>Apprendre à dessiner, <em>un trait après l'autre.</em></h1>
+      <p>Des leçons courtes, montrées étape par étape, avec ta feuille juste à côté. Pas besoin de talent : il faut juste un peu de régularité.</p>
+      <div class="btns"><a class="btn acc" href="#/lecon/${nl.id}">${ICON.play}${done ? 'Continuer' : 'Commencer la première leçon'}</a><a class="btn soft" href="#/libre">${ICON.sheet}Feuille libre</a></div>
+    </div><div class="hero-art"><svg viewBox="0 0 400 400">${guideMarkup(nl, nl.steps.length - 1, false).replace(/<path /g, '<path data-cur="1" ')}</svg></div></section>
+    <section class="card side"><div class="kicker">Ton stylet universel</div><h3>Bien dessiner sans Apple Pencil</h3>
+      <ul><li>L'appli épaissit le trait quand tu vas lentement et l'affine quand tu vas vite.</li><li>Le lissage corrige les petits tremblements (réglable).</li><li>Garde le stylet appuyé à la fin d'un trait : il devient une ligne bien droite, un arc ou un cercle parfait.</li><li>Deux doigts touchés en même temps = annuler. Deux doigts écartés = zoomer.</li><li>Pose ta main sur un gant ou un chiffon pour éviter les traits parasites.</li></ul>
+      <button class="btn soft small" style="color:#f6efe3;border-color:#5a5260;align-self:flex-start" data-settings2>${ICON.gear}Réglages du trait</button></section>
+    <a class="card next tape" href="#/lecon/${nl.id}"><div class="kicker" style="color:${ch.color}">Chapitre ${ch.id} · ${esc(ch.title)}</div>
+      <div class="next-in"><div class="thumb">${finalSVG(nl)}</div><div><h3>${esc(nl.title)}</h3><p class="muted">${nl.steps.length} étapes · ${nl.min} min</p></div></div></a>
+    <a class="card warm" href="#/echauffements"><div class="kicker">Échauffement du jour</div><h3>2 minutes pour délier la main</h3>
+      <p class="muted" style="margin-top:6px">Lignes, cercles et courbes, avec une note à chaque trait.</p>
+      <p class="muted" style="margin-top:8px">${wbest('lignes') ? 'Dernier score lignes : <b>' + wbest('lignes').s + '</b>' : 'Pas encore fait aujourd\'hui.'}</p></a>
+    <section class="card prog"><div class="kicker">Ma progression</div>
+      <div class="stats"><div class="stat"><b>${done}<small style="font-size:16px;color:var(--ink3)">/${LESSONS.length}</small></b><span>leçons finies</span></div><div class="stat"><b>${streak()}</b><span>jour${streak() > 1 ? 's' : ''} de suite</span></div></div>
+      <div class="chbars">${CHAPTERS.map(c => { const ls = LESSONS.filter(l => l.ch === c.id), d = ls.filter(l => prog.done[l.id]).length; return `<div class="chbar"><span>${esc(c.title)}</span><span class="muted" style="text-align:right">${d}/${ls.length}</span><div class="bar"><i style="width:${d / ls.length * 100}%;background:${c.color}"></i></div></div>`; }).join('')}</div></section>
+    <section class="card tipc"><div class="kicker">Conseil du jour</div><p class="hand">« ${esc(tip)} »</p></section>
+    <a class="card carnetc" href="#/carnet"><div class="kicker">Mon carnet</div><h3>Mes derniers dessins</h3><div class="carnet-mini"><div></div><div></div><div></div></div></a>
+  </div>`);
+  view().append(el);
+  $('[data-settings2]', el).onclick = openSettings;
+  const art = $('.hero-art svg', el); setTimeout(() => animateGuide(art, 380), 250);
+  const items = (await DB.all('carnet')).sort((a, b) => b.id - a.id).slice(0, 3);
+  if (items.length) $('.carnet-mini', el).innerHTML = items.map(i => `<img src="${i.img}" alt="">`).concat(['<div></div>', '<div></div>']).slice(0, 3).join('');
+  else $('.carnet-mini', el).insertAdjacentHTML('afterend', '<p class="muted" style="margin-top:8px">Tes dessins terminés seront rangés ici.</p>');
+}
+
+/* ---------- liste des leçons ---------- */
+function viewLessons(arg) {
+  let chId = +arg || (CHAPTERS.find(c => LESSONS.some(l => l.ch === c.id && !prog.done[l.id])) || CHAPTERS[0]).id;
+  const el = h(`<div><div class="page-title"><div><h1>Les leçons</h1><p>${LESSONS.length} leçons en ${CHAPTERS.length} chapitres, de la première ligne au portrait.</p></div></div>
+    <div class="lessons"><nav class="chlist"></nav><section class="chpane"></section></div></div>`);
+  view().append(el);
+  const draw = () => {
+    $('.chlist', el).innerHTML = CHAPTERS.map(c => { const ls = LESSONS.filter(l => l.ch === c.id), d = ls.filter(l => prog.done[l.id]).length; return `<button class="chbtn ${c.id === chId ? 'on' : ''}" data-ch="${c.id}"><span class="n" style="background:${c.color}">${c.id}</span><span>${esc(c.title)}<small>${d}/${ls.length} terminées</small></span></button>`; }).join('');
+    const c = CHAPTERS.find(x => x.id === chId);
+    $('.chpane', el).innerHTML = `<div class="chhead"><div><div class="kicker" style="color:${c.color}">Chapitre ${c.id}</div><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p></div></div>
+      <div class="lgrid">${LESSONS.filter(l => l.ch === chId).map(l => `<a class="card lcard" href="#/lecon/${l.id}"><div class="art">${finalSVG(l)}${prog.done[l.id] ? `<span class="done-badge">${ICON.check}</span>` : ''}</div>
+        <h3>${esc(l.title)}</h3><div class="meta"><span class="pill">${l.steps.length} étapes</span><span class="pill">${l.min} min</span></div></a>`).join('')}</div>`;
+    const on = $('.chbtn.on', el); on && on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  };
+  $('.chlist', el).onclick = e => { const b = e.target.closest('[data-ch]'); if (b) { chId = +b.dataset.ch; history.replaceState(null, '', '#/lecons/' + chId); draw(); } };
+  draw();
+}
+
+/* ---------- une leçon ---------- */
+async function viewLesson(id) {
+  const lesson = LESSONS.find(l => l.id === id); if (!lesson) { location.hash = '#/lecons'; return; }
+  const ch = CHAPTERS.find(c => c.id === lesson.ch); document.documentElement.style.setProperty('--acc', ch.color);
+  let step = Math.min(prog.step[id] || 0, lesson.steps.length - 1);
+  const el = h(`<div class="ws">
+    <div class="ws-bar"><a class="icon-btn" href="#/lecons/${lesson.ch}" aria-label="Retour">${ICON.back}</a>
+      <div class="ttl"><div class="kicker" style="color:${ch.color}">Chapitre ${ch.id} · ${esc(ch.title)}</div><h2>${esc(lesson.title)}</h2></div>
+      <div class="dots"></div><button class="icon-btn" data-settings aria-label="Réglages">${ICON.gear}</button></div>
+    <div class="ws-body">
+      <section class="guide-pane">
+        <div class="guide-card"><svg viewBox="0 0 400 400"></svg><button class="replay">${ICON.play}<span>Revoir le geste</span></button></div>
+        <div class="step-text"></div>
+        <div class="step-nav"><button class="btn soft" data-prev>${ICON.back}Avant</button><button class="btn acc" data-next><span class="lg">Étape </span>suivante${ICON.next}</button></div>
+      </section>
+      <section class="paper-pane"><div class="tb-slot"></div><div class="paper-holder"></div>
+        <div class="paper-actions">
+          <div class="seg" data-calque><button data-v="1">${ICON.eye}Modèle dessous</button><button data-v="0">Côte à côte</button></div>
+          <input type="range" min="10" max="70" class="calque-op" aria-label="Intensité du calque">
+        </div></section>
+    </div></div>`);
+  view().append(el);
+  $('[data-settings]', el).onclick = openSettings;
+  const svg = $('.guide-card svg', el);
+  let saveT;
+  const paper = new Paper($('.paper-holder', el), {
+    onChange: () => { tb.sync(); clearTimeout(saveT); saveT = setTimeout(() => DB.put('work', { key: 'lesson:' + id, doc: paper.doc() }), 500); }
+  });
+  const tb = toolbar(paper, { quick: 4 }); $('.tb-slot', el).replaceWith(tb);
+  const w = await DB.get('work', 'lesson:' + id); if (w) { await paper.loadDoc(w.doc || w); tb.sync(); }
+  const op = $('.calque-op', el); op.value = Math.round(settings.calqueOp * 100);
+  const setOverlay = () => {
+    $$('[data-calque] button', el).forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === !!settings.calque));
+    op.style.display = settings.calque ? '' : 'none';
+    paper.setOverlay(settings.calque ? guideMarkup(lesson, step, true) : '', '0 0 400 400', settings.calqueOp);
+  };
+  $('[data-calque]', el).onclick = e => { const b = e.target.closest('button'); if (!b) return; settings.calque = b.dataset.v === '1'; saveSettings(); setOverlay(); };
+  op.oninput = () => { settings.calqueOp = op.value / 100; saveSettings(); paper.ov.style.opacity = settings.calqueOp; };
+  const render = (anim = true) => {
+    const st = lesson.steps[step], last = step === lesson.steps.length - 1;
+    $('.dots', el).innerHTML = lesson.steps.map((_, i) => `<i class="${i === step ? 'on' : i < step ? 'past' : ''}"></i>`).join('');
+    svg.innerHTML = guideMarkup(lesson, step, true);
+    $('.step-text', el).innerHTML = `${step === 0 ? `<p class="muted" style="margin-bottom:8px">${esc(lesson.intro)}</p>` : ''}<div class="num">Étape ${step + 1} sur ${lesson.steps.length}</div><h3>${esc(st.t)}</h3><p>${esc(st.d)}</p>${st.tip ? `<div class="note">${esc(st.tip)}</div>` : ''}`;
+    $('.step-text', el).scrollTop = 0;
+    $('[data-prev]', el).disabled = step === 0;
+    $('[data-next]', el).innerHTML = last ? `${ICON.check}J'ai fini !` : `<span class="lg">Étape </span>suivante${ICON.next}`;
+    setOverlay(); prog.step[id] = step; saveProg();
+    if (anim) animateGuide(svg);
+  };
+  $('.replay', el).onclick = () => { svg.innerHTML = guideMarkup(lesson, step, true); animateGuide(svg); };
+  $('[data-prev]', el).onclick = () => { if (step > 0) { step--; render(); } };
+  $('[data-next]', el).onclick = async () => {
+    if (step < lesson.steps.length - 1) { step++; render(); return; }
+    if (paper.isEmpty() && !await confirmBox('Ta feuille est vide', 'Tu veux quand même marquer la leçon comme terminée ?', 'Oui, terminer')) return;
+    if (!paper.isEmpty()) await DB.put('carnet', { title: lesson.title, lesson: id, date: Date.now(), img: paper.exportImage(900) });
+    const first = !prog.done[id]; prog.done[id] = todayKey(); prog.step[id] = 0; saveProg(); markDay();
+    if (first) confetti();
+    const nxt = LESSONS[LESSONS.findIndex(l => l.id === id) + 1];
+    const m = modal(`<h2>Bravo !</h2><p class="muted">${!paper.isEmpty() ? 'Ton dessin est rangé dans ton carnet.' : 'Leçon terminée.'} Refais cette leçon dans quelques jours : tu verras la différence.</p>
+      <div class="acts"><button class="btn soft" data-again>Recommencer</button>${nxt ? `<a class="btn acc" href="#/lecon/${nxt.id}">Leçon suivante${ICON.next}</a>` : '<a class="btn acc" href="#/carnet">Voir mon carnet</a>'}</div>`);
+    $('[data-again]', m).onclick = () => { m.remove(); paper.newDoc(); DB.del('work', 'lesson:' + id); step = 0; render(); tb.sync(); };
+    $$('a', m).forEach(a => a.addEventListener('click', () => { m.remove(); DB.del('work', 'lesson:' + id); }));
+  };
+  render();
+  cleanup = () => { paper.destroy(); document.documentElement.style.removeProperty('--acc'); };
+}
+
+/* ---------- feuille libre ---------- */
+async function viewFree() {
+  const el = h(`<div class="ws"><div class="ws-bar"><a class="icon-btn" href="#/" aria-label="Retour">${ICON.back}</a>
+    <div class="ttl"><div class="kicker">Dessin libre</div><h2>Feuille libre</h2></div><button class="icon-btn" data-settings aria-label="Réglages">${ICON.gear}</button></div>
+    <div class="ws-body free-body"><section class="paper-pane"><div class="tb-slot"></div><div class="paper-holder"></div>
+      <div class="paper-actions"><div class="seg" data-grid><button data-v="">Uni</button><button data-v="grid-carreaux">${ICON.grid}Carreaux</button><button data-v="grid-points">Points</button></div>
+      <button class="btn small soft" data-new>Nouvelle feuille</button><button class="btn small acc" data-keep>${ICON.save}Ranger dans le carnet</button></div></section></div></div>`);
+  view().append(el);
+  $('[data-settings]', el).onclick = openSettings;
+  let saveT;
+  const paper = new Paper($('.paper-holder', el), { onChange: () => { tb.sync(); clearTimeout(saveT); saveT = setTimeout(() => DB.put('work', { key: 'free', doc: paper.doc() }), 500); } });
+  const tb = toolbar(paper); $('.tb-slot', el).replaceWith(tb);
+  const dock = dockPanel(tb); $('.free-body', el).append(dock);
+  const mq = matchMedia('(min-width:1100px) and (orientation:landscape)');
+  const onMq = () => { tb.dock = mq.matches ? dock : null; if (mq.matches && !dock.cur) dock.show('brush'); };
+  onMq(); mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq);
+  const w = await DB.get('work', 'free'); if (w) { await paper.loadDoc(w.doc || w); tb.sync(); if (dock.cur) dock.show(dock.cur); }
+  const setGrid = g => { settings.grid = g; saveSettings(); paper.el.classList.remove('grid-carreaux', 'grid-points'); if (g) paper.el.classList.add(g); $$('[data-grid] button', el).forEach(b => b.classList.toggle('on', b.dataset.v === g)); };
+  setGrid(settings.grid || '');
+  $('[data-grid]', el).onclick = e => { const b = e.target.closest('button'); b && setGrid(b.dataset.v); };
+  $('[data-keep]', el).onclick = async () => {
+    if (paper.isEmpty()) return toast('Ta feuille est encore vide');
+    await DB.put('carnet', { title: 'Dessin libre', lesson: 'libre', date: Date.now(), img: paper.exportImage(900) }); toast('Rangé dans ton carnet');
+  };
+  $('[data-new]', el).onclick = async () => { if (!paper.isEmpty() && !await confirmBox('Nouvelle feuille ?', 'Pense à ranger ton dessin dans le carnet si tu veux le garder.', 'Nouvelle feuille')) return; paper.newDoc(); DB.del('work', 'free'); tb.sync(); if (dock.cur) dock.show(dock.cur); };
+  cleanup = () => { paper.destroy(); mq.removeEventListener && mq.removeEventListener('change', onMq); };
+}
+
+/* ---------- échauffements ---------- */
+const EXS = {
+  lignes: { title: 'Lignes droites', sub: 'Relie deux points d\'un trait rapide.', rounds: 10, art: '<svg viewBox="0 0 160 100"><circle cx="20" cy="76" r="6" fill="#c8553d"/><circle cx="140" cy="24" r="6" fill="#c8553d"/><path d="M20 76L140 24" stroke="#2b2730" stroke-width="3" stroke-linecap="round"/></svg>' },
+  cercles: { title: 'Cercles', sub: 'Un cercle d\'un seul geste, le plus rond possible.', rounds: 8, art: '<svg viewBox="0 0 160 100"><circle cx="80" cy="50" r="38" fill="none" stroke="#2b2730" stroke-width="3"/><circle cx="80" cy="50" r="38" fill="none" stroke="#5f8a63" stroke-width="2" stroke-dasharray="5 5" transform="rotate(20 80 50)"/></svg>' },
+  courbes: { title: 'Suivre la courbe', sub: 'Repasse sur une courbe en pointillés.', rounds: 8, art: '<svg viewBox="0 0 160 100"><path d="M10 70C40 10 70 10 80 50S130 90 150 30" fill="none" stroke="#4f6d8f" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/></svg>' },
+  ellipses: { title: 'Ovales dans une boîte', sub: 'Trace l\'ovale qui touche les 4 côtés du rectangle.', rounds: 8, art: '<svg viewBox="0 0 160 100"><rect x="25" y="25" width="110" height="50" fill="none" stroke="#6b9ac4" stroke-width="2" stroke-dasharray="5 4"/><ellipse cx="80" cy="50" rx="55" ry="25" fill="none" stroke="#2b2730" stroke-width="3"/></svg>' }
+};
+function viewWarmups() {
+  const el = h(`<div><div class="page-title"><div><h1>Échauffements</h1><p>Comme un sportif, on s'échauffe avant de dessiner. Chaque trait reçoit une note sur 100.</p></div></div>
+    <div class="warm-grid">${Object.entries(EXS).map(([k, x]) => { const hist = (prog.warm[k] || []).slice(-10), best = hist.length ? Math.max(...hist.map(e => e.s)) : null;
+      return `<a class="card wcard" href="#/ex/${k}"><div class="art">${x.art}</div><h3>${x.title}</h3><p class="muted">${x.sub}</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px"><div><div class="kicker">Meilleur score</div><b style="font-family:var(--serif);font-size:26px">${best ?? '—'}</b></div>
+      <div class="spark" style="width:120px">${hist.map(e => `<i style="height:${Math.max(6, e.s)}%"></i>`).join('') || '<span class="muted">À toi de jouer</span>'}</div></div></a>`; }).join('')}</div></div>`);
+  view().append(el);
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+function distSeg(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy; let t = L2 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
+function samplePath(d, n = 120) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.style.cssText = 'position:absolute;width:0;height:0'; s.append(p); document.body.append(s); const L = p.getTotalLength(), out = []; for (let i = 0; i <= n; i++) { const q = p.getPointAtLength(L * i / n); out.push([q.x, q.y]); } s.remove(); return out; }
+function minDist(p, poly) { let m = 1e9; for (let i = 0; i < poly.length - 1; i++) m = Math.min(m, distSeg(p, poly[i], poly[i + 1])); return m; }
+const verdict = s => s >= 90 ? 'Superbe !' : s >= 78 ? 'Très bien !' : s >= 62 ? 'Pas mal !' : s >= 45 ? 'Continue !' : 'On recommence ?';
+function makeTarget(kind) {
+  if (kind === 'lignes') { let a, b; do { a = [rnd(120, 880), rnd(120, 880)]; b = [rnd(120, 880), rnd(120, 880)]; } while (Math.hypot(b[0] - a[0], b[1] - a[1]) < 330); return { a, b, svg: `<circle cx="${a[0]}" cy="${a[1]}" r="14" fill="${ACC}"/><circle cx="${b[0]}" cy="${b[1]}" r="14" fill="${ACC}"/>` }; }
+  if (kind === 'cercles') return { svg: '' };
+  if (kind === 'ellipses') { const w = rnd(280, 640), hh = rnd(120, Math.min(420, w * .8)), x = 500 - w / 2 + rnd(-80, 80), y = 500 - hh / 2 + rnd(-120, 120); return { x, y, w, h: hh, svg: `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="none" stroke="${CONS}" stroke-width="4" stroke-dasharray="14 10"/><path d="M${x + w / 2} ${y - 14}v28M${x + w / 2} ${y + hh - 14}v28M${x - 14} ${y + hh / 2}h28M${x + w - 14} ${y + hh / 2}h28" stroke="${ACC}" stroke-width="4"/>` }; }
+  const shapes = [
+    () => { const y = rnd(380, 620), A = rnd(90, 150); return `M120 ${y}C260 ${y - A * 2} 360 ${y - A * 2} 500 ${y}S740 ${y + A * 2} 880 ${y}`; },
+    () => `M${rnd(140, 220)} ${rnd(760, 840)}C${rnd(150, 300)} ${rnd(200, 300)} ${rnd(700, 850)} ${rnd(200, 300)} ${rnd(780, 860)} ${rnd(700, 840)}`,
+    () => `M180 ${rnd(220, 300)}C700 ${rnd(150, 260)} 860 ${rnd(400, 520)} 500 ${rnd(500, 560)}S160 ${rnd(700, 780)} ${rnd(600, 820)} ${rnd(780, 840)}`,
+    () => { const cx = rnd(430, 570), cy = rnd(430, 570); return spiral(cx, cy, 30, 300, 1.6); }
+  ];
+  const d = shapes[Math.random() * shapes.length | 0]();
+  return { d, poly: samplePath(d, 160), svg: `<path d="${d}" fill="none" stroke="${CONS}" stroke-width="7" stroke-dasharray="16 12" stroke-linecap="round"/>` };
+}
+function scoreStroke(kind, tg, pts) {
+  if (pts.length < 4) return { s: 0, msg: 'Trait trop court', fb: '' };
+  if (kind === 'lignes') {
+    const p0 = pts[0], p1 = pts[pts.length - 1];
+    const e1 = Math.min(Math.hypot(p0[0] - tg.a[0], p0[1] - tg.a[1]) + Math.hypot(p1[0] - tg.b[0], p1[1] - tg.b[1]), Math.hypot(p0[0] - tg.b[0], p0[1] - tg.b[1]) + Math.hypot(p1[0] - tg.a[0], p1[1] - tg.a[1]));
+    const dev = pts.reduce((s, p) => s + distSeg(p, p0, p1), 0) / pts.length;
+    const s = Math.round(Math.max(0, Math.min(100, 100 - dev * 4.2 - e1 * .32)));
+    const msg = e1 > 90 ? 'Vise bien les deux points' : dev > 8 ? 'Ton trait ondule : va plus vite' : verdict(s);
+    return { s, msg, fb: `<path d="M${tg.a[0]} ${tg.a[1]}L${tg.b[0]} ${tg.b[1]}" stroke="#5f8a63" stroke-width="5" stroke-dasharray="12 10" opacity=".8"/>` };
+  }
+  if (kind === 'cercles' || kind === 'ellipses') {
+    let cx = 0, cy = 0; pts.forEach(p => { cx += p[0]; cy += p[1]; }); cx /= pts.length; cy /= pts.length;
+    let rx, ry, err;
+    if (kind === 'ellipses') { cx = tg.x + tg.w / 2; cy = tg.y + tg.h / 2; rx = tg.w / 2; ry = tg.h / 2; }
+    else { const rs = pts.map(p => Math.hypot(p[0] - cx, p[1] - cy)); rx = ry = rs.reduce((a, b) => a + b) / rs.length; }
+    const errs = pts.map(p => { const a = Math.atan2((p[1] - cy) / ry, (p[0] - cx) / rx); return Math.hypot(p[0] - cx - rx * Math.cos(a), p[1] - cy - ry * Math.sin(a)); });
+    err = errs.reduce((a, b) => a + b) / errs.length;
+    let cov = new Set(); pts.forEach(p => cov.add(Math.floor((Math.atan2(p[1] - cy, p[0] - cx) + Math.PI) / (2 * Math.PI) * 24)));
+    const gap = Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]);
+    const rel = err / Math.max(40, Math.min(rx, ry)) * 100;
+    let s = 100 - rel * 4.5 - Math.max(0, 24 - cov.size) * 5 - Math.max(0, gap - 40) * .15;
+    if (kind === 'cercles' && rx < 70) s = Math.min(s, 40);
+    s = Math.round(Math.max(0, Math.min(100, s)));
+    const msg = cov.size < 20 ? 'Ferme bien ta forme' : kind === 'cercles' && rx < 70 ? 'Un peu plus grand !' : verdict(s);
+    return { s, msg, fb: `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#5f8a63" stroke-width="5" stroke-dasharray="12 10" opacity=".8"/>` };
+  }
+  const md = pts.reduce((s, p) => s + minDist(p, tg.poly), 0) / pts.length;
+  const covered = tg.poly.filter(q => pts.some(p => Math.hypot(p[0] - q[0], p[1] - q[1]) < 40)).length / tg.poly.length;
+  const s = Math.round(Math.max(0, Math.min(100, (100 - md * 3.2) * Math.min(1, covered * 1.15))));
+  return { s, msg: covered < .75 ? 'Suis la courbe jusqu\'au bout' : verdict(s), fb: `<path d="${tg.d}" fill="none" stroke="#5f8a63" stroke-width="7" stroke-linecap="round" opacity=".55"/>` };
+}
+function viewExercise(kind) {
+  const ex = EXS[kind]; if (!ex) { location.hash = '#/echauffements'; return; }
+  const scores = []; let tg = null, busy = false;
+  const el = h(`<div class="ws"><div class="ws-bar"><a class="icon-btn" href="#/echauffements" aria-label="Retour">${ICON.back}</a>
+    <div class="ttl"><div class="kicker">Échauffement</div><h2>${ex.title}</h2></div><button class="icon-btn" data-settings aria-label="Réglages">${ICON.gear}</button></div>
+    <div class="ws-body"><section class="guide-pane ex-side"><div class="step-text"><div class="num">Trait <span data-r>1</span> sur ${ex.rounds}</div><h3>${ex.sub}</h3>
+      <p>${kind === 'lignes' ? 'Place ton stylet sur un point, regarde l\'autre point, puis trace d\'un geste rapide.' : kind === 'cercles' ? 'Fais tourner ta main au-dessus de l\'écran, puis pose le stylet et trace en un seul geste.' : kind === 'ellipses' ? 'Les petits traits rouges montrent où l\'ovale doit toucher la boîte.' : 'Trace d\'un seul geste en suivant les pointillés du début à la fin.'}</p>
+      <div class="note">${kind === 'courbes' ? 'Ne t\'arrête pas pour corriger : la fluidité compte plus que la précision.' : 'La vitesse aide : un geste hésitant tremble.'}</div></div>
+      <div class="card"><div class="kicker">Score moyen</div><div class="bigscore" data-avg>—</div><div class="round-list" style="margin-top:10px"></div></div></section>
+    <section class="paper-pane"><div class="paper-holder" style="position:relative"><div class="score-float"></div></div>
+      <div class="paper-actions"><button class="btn small soft" data-skip>Passer ce trait</button></div></section></div></div>`);
+  view().append(el);
+  $('[data-settings]', el).onclick = openSettings;
+  const paper = new Paper($('.paper-holder', el), {
+    simple: true, noZoom: true,
+    onStrokeEnd: st => {
+      if (busy) return false;
+      const r = scoreStroke(kind, tg, st.pts); busy = true;
+      paper.commit(st);
+      paper.setOverlay(tg.svg + r.fb, '0 0 1000 1000');
+      const f = $('.score-float', el); f.textContent = `${r.s} · ${r.msg}`; f.classList.add('show');
+      scores.push(r.s); upd();
+      setTimeout(() => { f.classList.remove('show'); busy = false; if (scores.length >= ex.rounds) return end(); next(); }, 1300);
+      return false;
+    }
+  });
+  const upd = () => {
+    $('[data-r]', el).textContent = Math.min(scores.length + 1, ex.rounds);
+    $('[data-avg]', el).textContent = scores.length ? Math.round(scores.reduce((a, b) => a + b) / scores.length) : '—';
+    $('.round-list', el).innerHTML = scores.map(s => `<i style="background:${s >= 78 ? '#dbe8d6' : s >= 50 ? '#f6e6c2' : '#f4d6cf'}">${s}</i>`).join('');
+  };
+  const next = () => { paper.load([]); tg = makeTarget(kind); paper.setOverlay(tg.svg, '0 0 1000 1000'); };
+  const end = () => {
+    const avg = Math.round(scores.reduce((a, b) => a + b) / scores.length);
+    (prog.warm[kind] = prog.warm[kind] || []).push({ d: todayKey(), s: avg }); prog.warm[kind] = prog.warm[kind].slice(-60); saveProg(); markDay();
+    const hist = prog.warm[kind], prev = hist.length > 1 ? hist[hist.length - 2].s : null;
+    if (avg >= 75) confetti();
+    const m = modal(`<h2>${verdict(avg)}</h2><p class="muted">Score moyen : <b style="font-size:22px;color:var(--ink)">${avg}</b> / 100${prev !== null ? ` (la dernière fois : ${prev})` : ''}.</p>
+      <div class="acts"><a class="btn soft" href="#/echauffements">Autres exercices</a><button class="btn acc" data-again>Encore une série</button></div>`);
+    $('[data-again]', m).onclick = () => { m.remove(); scores.length = 0; upd(); next(); };
+    $('a', m).onclick = () => m.remove();
+  };
+  $('[data-skip]', el).onclick = () => { if (!busy) next(); };
+  next(); upd();
+  cleanup = () => paper.destroy();
+}
+
+/* ---------- carnet ---------- */
+async function viewCarnet() {
+  const items = (await DB.all('carnet')).sort((a, b) => b.id - a.id);
+  const fmt = t => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const el = h(`<div><div class="page-title"><div><h1>Mon carnet</h1><p>${items.length ? items.length + ' dessin' + (items.length > 1 ? 's' : '') + ' rangé' + (items.length > 1 ? 's' : '') + '.' : 'Tes dessins terminés arrivent ici automatiquement.'}</p></div></div></div>`);
+  if (items.length >= 2) { const a = items[items.length - 1], b = items[0]; el.append(h(`<div class="card compare"><figure><img src="${a.img}" alt=""><figcaption>Mon premier dessin<br><small class="muted" style="font-family:var(--sans);font-size:13px">${fmt(a.date)}</small></figcaption></figure><figure><img src="${b.img}" alt=""><figcaption>Mon dernier dessin<br><small class="muted" style="font-family:var(--sans);font-size:13px">${fmt(b.date)}</small></figcaption></figure></div>`)); }
+  if (!items.length) el.append(h(`<div class="card empty">${finalSVG(LESSONS.find(l => l.id === 'chouette'))}<p>Termine une leçon ou range une feuille libre pour remplir ton carnet.</p><a class="btn acc" style="margin-top:14px" href="#/lecon/${nextLesson().id}">Commencer une leçon</a></div>`));
+  else el.append(h(`<div class="cgrid">${items.map(i => `<button class="card citem" data-id="${i.id}"><img src="${i.img}" alt="" loading="lazy"><b>${esc(i.title)}</b><span>${fmt(i.date)}</span></button>`).join('')}</div>`));
+  view().append(el);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-id]'); if (!b) return; const it = items.find(i => i.id === +b.dataset.id);
+    const m = modal(`<img src="${it.img}" alt=""><h2 style="margin-top:14px;margin-bottom:2px">${esc(it.title)}</h2><p class="muted">${fmt(it.date)}</p>
+      <div class="acts"><button class="btn soft" data-del>${ICON.trash}Supprimer</button><button class="btn" data-share>${ICON.share}Enregistrer l'image</button></div>`, true);
+    $('[data-share]', m).onclick = async () => {
+      const blob = await (await fetch(it.img)).blob(), name = 'trait-par-trait-' + it.id + '.jpg';
+      const file = new File([blob], name, { type: 'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: it.title }); } catch (x) { } }
+      else { const a = document.createElement('a'); a.href = it.img; a.download = name; a.click(); }
+    };
+    $('[data-del]', m).onclick = async () => { if (await confirmBox('Supprimer ce dessin ?', 'Il sera retiré de ton carnet pour de bon.', 'Supprimer')) { await DB.del('carnet', it.id); m.remove(); route(); } };
+  });
+}
+
+/* ---------- démarrage ---------- */
+route();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => { });
+
+</script>
+</body></html>
